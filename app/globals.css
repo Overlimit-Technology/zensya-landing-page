@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 28% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 219 30% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 219 30% 11%;
+    --primary: 204 75% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 209 75% 96%;
+    --secondary-foreground: 219 30% 11%;
+    --muted: 210 60% 98%;
+    --muted-foreground: 215 18% 44%;
+    --accent: 209 75% 96%;
+    --accent-foreground: 215 28% 17%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 55% 92%;
+    --input: 210 55% 96%;
+    --ring: 204 75% 56%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#FFFFFF] text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(circle at top left, rgba(59, 159, 227, 0.28), transparent 18rem),
+      radial-gradient(circle at top right, rgba(59, 159, 227, 0.24), transparent 18rem),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 255, 1));
+  }
+}
+
+@layer utilities {
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  .hero-flow-lines,
+  .hero-flow-lines-secondary {
+    background-image: url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.9' stroke='%23ebe7df' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M55 170C146 68 272 83 314 165C352 240 300 335 203 346C126 355 56 412 70 494C85 580 167 629 264 617C392 601 486 475 470 362C456 266 376 184 399 112C430 14 612 3 693 90C754 156 748 254 686 301C620 349 547 340 524 390C490 463 593 556 722 545C847 534 930 427 938 302C946 184 885 82 916 41C970 -29 1160 24 1242 122C1324 220 1295 360 1186 398C1105 426 1005 388 962 448C903 529 988 646 1112 652C1251 659 1371 575 1400 458C1437 311 1331 154 1398 74C1469 -10 1604 38 1659 131'/%3E%3Cpath d='M-33 650C47 549 198 532 287 598C365 655 380 760 321 820C243 899 82 908 4 836C-70 767 -77 646 -16 585C52 516 187 520 246 573C304 625 294 712 237 748C179 784 90 772 48 715'/%3E%3Cpath d='M460 742C519 668 639 648 707 706C767 756 761 839 705 878C636 926 511 907 442 843C374 779 361 670 420 611C482 550 600 549 659 605C707 651 706 727 662 763C616 800 536 785 498 735'/%3E%3Cpath d='M1000 710C1076 618 1238 611 1316 696C1384 771 1369 888 1288 936C1190 994 1022 966 945 876C869 786 881 638 974 582C1068 526 1216 562 1265 652C1305 724 1286 807 1235 837C1175 872 1094 859 1049 809'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: center top;
+    background-repeat: repeat;
+    background-size: 1500px auto;
+    opacity: 0.75;
+    animation: hero-flow-drift 28s linear infinite;
+  }
+
+  .hero-flow-lines-secondary {
+    opacity: 0.45;
+    transform: scale(1.08);
+    animation-duration: 40s;
+    animation-direction: reverse;
+  }
+
+  .hero-corner-beam {
+    background:
+      radial-gradient(circle at top, rgba(191, 232, 255, 0.92), rgba(56, 189, 248, 0.22) 34%, transparent 74%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.05) 72%),
+      repeating-linear-gradient(
+        96deg,
+        rgba(56, 189, 248, 0.12) 0,
+        rgba(56, 189, 248, 0.12) 8px,
+        rgba(255, 255, 255, 0) 8px,
+        rgba(255, 255, 255, 0) 22px
+      );
+    filter: blur(16px);
+    opacity: 1;
+    animation: hero-beam-wave 11s ease-in-out infinite;
+  }
+
+  .hero-corner-fall {
+    background:
+      linear-gradient(180deg, rgba(113, 194, 255, 0.52) 0%, rgba(167, 222, 255, 0.28) 22%, rgba(255, 255, 255, 0.08) 72%, transparent 100%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, rgba(182, 226, 255, 0.22) 38%, transparent 100%);
+    border-bottom-left-radius: 7rem;
+    border-bottom-right-radius: 7rem;
+    filter: blur(18px);
+    opacity: 0.95;
+    transform-origin: top center;
+    animation: hero-fall-wave 10s ease-in-out infinite;
+  }
+
+  .hero-corner-fall-right {
+    transform: scaleX(-1);
+    animation-delay: -5s;
+  }
+
+  .hero-corner-beam-right {
+    animation-delay: -4s;
+    transform: scaleX(-1);
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes hero-flow-drift {
+    0% {
+      background-position: 0 0;
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+      background-position: 90px 40px;
+      transform: scale(1.03) translate3d(0, 6px, 0);
+    }
+    100% {
+      background-position: 180px 80px;
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-beam-wave {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.82;
+    }
+    50% {
+      transform: translate3d(12px, 8px, 0) scale(1.06);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.82;
+    }
+  }
+
+  @keyframes hero-fall-wave {
+    0% {
+      transform: translate3d(0, 0, 0) scaleY(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translate3d(0, 10px, 0) scaleY(1.06);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scaleY(1);
+      opacity: 0.7;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
