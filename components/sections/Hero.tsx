@@ -31,18 +31,18 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden pb-14 pt-28" id="inicio">
-      <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF]/92 to-transparent" />
+    <section className="relative overflow-hidden pb-20 pt-28" id="inicio">
+      <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-white via-white/92 to-transparent" />
       <div className="hero-corner-fall absolute -left-10 -top-8 h-[28rem] w-48 lg:w-56" />
       <div className="hero-corner-fall hero-corner-fall-right absolute -right-10 -top-8 h-[28rem] w-48 lg:w-56" />
       <div className="hero-corner-beam absolute -left-24 -top-16 h-80 w-[26rem] rounded-b-[9rem]" />
       <div className="hero-corner-beam hero-corner-beam-right absolute -right-24 -top-16 h-80 w-[26rem] rounded-b-[9rem]" />
-      <div className="absolute left-[-9rem] top-16 h-80 w-80 rounded-full bg-[#BFE8FF]/55 blur-[120px]" />
-      <div className="absolute right-[-8rem] top-12 h-72 w-72 rounded-full bg-white/90 blur-[120px]" />
+      <div className="absolute left-[-9rem] top-16 h-80 w-80 rounded-full bg-[#E8F4FB] blur-[120px]" />
+      <div className="absolute right-[-8rem] top-12 h-72 w-72 rounded-full bg-[#EAF7F5] blur-[120px]" />
 
-      <div className="absolute bottom-0 left-[18%] right-[18%] top-24 hidden overflow-hidden rounded-t-[3.5rem] lg:block">
+      <div className="absolute bottom-0 left-1/2 top-24 hidden w-[min(980px,calc(100vw-48px))] -translate-x-1/2 overflow-hidden rounded-t-[3.5rem] lg:block">
         <video
-          className="h-full w-full object-cover opacity-90"
+          className="h-full w-full scale-[1.04] object-cover object-center opacity-[0.27] saturate-[0.82]"
           autoPlay
           loop
           muted
@@ -53,21 +53,23 @@ export default function Hero() {
             type="video/mp4"
           />
         </video>
+        <div className="absolute inset-0 bg-white/8" />
       </div>
 
-      <div className="absolute inset-x-[14%] bottom-0 top-[56%] hidden overflow-hidden lg:block">
+      <div className="absolute bottom-0 left-1/2 top-[56%] hidden w-[min(1120px,calc(100vw-96px))] -translate-x-1/2 overflow-hidden lg:block">
         <Image
           src="/images/Mesa%20de%20trabajo%204.png"
           alt=""
           fill
           priority
-          className="object-contain object-bottom opacity-50"
+          className="object-contain object-bottom opacity-[0.14]"
         />
       </div>
 
-      <div className="absolute bottom-0 left-[18%] right-[18%] top-24 hidden rounded-t-[3.5rem] bg-[linear-gradient(180deg,rgba(245,250,255,0.72),rgba(230,240,250,0.68))] lg:block" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.62))]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(191,232,255,0.62),transparent_42%)]" />
+      <div className="absolute bottom-0 left-1/2 top-24 hidden w-[min(980px,calc(100vw-48px))] -translate-x-1/2 rounded-t-[3.5rem] bg-[linear-gradient(180deg,rgba(232,244,251,0.58)_0%,rgba(255,255,255,0.8)_48%,rgba(234,247,245,0.5)_100%)] lg:block" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(232,244,251,0.52),rgba(255,255,255,0.34)_42%,rgba(234,247,245,0.44)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,191,179,0.08),transparent_42%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.82)_52%,rgba(234,247,245,1)_100%)]" />
 
       <div className="container relative z-10 mx-auto px-6">
         <motion.div
@@ -79,31 +81,37 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="mb-5 mt-3 inline-flex items-center gap-2 rounded-full border border-[#CEEAFB] bg-[#F8FBFF]/90 px-4 py-2 text-[#64748B] shadow-[0_12px_40px_rgba(59,159,227,0.08)] backdrop-blur-sm"
+            className="mb-5 mt-3 inline-flex items-center gap-2 rounded-full border border-[rgba(0,191,179,0.35)] bg-white/88 px-4 py-2 text-[#4A6572] shadow-[0_12px_32px_rgba(0,100,100,0.06)] backdrop-blur-sm"
           >
-            <Sparkles className="h-4 w-4 text-[#3B9FE3]" />
+            <Sparkles className="h-4 w-4 text-[#00BFB3]" />
             <span className="text-sm">Nuevo · Potenciado con inteligencia artificial</span>
           </motion.div>
 
-          <h1 className="mb-5 text-5xl font-bold tracking-tight text-[#1E293B] md:text-7xl">
+          <h1 className="mb-5 text-5xl font-extrabold tracking-[-1.5px] text-[#0A1F2E] md:text-[64px]">
             Software hecho por Medicos para Medicos
           </h1>
 
-          <p className="mx-auto mb-7 max-w-2xl text-xl text-[#64748B]">
+          <p className="mx-auto mb-7 max-w-2xl text-xl text-[#4A6572]">
             Un software para optimizar la gestion clinica y administrativa de tu clinica.
           </p>
 
           <div className="mb-10 flex flex-wrap items-center justify-center gap-4">
-            <div className="flex items-center gap-2 rounded-full border border-[#CEEAFB] bg-[#F8FBFF]/90 px-4 py-2 text-[#1E293B] shadow-sm">
-              <CheckCircle className="h-4 w-4 text-[#3B9FE3]" />
+            <div className="flex items-center gap-2 rounded-full border border-[#CBD8DE] bg-white/92 px-4 py-2 text-[#0A1F2E] shadow-[0_10px_20px_rgba(0,100,100,0.04)]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(0,190,179,0.15)]">
+                <CheckCircle className="h-3.5 w-3.5 text-[#00BFB3]" />
+              </span>
               <span className="text-sm">Personalizable</span>
             </div>
-            <div className="flex items-center gap-2 rounded-full border border-[#CEEAFB] bg-[#F8FBFF]/90 px-4 py-2 text-[#1E293B] shadow-sm">
-              <Zap className="h-4 w-4 text-[#3B9FE3]" />
+            <div className="flex items-center gap-2 rounded-full border border-[#CBD8DE] bg-white/92 px-4 py-2 text-[#0A1F2E] shadow-[0_10px_20px_rgba(0,100,100,0.04)]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(0,190,179,0.15)]">
+                <Zap className="h-3.5 w-3.5 text-[#00BFB3]" />
+              </span>
               <span className="text-sm">Maximo rendimiento</span>
             </div>
-            <div className="flex items-center gap-2 rounded-full border border-[#CEEAFB] bg-[#F8FBFF]/90 px-4 py-2 text-[#1E293B] shadow-sm">
-              <Shield className="h-4 w-4 text-[#3B9FE3]" />
+            <div className="flex items-center gap-2 rounded-full border border-[#CBD8DE] bg-white/92 px-4 py-2 text-[#0A1F2E] shadow-[0_10px_20px_rgba(0,100,100,0.04)]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(0,190,179,0.15)]">
+                <Shield className="h-3.5 w-3.5 text-[#00BFB3]" />
+              </span>
               <span className="text-sm">Maxima seguridad</span>
             </div>
           </div>
@@ -111,7 +119,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button
               size="lg"
-              className="h-12 rounded-full bg-[#111827] px-7 text-base text-white shadow-[0_18px_40px_rgba(17,24,39,0.22)] hover:bg-[#1E293B]"
+              className="h-12 rounded-full bg-[#0A1F2E] px-7 text-base text-white shadow-[0_18px_40px_rgba(10,31,46,0.18)] hover:bg-[#0F2B3D]"
             >
               Mas informacion
             </Button>
@@ -119,7 +127,7 @@ export default function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="h-12 rounded-full border border-[#CEEAFB] bg-[#FFFFFF]/92 px-7 text-base text-[#111827] shadow-[0_12px_30px_rgba(17,24,39,0.08)] hover:bg-[#F8FBFF]"
+              className="h-12 rounded-full border-[1.5px] border-[#CBD8DE] bg-transparent px-7 text-base text-[#0A1F2E] shadow-[0_12px_30px_rgba(0,100,100,0.06)] hover:bg-white/70"
             >
               <a href="#contacto">Obten tu demo</a>
             </Button>
@@ -130,49 +138,49 @@ export default function Hero() {
           <motion.div
             animate={floatingAnimation1}
             transition={floatingTransition1}
-            className="absolute left-0 top-2 hidden w-64 rounded-[28px] border border-[#F8FBFF] bg-[#FFFFFF]/92 p-6 text-left shadow-[0_30px_80px_rgba(17,24,39,0.12)] backdrop-blur-lg lg:block"
+            className="absolute left-0 top-2 hidden w-64 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-6 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg lg:block"
           >
-            <div className="mb-2 text-sm text-[#64748B]">Total revenue</div>
-            <div className="mb-2 text-3xl font-bold text-[#111827]">$18,055.94</div>
-            <div className="text-sm text-orange-400">+15.03%</div>
-            <div className="mt-4 h-24 rounded-xl bg-gradient-to-br from-[#EBF4FD] via-white to-[#F8FBFF]" />
+            <div className="mb-2 text-sm text-[#4A6572]">Total revenue</div>
+            <div className="mb-2 text-3xl font-bold text-[#0A1F2E]">$18,055.94</div>
+            <div className="text-sm font-medium text-[#E67E22]">+15.03%</div>
+            <div className="mt-4 h-24 rounded-xl bg-gradient-to-br from-[#F5FAFD] via-white to-[#F3FCFA]" />
           </motion.div>
 
           <motion.div
             animate={floatingAnimation2}
             transition={floatingTransition2}
-            className="absolute right-0 top-1 hidden w-72 rounded-[28px] border border-[#F8FBFF] bg-[#FFFFFF]/92 p-6 text-left shadow-[0_30px_80px_rgba(17,24,39,0.12)] backdrop-blur-lg lg:block"
+            className="absolute right-0 top-1 hidden w-72 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-6 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg lg:block"
           >
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B9FE3] text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00BFB3] text-white">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
-                <div className="font-semibold text-[#64748B]">Total active users</div>
-                <div className="text-2xl font-bold text-[#111827]">150K+</div>
+                <div className="font-semibold text-[#4A6572]">Total active users</div>
+                <div className="text-2xl font-bold text-[#0A1F2E]">150K+</div>
               </div>
             </div>
             <div className="flex gap-2">
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-amber-200 to-orange-300" />
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sky-300 to-cyan-400" />
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-emerald-200 to-teal-300" />
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-300" />
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#F2C28D] to-[#E67E22]" />
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#7BDDD6] to-[#00BFB3]" />
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#BCEDE8] to-[#72D6CB]" />
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#D8E3E8] to-[#CBD8DE]" />
             </div>
           </motion.div>
 
           <motion.div
             animate={floatingAnimation3}
             transition={floatingTransition3}
-            className="absolute bottom-4 right-6 hidden w-64 rounded-[28px] border border-[#F8FBFF] bg-[#FFFFFF]/92 p-6 text-left shadow-[0_30px_80px_rgba(17,24,39,0.12)] backdrop-blur-lg lg:block"
+            className="absolute bottom-4 right-6 hidden w-64 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-6 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg lg:block"
           >
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <div className="mb-1 text-sm text-[#64748B]">Digital Product</div>
-                <div className="text-2xl font-bold text-emerald-500">5,490</div>
+                <div className="mb-1 text-sm text-[#4A6572]">Digital Product</div>
+                <div className="text-2xl font-bold text-[#00BFB3]">5,490</div>
               </div>
               <div>
-                <div className="mb-1 text-sm text-[#64748B]">Physical Product</div>
-                <div className="text-2xl font-bold text-orange-400">8,370</div>
+                <div className="mb-1 text-sm text-[#4A6572]">Physical Product</div>
+                <div className="text-2xl font-bold text-[#E67E22]">8,370</div>
               </div>
             </div>
           </motion.div>

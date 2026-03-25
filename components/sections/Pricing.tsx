@@ -2,53 +2,39 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
 import { Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Switch } from '@/components/ui/switch';
+import { BillingCycle, getPlanPrice, plans } from '@/lib/plans';
 
 export default function Pricing() {
   const [isYearly, setIsYearly] = useState(false);
+  const billingCycle: BillingCycle = isYearly ? 'yearly' : 'monthly';
 
-  const plans = [
-    {
-      name: 'Basic',
-      price: isYearly ? 15 : 19,
-      features: [
-        'Hasta 50 pacientes',
-        'Gestión básica de citas',
-        '1 usuario',
-        'Soporte por email',
-        'Reportes básicos',
-      ],
-    },
-    {
-      name: 'Pro',
-      price: isYearly ? 39 : 49,
-      popular: true,
-      features: [
-        'Pacientes ilimitados',
-        'Gestión avanzada de citas',
-        'Hasta 10 usuarios',
-        'Soporte prioritario 24/7',
-        'Reportes avanzados',
-        'Integración con IA',
-        'Módulos personalizados',
-      ],
-    },
-    {
-      name: 'Enterprise',
-      price: isYearly ? 79 : 99,
-      features: [
-        'Todo en Pro',
-        'Usuarios ilimitados',
-        'Soporte dedicado',
-        'Onboarding personalizado',
-        'API personalizada',
-        'SLA garantizado',
-      ],
-    },
-  ];
+  const handleSelectPlan = (planId: string) => {
+    const selectedPlan = plans.find((plan) => plan.id === planId);
+
+    if (!selectedPlan) {
+      return;
+    }
+
+    window.dispatchEvent(
+      new CustomEvent('plan:selected', {
+        detail: {
+          id: selectedPlan.id,
+          name: selectedPlan.name,
+          billingCycle,
+          price: getPlanPrice(selectedPlan, billingCycle),
+        },
+      })
+    );
+
+    document.getElementById('contacto')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
 
   return (
     <section className="py-20" id="precios">
@@ -60,13 +46,15 @@ export default function Pricing() {
           className="mb-12 text-center"
         >
           <h2 className="mb-4 text-4xl font-bold md:text-5xl">Precios transparentes</h2>
-          <p className="mb-8 text-lg text-slate-500">Elige el plan que mejor se adapte a tu clínica</p>
+          <p className="mb-8 text-lg text-slate-500">
+            Elige el plan que mejor se adapte a tu clinica
+          </p>
 
           <div className="flex items-center justify-center gap-4">
             <span className={!isYearly ? 'text-slate-900' : 'text-slate-400'}>Mensual</span>
             <Switch checked={isYearly} onCheckedChange={setIsYearly} />
             <span className={isYearly ? 'text-slate-900' : 'text-slate-400'}>
-              Anual <span className="text-emerald-500 text-sm">(ahorra 20%)</span>
+              Anual <span className="text-sm text-emerald-500">(ahorra 20%)</span>
             </span>
           </div>
         </motion.div>
@@ -74,7 +62,7 @@ export default function Pricing() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
           {plans.map((plan, index) => (
             <motion.div
-              key={index}
+              key={plan.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ scale: 1.03 }}
@@ -88,33 +76,38 @@ export default function Pricing() {
               >
                 {plan.popular && (
                   <div className="rounded-t-2xl bg-gradient-to-r from-sky-500 to-cyan-400 py-2 text-center text-white">
-                    <span className="text-sm font-semibold">Más popular</span>
+                    <span className="text-sm font-semibold">Mas popular</span>
                   </div>
                 )}
                 <CardHeader>
                   <CardTitle className="text-2xl text-slate-900">{plan.name}</CardTitle>
+                  <p className="mt-2 text-sm leading-6 text-slate-500">{plan.description}</p>
                   <div className="mt-4">
-                    <span className="text-5xl font-bold text-slate-950">${plan.price}</span>
-                    <span className="text-slate-400">/{isYearly ? 'año' : 'mes'}</span>
+                    <span className="text-5xl font-bold text-slate-950">
+                      ${getPlanPrice(plan, billingCycle)}
+                    </span>
+                    <span className="text-slate-400">/{isYearly ? 'ano' : 'mes'}</span>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <ul className="mb-8 space-y-3">
-                    {plan.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3">
                         <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
                         <span className="text-slate-600">{feature}</span>
                       </li>
                     ))}
                   </ul>
                   <Button
+                    type="button"
+                    onClick={() => handleSelectPlan(plan.id)}
                     className={`w-full rounded-full ${
                       plan.popular
                         ? 'bg-gradient-to-r from-sky-500 to-cyan-400 text-white hover:from-sky-600 hover:to-cyan-500'
                         : 'border border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100'
                     }`}
                   >
-                    Comenzar ahora
+                    Solicitar este plan
                   </Button>
                 </CardContent>
               </Card>

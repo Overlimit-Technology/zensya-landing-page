@@ -18,12 +18,12 @@ export default function Navbar() {
   const shellBorder = useTransform(
     scrollY,
     [0, 140],
-    ['rgba(206, 234, 251, 0.82)', 'rgba(206, 234, 251, 0.95)']
+    ['rgba(203, 216, 222, 0.92)', 'rgba(203, 216, 222, 1)']
   );
   const shellBackground = useTransform(
     scrollY,
     [0, 140],
-    ['rgba(255, 255, 255, 0.84)', 'rgba(248, 251, 255, 0.96)']
+    ['rgba(255, 255, 255, 0.9)', 'rgba(255, 255, 255, 0.96)']
   );
   const shellShadow = useTransform(
     scrollY,
@@ -55,7 +55,7 @@ export default function Navbar() {
           <a href="#inicio" className="flex shrink-0 items-center">
             <motion.div style={{ height: logoHeight }} className="relative w-[170px] md:w-[205px]">
               <Image
-                src="/images/Mesa%20de%20trabajo%204.png"
+                src="/images/Recurso%203logo%20sensia.png"
                 alt="Zensya"
                 fill
                 priority
@@ -64,24 +64,24 @@ export default function Navbar() {
             </motion.div>
           </a>
 
-          <div className="hidden items-center justify-center gap-7 text-[#1E293B] md:flex">
-            <a href="#inicio" className="text-[15px] font-medium transition-colors hover:text-[#3B9FE3]">
+          <div className="hidden items-center justify-center gap-7 text-[#0A1F2E] md:flex">
+            <a href="#inicio" className="text-[15px] font-medium transition-colors hover:text-[#00BFB3]">
               Inicio
             </a>
-            <a href="#beneficios" className="text-[15px] font-medium transition-colors hover:text-[#3B9FE3]">
+            <a href="#beneficios" className="text-[15px] font-medium transition-colors hover:text-[#00BFB3]">
               Beneficios
             </a>
-            <a href="#precios" className="text-[15px] font-medium transition-colors hover:text-[#3B9FE3]">
+            <a href="#precios" className="text-[15px] font-medium transition-colors hover:text-[#00BFB3]">
               Precios
             </a>
-            <a href="#paginas" className="text-[15px] font-medium transition-colors hover:text-[#3B9FE3]">
+            <a href="#paginas" className="text-[15px] font-medium transition-colors hover:text-[#00BFB3]">
               Paginas
             </a>
           </div>
 
           <Button
             asChild
-            className="h-10 rounded-full border border-[#CEEAFB] bg-white px-5 text-[15px] font-medium text-[#111827] shadow-[0_8px_24px_rgba(17,24,39,0.06)] hover:bg-[#F8FBFF]"
+            className="h-10 rounded-full border-[1.5px] border-[#CBD8DE] bg-transparent px-5 text-[15px] font-medium text-[#0A1F2E] shadow-[0_8px_24px_rgba(0,100,100,0.06)] hover:bg-white/70"
           >
             <a href="#contacto">Obten tu demo</a>
           </Button>

@@ -5,10 +5,13 @@ import { CircleCheck as CheckCircle } from 'lucide-react';
 
 export default function HowToUse() {
   const steps = [
-    { title: 'Regístrate', description: 'Crea tu cuenta en menos de 2 minutos' },
-    { title: 'Configura tu clínica', description: 'Personaliza el sistema según tus necesidades' },
-    { title: 'Invita a tu equipo', description: 'Agrega a tus colaboradores y asigna roles' },
-    { title: 'Comienza a usar', description: 'Empieza a gestionar tu clínica de manera eficiente' },
+    { title: 'Elige tu plan', description: 'Selecciona la opcion que mejor se adapte a tu clinica.' },
+    { title: 'Completa tus datos', description: 'Dejanos la informacion necesaria para preparar tu alta.' },
+    { title: 'Realiza el pago', description: 'Confirma tu plan y completa el pago de forma segura.' },
+    {
+      title: 'Activamos tu clinica',
+      description: 'Habilitamos Zensya para que empieces a usarlo con tu equipo.',
+    },
   ];
 
   return (
@@ -20,14 +23,16 @@ export default function HowToUse() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <h2 className="mb-4 text-4xl font-bold md:text-5xl">Cómo empezar</h2>
-          <p className="text-lg text-slate-500">Cuatro simples pasos para transformar tu clínica</p>
+          <h2 className="mb-4 text-4xl font-bold md:text-5xl">Como empezar</h2>
+          <p className="text-lg text-slate-500">
+            Cuatro pasos para contratar y comenzar a usar Zensya
+          </p>
         </motion.div>
 
         <div className="mx-auto max-w-3xl rounded-[2rem] border border-white/80 bg-white/75 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)] backdrop-blur-sm">
           {steps.map((step, index) => (
             <motion.div
-              key={index}
+              key={step.title}
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}

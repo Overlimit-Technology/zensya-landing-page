@@ -10,7 +10,8 @@ export default function LogoMarquee() {
   ];
 
   return (
-    <section className="border-y border-sky-100/80 py-16">
+    <section className="relative -mt-14 overflow-hidden bg-transparent pb-16 pt-20">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[linear-gradient(180deg,rgba(234,247,245,0)_0%,rgba(255,255,255,0.18)_62%,rgba(255,255,255,0)_100%)]" />
       <div className="container mx-auto px-6">
         <p className="mb-8 text-center text-slate-500">
           Únete a las clínicas que decidieron mejorar su gestión
@@ -21,9 +22,9 @@ export default function LogoMarquee() {
             {[...logos, ...logos].map((logo, index) => (
               <div
                 key={index}
-                className="mx-8 inline-block rounded-2xl border border-white/80 bg-white/90 px-8 py-4 shadow-[0_16px_40px_rgba(15,23,42,0.08)] backdrop-blur-sm"
+                className="mx-8 inline-flex items-center px-2 py-3"
               >
-                <span className="text-xl font-semibold text-slate-400">{logo}</span>
+                <span className="text-[2rem] font-semibold tracking-[-0.02em] text-slate-400/80">{logo}</span>
               </div>
             ))}
           </div>
