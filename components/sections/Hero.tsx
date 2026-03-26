@@ -40,20 +40,25 @@ export default function Hero() {
       <div className="absolute left-[-9rem] top-16 h-80 w-80 rounded-full bg-[#E8F4FB] blur-[120px]" />
       <div className="absolute right-[-8rem] top-12 h-72 w-72 rounded-full bg-[#EAF7F5] blur-[120px]" />
 
-      <div className="absolute bottom-0 left-1/2 top-24 hidden w-[min(980px,calc(100vw-48px))] -translate-x-1/2 overflow-hidden rounded-t-[3.5rem] lg:block">
-        <video
-          className="h-full w-full scale-[1.04] object-cover object-center opacity-[0.27] saturate-[0.82]"
-          autoPlay
-          loop
-          muted
-          playsInline
-        >
-          <source
-            src="/images/wea%20blanca%20%E2%80%90%20Hecho%20con%20Clipchamp%20(2).mp4"
-            type="video/mp4"
-          />
-        </video>
-        <div className="absolute inset-0 bg-white/8" />
+      <div className="absolute inset-x-0 top-0 hidden h-[44rem] overflow-hidden lg:block">
+        <div className="absolute inset-x-[-14%] top-8 h-[33rem] [clip-path:ellipse(78%_92%_at_50%_8%)]">
+          <video
+            className="h-full w-full scale-[1.08] object-cover object-center opacity-[0.32] saturate-[0.92]"
+            autoPlay
+            loop
+            muted
+            playsInline
+          >
+            <source
+              src="/images/wea%20blanca%20%E2%80%90%20Hecho%20con%20Clipchamp%20(2).mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.28)_0%,rgba(255,255,255,0.08)_42%,rgba(255,255,255,0.88)_100%)]" />
+          <div className="absolute inset-x-[8%] top-0 h-28 bg-[radial-gradient(circle_at_top,rgba(0,191,179,0.12),transparent_62%)] blur-2xl" />
+        </div>
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white via-white/88 to-transparent" />
+        <div className="absolute inset-x-0 top-[18rem] h-[22rem] bg-[linear-gradient(180deg,rgba(232,244,251,0.08)_0%,rgba(255,255,255,0.45)_44%,rgba(234,247,245,0.88)_100%)]" />
       </div>
 
       <div className="absolute bottom-0 left-1/2 top-[56%] hidden w-[min(1120px,calc(100vw-96px))] -translate-x-1/2 overflow-hidden lg:block">
@@ -66,7 +71,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="absolute bottom-0 left-1/2 top-24 hidden w-[min(980px,calc(100vw-48px))] -translate-x-1/2 rounded-t-[3.5rem] bg-[linear-gradient(180deg,rgba(232,244,251,0.58)_0%,rgba(255,255,255,0.8)_48%,rgba(234,247,245,0.5)_100%)] lg:block" />
+      <div className="absolute inset-x-0 top-20 hidden h-[34rem] bg-[linear-gradient(180deg,rgba(232,244,251,0.38)_0%,rgba(255,255,255,0.44)_46%,rgba(234,247,245,0.18)_100%)] lg:block" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(232,244,251,0.52),rgba(255,255,255,0.34)_42%,rgba(234,247,245,0.44)_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,191,179,0.08),transparent_42%)]" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.82)_52%,rgba(234,247,245,1)_100%)]" />
