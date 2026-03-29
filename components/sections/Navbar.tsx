@@ -79,12 +79,22 @@ export default function Navbar() {
             </a>
           </div>
 
-          <Button
-            asChild
-            className="h-10 rounded-full border-[1.5px] border-[#CBD8DE] bg-transparent px-5 text-[15px] font-medium text-[#0A1F2E] shadow-[0_8px_24px_rgba(0,100,100,0.06)] hover:bg-white/70"
-          >
-            <a href="#contacto">Obten tu demo</a>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              asChild
+              className="h-10 rounded-full border-[1.5px] border-[#CBD8DE] bg-white/80 px-5 text-[15px] font-medium text-[#0A1F2E] shadow-[0_8px_24px_rgba(0,100,100,0.06)] hover:bg-white"
+            >
+              <a href="https://app.zensya.cl/login" target="_blank" rel="noreferrer">
+                Iniciar sesion
+              </a>
+            </Button>
+            <Button
+              asChild
+              className="h-10 rounded-full border-[1.5px] border-[#CBD8DE] bg-transparent px-5 text-[15px] font-medium text-[#0A1F2E] shadow-[0_8px_24px_rgba(0,100,100,0.06)] hover:bg-white/70"
+            >
+              <a href="#contacto">Obten tu demo</a>
+            </Button>
+          </div>
         </div>
       </motion.nav>
     </div>
