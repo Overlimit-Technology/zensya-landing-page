@@ -136,6 +136,13 @@ export default function Hero() {
             >
               <a href="#contacto">Obten tu demo</a>
             </Button>
+            <Button
+              asChild
+              size="lg"
+              className="h-12 rounded-full bg-[#0A1F2E] px-7 text-base text-white shadow-[0_18px_40px_rgba(10,31,46,0.18)] hover:bg-[#0F2B3D]"
+            >
+              <a href="https://app.zensya.cl/login">Iniciar sesion</a>
+            </Button>
           </div>
         </motion.div>
 
