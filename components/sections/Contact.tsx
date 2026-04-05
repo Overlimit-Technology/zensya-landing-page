@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { BillingCycle, SelectedPlan } from '@/lib/plans';
+import { MessageSquare, Headphones, Rocket } from 'lucide-react';
 
 type ContactFormData = {
   requestType: 'contact' | 'plan';
@@ -128,22 +129,44 @@ export default function Contact() {
     }
   };
 
+  const infoCards = [
+    {
+      icon: MessageSquare,
+      title: 'Hablemos de tu clinica',
+      desc: 'Cuentanos que necesitas y te ayudamos a encontrar el plan correcto para tu equipo.',
+    },
+    {
+      icon: Headphones,
+      title: 'Acompanamiento',
+      desc: 'Podemos orientarte segun el tamano de tu operacion y los modulos que necesites.',
+    },
+    {
+      icon: Rocket,
+      title: 'Implementacion',
+      desc: 'Te acompanamos en la puesta en marcha para que empieces sin friccion.',
+    },
+  ];
+
+  const inputClass =
+    'h-14 w-full rounded-2xl border border-[#CBD8DE]/50 bg-[#F5FAFD] px-5 text-[#0A1F2E] outline-none transition-all duration-300 focus:border-[#00BFB3]/50 focus:bg-white focus:shadow-[0_0_0_3px_rgba(0,191,179,0.08)]';
+
   return (
-    <section className="py-20" id="contacto">
+    <section className="py-24" id="contacto">
       <div className="container mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
           className="mb-14 text-center"
         >
-          <div className="mb-6 inline-flex rounded-full border border-slate-200 bg-white/80 px-5 py-2 text-sm text-slate-500 shadow-sm">
+          <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
             Contacto y ventas
-          </div>
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-slate-950 md:text-6xl">
+          </span>
+          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
             Pide tu plan o escribenos
           </h2>
-          <p className="text-xl text-slate-500">
+          <p className="mx-auto max-w-xl text-lg text-[#4A6572]">
             Guardamos la solicitud del usuario y dejamos el registro listo para que conectes tu
             pasarela despues.
           </p>
@@ -153,44 +176,31 @@ export default function Contact() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="grid gap-10 rounded-[2rem] border border-white/80 bg-white/90 p-8 shadow-[0_30px_80px_rgba(15,23,42,0.08)] backdrop-blur-sm md:grid-cols-[0.9fr_1.4fr] md:p-14"
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="grid gap-10 rounded-[2rem] border border-white/80 bg-white/85 p-8 shadow-[0_8px_48px_rgba(15,23,42,0.06)] backdrop-blur-lg md:grid-cols-[0.9fr_1.4fr] md:p-14"
         >
+          {/* Info side */}
           <div className="space-y-8">
-            <div>
-              <h3 className="mb-3 text-3xl font-semibold text-slate-900">Hablemos de tu clinica</h3>
-              <p className="max-w-sm text-lg leading-8 text-slate-500">
-                Cuéntanos qué necesitas y te ayudamos a encontrar el plan correcto para tu equipo.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="mb-2 text-2xl font-semibold text-slate-900">Acompanamiento</h4>
-              <p className="text-lg leading-8 text-slate-500">
-                Podemos orientarte segun el tamaño de tu operación y los módulos que necesites.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="mb-2 text-2xl font-semibold text-slate-900">Implementacion</h4>
-              <p className="text-lg text-slate-500">
-                Te acompañamos en la puesta en marcha para que empieces sin fricción.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="mb-2 text-2xl font-semibold text-slate-900">Soporte</h4>
-              <p className="text-lg text-slate-500">
-                Seguimos contigo después de contratar para resolver dudas y optimizar el uso.
-              </p>
-            </div>
+            {infoCards.map((card, i) => (
+              <div key={i} className="flex gap-4">
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[rgba(0,191,179,0.1)]">
+                  <card.icon className="h-5 w-5 text-[#00BFB3]" />
+                </div>
+                <div>
+                  <h4 className="mb-1 text-lg font-semibold text-[#0A1F2E]">{card.title}</h4>
+                  <p className="text-sm leading-relaxed text-[#4A6572]">{card.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
+          {/* Form side */}
           <form className="grid grid-cols-1 gap-5 md:grid-cols-2" onSubmit={handleSubmit}>
-            <div className="rounded-[1.5rem] border border-sky-100 bg-sky-50/80 p-5 text-slate-700 md:col-span-2">
-              <p className="text-sm font-medium uppercase tracking-[0.18em] text-sky-700">
+            <div className="rounded-2xl border border-[#00BFB3]/20 bg-[rgba(0,191,179,0.05)] p-5 text-[#4A6572] md:col-span-2">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00BFB3]">
                 Tipo de solicitud
               </p>
-              <p className="mt-2 text-lg font-semibold text-slate-900">
+              <p className="mt-2 text-base font-semibold text-[#0A1F2E]">
                 {selectedPlan
                   ? `Plan ${selectedPlan.name} - ${selectedPlan.billingCycle} - $${selectedPlan.price}`
                   : 'Contacto general'}
@@ -198,84 +208,84 @@ export default function Contact() {
             </div>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-500">Nombre</span>
+              <span className="mb-2 block text-sm font-medium text-[#4A6572]">Nombre</span>
               <input
                 type="text"
                 value={formData.firstName}
                 onChange={handleChange('firstName')}
                 placeholder="Ana"
                 required
-                className="h-14 w-full rounded-2xl border border-slate-100 bg-[#f2f0ea] px-5 text-slate-900 outline-none transition focus:border-sky-200 focus:bg-white"
+                className={inputClass}
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-500">Apellido</span>
+              <span className="mb-2 block text-sm font-medium text-[#4A6572]">Apellido</span>
               <input
                 type="text"
                 value={formData.lastName}
                 onChange={handleChange('lastName')}
                 placeholder="Perez"
                 required
-                className="h-14 w-full rounded-2xl border border-slate-100 bg-[#f2f0ea] px-5 text-slate-900 outline-none transition focus:border-sky-200 focus:bg-white"
+                className={inputClass}
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-500">Telefono</span>
+              <span className="mb-2 block text-sm font-medium text-[#4A6572]">Telefono</span>
               <input
                 type="tel"
                 value={formData.phone}
                 onChange={handleChange('phone')}
                 placeholder="+56 9 1234 5678"
                 required
-                className="h-14 w-full rounded-2xl border border-slate-100 bg-[#f2f0ea] px-5 text-slate-900 outline-none transition focus:border-sky-200 focus:bg-white"
+                className={inputClass}
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-500">Email</span>
+              <span className="mb-2 block text-sm font-medium text-[#4A6572]">Email</span>
               <input
                 type="email"
                 value={formData.email}
                 onChange={handleChange('email')}
                 placeholder="clinica@correo.com"
                 required
-                className="h-14 w-full rounded-2xl border border-slate-100 bg-[#f2f0ea] px-5 text-slate-900 outline-none transition focus:border-sky-200 focus:bg-white"
+                className={inputClass}
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-500">Clinica</span>
+              <span className="mb-2 block text-sm font-medium text-[#4A6572]">Clinica</span>
               <input
                 type="text"
                 value={formData.clinicName}
                 onChange={handleChange('clinicName')}
                 placeholder="Clinica Norte"
-                className="h-14 w-full rounded-2xl border border-slate-100 bg-[#f2f0ea] px-5 text-slate-900 outline-none transition focus:border-sky-200 focus:bg-white"
+                className={inputClass}
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-slate-500">Tamano del equipo</span>
+              <span className="mb-2 block text-sm font-medium text-[#4A6572]">Tamano del equipo</span>
               <input
                 type="text"
                 value={formData.staffSize}
                 onChange={handleChange('staffSize')}
                 placeholder="5 usuarios"
-                className="h-14 w-full rounded-2xl border border-slate-100 bg-[#f2f0ea] px-5 text-slate-900 outline-none transition focus:border-sky-200 focus:bg-white"
+                className={inputClass}
               />
             </label>
 
             <label className="block md:col-span-2">
-              <span className="mb-2 block text-sm font-medium text-slate-500">Mensaje</span>
+              <span className="mb-2 block text-sm font-medium text-[#4A6572]">Mensaje</span>
               <textarea
                 value={formData.message}
                 onChange={handleChange('message')}
                 placeholder="Cuentanos que plan quieres, cuando quieres partir y si necesitas demo."
-                rows={6}
+                rows={5}
                 required
-                className="w-full rounded-[1.5rem] border border-slate-100 bg-[#f2f0ea] px-5 py-4 text-slate-900 outline-none transition focus:border-sky-200 focus:bg-white"
+                className="w-full rounded-2xl border border-[#CBD8DE]/50 bg-[#F5FAFD] px-5 py-4 text-[#0A1F2E] outline-none transition-all duration-300 focus:border-[#00BFB3]/50 focus:bg-white focus:shadow-[0_0_0_3px_rgba(0,191,179,0.08)]"
               />
             </label>
 
@@ -283,7 +293,7 @@ export default function Contact() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-14 w-full rounded-full bg-slate-950 text-lg text-white shadow-[0_18px_40px_rgba(15,23,42,0.18)] hover:bg-slate-800"
+                className="h-14 w-full rounded-full bg-[#0A1F2E] text-base font-semibold text-white shadow-[0_18px_40px_rgba(10,31,46,0.18)] transition-all duration-300 hover:bg-[#0F2B3D] hover:shadow-[0_22px_50px_rgba(10,31,46,0.25)] disabled:opacity-60"
               >
                 {isSubmitting
                   ? 'Guardando solicitud...'

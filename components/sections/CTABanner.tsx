@@ -2,35 +2,95 @@
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 
 export default function CTABanner() {
   return (
-    <section className="py-20">
+    <section className="py-24">
       <div className="container mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative overflow-hidden rounded-3xl border border-sky-100/70 bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-400 p-12 text-white shadow-[0_30px_80px_rgba(14,165,233,0.25)] md:p-16"
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-[2rem] bg-[#0A1F2E] p-12 md:p-20"
         >
-          <div className="absolute inset-0 bg-gradient-radial from-white/20 via-transparent to-transparent" />
+          {/* Decorative background elements */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,191,179,0.15),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.1),transparent_60%)]" />
+          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#00BFB3]/10 blur-[100px]" />
+          <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-[#38BDF8]/10 blur-[100px]" />
+
+          {/* Grid pattern overlay */}
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)',
+              backgroundSize: '24px 24px',
+            }}
+          />
 
           <div className="relative z-10 mx-auto max-w-3xl text-center">
-            <h2 className="mb-6 text-4xl font-bold md:text-5xl">Transforma tu clinica hoy mismo</h2>
-            <p className="mb-8 text-xl text-white/90">
-              Unete a mas de 1,000 clinicas que ya optimizaron su gestion con Zensya
-            </p>
-            <Button
-              asChild
-              size="lg"
-              className="h-14 rounded-full bg-white px-8 text-lg text-sky-600 hover:bg-slate-100"
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.2 }}
             >
-              <a href="#contacto">Registrate ahora</a>
-            </Button>
-          </div>
+              <span className="mb-6 inline-block rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-white/80 backdrop-blur-sm">
+                Listo para comenzar
+              </span>
+            </motion.div>
 
-          <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/25 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-cyan-300/40 blur-3xl" />
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl"
+            >
+              Transforma tu clinica{' '}
+              <span className="bg-gradient-to-r from-[#00BFB3] to-[#38BDF8] bg-clip-text text-transparent">
+                hoy mismo
+              </span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="mb-10 text-lg text-white/70"
+            >
+              Unete a mas de 1,000 clinicas que ya optimizaron su gestion con Zensya
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.5 }}
+              className="flex flex-wrap items-center justify-center gap-4"
+            >
+              <Button
+                asChild
+                size="lg"
+                className="group h-14 rounded-full bg-[#00BFB3] px-8 text-base font-semibold text-white shadow-[0_18px_40px_rgba(0,191,179,0.3)] transition-all duration-300 hover:bg-[#00A89D] hover:shadow-[0_22px_50px_rgba(0,191,179,0.4)]"
+              >
+                <a href="#contacto" className="flex items-center gap-2">
+                  Registrate ahora
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                className="h-14 rounded-full border border-white/20 bg-white/10 px-8 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20"
+              >
+                <a href="#precios">Ver precios</a>
+              </Button>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

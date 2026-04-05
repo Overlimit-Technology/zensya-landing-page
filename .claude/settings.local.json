@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:overlimit.framer.website)",
+      "WebSearch",
+      "Bash(npx next:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3001/)",
+      "Bash(kill %1)",
+      "Bash(node -e \"const icons = require\\('lucide-react'\\); console.log\\('CalendarCheck:', !!icons.CalendarCheck\\); console.log\\('Bell:', !!icons.Bell\\); console.log\\('FileHeart:', !!icons.FileHeart\\); console.log\\('CreditCard:', !!icons.CreditCard\\); console.log\\('BarChart3:', !!icons.BarChart3\\); console.log\\('Building2:', !!icons.Building2\\);\")",
+      "Bash(npx sharp-cli:*)",
+      "Bash(du:*)",
+      "Bash(node -e \"const i = require\\('lucide-react'\\); console.log\\('BarChart2:', !!i.BarChart2, 'CalendarDays:', !!i.CalendarDays, 'LayoutDashboard:', !!i.LayoutDashboard, 'ImageIcon:', !!i.ImageIcon\\)\")",
+      "Bash(node -e ':*)",
+      "Read(//c/Users/migue/OneDrive/**)",
+      "Read(//c/Users/migue/Pictures/Screenshots//**)",
+      "Read(//c/Users/migue/Imágenes/**)",
+      "Read(//c/Users/migue/**)"
+    ]
+  }
+}

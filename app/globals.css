@@ -46,6 +46,35 @@
     background: radial-gradient(circle, var(--tw-gradient-stops));
   }
 
+  /* Section background transitions */
+  .section-gradient-soft {
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(232,244,251,0.3) 30%, rgba(234,247,245,0.2) 70%, rgba(255,255,255,0) 100%);
+  }
+
+  .section-gradient-teal {
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(234,247,245,0.35) 40%, rgba(234,247,245,0.35) 60%, rgba(255,255,255,0) 100%);
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+  }
+
+  .glass-card-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* Hero decorative elements */
   .hero-flow-lines,
   .hero-flow-lines-secondary {
     background-image: url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='1' stroke='%230A1F2E' stroke-opacity='0.07' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M55 170C146 68 272 83 314 165C352 240 300 335 203 346C126 355 56 412 70 494C85 580 167 629 264 617C392 601 486 475 470 362C456 266 376 184 399 112C430 14 612 3 693 90C754 156 748 254 686 301C620 349 547 340 524 390C490 463 593 556 722 545C847 534 930 427 938 302C946 184 885 82 916 41C970 -29 1160 24 1242 122C1324 220 1295 360 1186 398C1105 426 1005 388 962 448C903 529 988 646 1112 652C1251 659 1371 575 1400 458C1437 311 1331 154 1398 74C1469 -10 1604 38 1659 131'/%3E%3Cpath d='M-33 650C47 549 198 532 287 598C365 655 380 760 321 820C243 899 82 908 4 836C-70 767 -77 646 -16 585C52 516 187 520 246 573C304 625 294 712 237 748C179 784 90 772 48 715'/%3E%3Cpath d='M460 742C519 668 639 648 707 706C767 756 761 839 705 878C636 926 511 907 442 843C374 779 361 670 420 611C482 550 600 549 659 605C707 651 706 727 662 763C616 800 536 785 498 735'/%3E%3Cpath d='M1000 710C1076 618 1238 611 1316 696C1384 771 1369 888 1288 936C1190 994 1022 966 945 876C869 786 881 638 974 582C1068 526 1216 562 1265 652C1305 724 1286 807 1235 837C1175 872 1094 859 1049 809'/%3E%3C/g%3E%3C/svg%3E");
@@ -101,6 +130,7 @@
     transform: scaleX(-1);
   }
 
+  /* Marquee animation */
   @keyframes marquee {
     0% {
       transform: translateX(0);
@@ -111,7 +141,21 @@
   }
 
   .animate-marquee {
-    animation: marquee 20s linear infinite;
+    animation: marquee 25s linear infinite;
+  }
+
+  /* Floating card pulse animation */
+  @keyframes float-gentle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  .animate-float {
+    animation: float-gentle 6s ease-in-out infinite;
   }
 
   @keyframes hero-flow-drift {
@@ -157,6 +201,299 @@
       transform: translate3d(0, 0, 0) scaleY(1);
       opacity: 0.7;
     }
+  }
+
+  /* Shimmer effect for badges */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  .badge-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 191, 179, 0) 0%,
+      rgba(0, 191, 179, 0.15) 50%,
+      rgba(0, 191, 179, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #0A1F2E 0%, #00BFB3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hero heading – gradient sweeps across all letters slowly */
+  .hero-glow-text {
+    background: linear-gradient(
+      90deg,
+      #0A1F2E 0%,
+      #0A1F2E calc(var(--glow-x) - 22%),
+      #00BFB3 calc(var(--glow-x) - 4%),
+      #00BFB3 calc(var(--glow-x) + 4%),
+      #0A1F2E calc(var(--glow-x) + 22%),
+      #0A1F2E 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow-sweep 11s linear infinite;
+  }
+
+  @keyframes glow-sweep {
+    0%   { --glow-x: 125%; }
+    100% { --glow-x: -25%; }
+  }
+
+  @property --glow-x {
+    syntax: '<percentage>';
+    initial-value: -25%;
+    inherits: false;
+  }
+
+  /* Pricing card glow for popular plan */
+  .pricing-glow {
+    box-shadow:
+      0 0 0 1px rgba(0, 191, 179, 0.2),
+      0 4px 24px rgba(0, 191, 179, 0.12),
+      0 24px 60px rgba(0, 191, 179, 0.08);
+  }
+
+  /* ── Animated gradient border buttons ── */
+  .btn-glow {
+    position: relative;
+    z-index: 0;
+    border: none !important;
+    overflow: hidden;
+  }
+
+  .btn-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--glow-angle, 0deg),
+      #00BFB3,
+      #0A1F2E,
+      #00BFB3,
+      #38BDF8,
+      #00BFB3
+    );
+    animation: glow-spin 3.5s linear infinite;
+  }
+
+  .btn-glow::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: inherit;
+  }
+
+  .btn-glow-primary::after {
+    background: #0A1F2E;
+  }
+
+  .btn-glow-primary:hover::after {
+    background: #0F2B3D;
+  }
+
+  .btn-glow-outline::after {
+    background: rgba(255, 255, 255, 0.97);
+  }
+
+  .btn-glow-outline:hover::after {
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .btn-glow-teal::before {
+    background: conic-gradient(
+      from var(--glow-angle, 0deg),
+      #0A1F2E,
+      #00BFB3,
+      #0A1F2E,
+      #00BFB3,
+      #0A1F2E
+    );
+  }
+
+  .btn-glow-teal::after {
+    background: #00BFB3;
+  }
+
+  .btn-glow-teal:hover::after {
+    background: #00A89D;
+  }
+
+  .btn-glow-teal {
+    box-shadow:
+      0 0 18px rgba(0, 191, 179, 0.2),
+      0 12px 36px rgba(10, 31, 46, 0.22);
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+  }
+
+  .btn-glow-teal:hover {
+    box-shadow:
+      0 0 28px rgba(0, 191, 179, 0.35),
+      0 16px 48px rgba(10, 31, 46, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .btn-glow:hover::before {
+    animation-duration: 1.8s;
+    filter: brightness(1.3);
+  }
+
+  .btn-glow-primary {
+    box-shadow:
+      0 0 18px rgba(0, 191, 179, 0.15),
+      0 12px 36px rgba(10, 31, 46, 0.18);
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+  }
+
+  .btn-glow-primary:hover {
+    box-shadow:
+      0 0 28px rgba(0, 191, 179, 0.3),
+      0 16px 48px rgba(10, 31, 46, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .btn-glow-outline {
+    box-shadow:
+      0 0 14px rgba(0, 191, 179, 0.08),
+      0 8px 24px rgba(0, 100, 100, 0.06);
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+  }
+
+  .btn-glow-outline:hover {
+    box-shadow:
+      0 0 22px rgba(0, 191, 179, 0.2),
+      0 12px 36px rgba(0, 100, 100, 0.1);
+    transform: translateY(-1px);
+  }
+
+  @keyframes glow-spin {
+    0%   { --glow-angle: 0deg; }
+    100% { --glow-angle: 360deg; }
+  }
+
+  @property --glow-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  /* ── Sky light rays background ── */
+  .sky-aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Central top glow – main light source */
+  .sky-aurora::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110%;
+    height: 70%;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 191, 179, 0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 50% 0%, rgba(0, 191, 179, 0.08) 0%, transparent 60%);
+  }
+
+  /* Soft side rays */
+  .sky-aurora::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 55%;
+    background:
+      radial-gradient(ellipse 25% 60% at 30% 0%, rgba(0, 191, 179, 0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 25% 60% at 70% 0%, rgba(0, 191, 179, 0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 15% 50% at 20% 0%, rgba(56, 189, 248, 0.04) 0%, transparent 65%),
+      radial-gradient(ellipse 15% 50% at 80% 0%, rgba(56, 189, 248, 0.04) 0%, transparent 65%);
+  }
+
+  /* Extra ray lines via child divs */
+  .sky-ray {
+    position: absolute;
+    top: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 191, 179, 0.07) 0%, transparent 100%);
+    filter: blur(8px);
+  }
+
+  .sky-ray--1 { left: 18%; width: 2px; height: 280px; transform: rotate(-8deg); }
+  .sky-ray--2 { left: 32%; width: 3px; height: 340px; transform: rotate(-4deg); opacity: 0.7; }
+  .sky-ray--3 { left: 48%; width: 4px; height: 380px; transform: rotate(0deg); opacity: 0.9; }
+  .sky-ray--4 { left: 52%; width: 3px; height: 360px; transform: rotate(1deg); opacity: 0.6; }
+  .sky-ray--5 { left: 68%; width: 3px; height: 320px; transform: rotate(4deg); opacity: 0.7; }
+  .sky-ray--6 { left: 82%; width: 2px; height: 280px; transform: rotate(8deg); }
+}
+
+@layer components {
+  .card-3d {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    outline: 4px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 1px;
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.08),
+      0 8px 6px -4px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-3d::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 55%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.04) 100%
+    );
+    border-radius: 0 0 18px 18px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card-3d > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-3d:hover {
+    outline-color: rgba(255, 255, 255, 1);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.12),
+      0 12px 8px -4px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
   }
 }
 

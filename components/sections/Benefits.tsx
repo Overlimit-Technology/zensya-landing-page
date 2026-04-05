@@ -1,62 +1,148 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { TrendingUp, Database, Palette, Smile, Layers, Lock } from 'lucide-react';
+import {
+  TrendingUp,
+  Database,
+  Palette,
+  Smile,
+  Layers,
+  Lock,
+} from 'lucide-react';
+
+const tags = [
+  'Maxima Seguridad',
+  'Personalizable',
+  'Facil de usar',
+  'Automatiza procesos',
+  'Informacion centralizada',
+];
+
+const benefits = [
+  {
+    icon: TrendingUp,
+    title: 'Escalable sin fricciones',
+    description:
+      'Desde una clinica pequeña hasta una red de centros, el sistema crece contigo sin necesidad de nuevas plataformas ni migraciones costosas.',
+  },
+  {
+    icon: Database,
+    title: 'Informacion centralizada y util',
+    description:
+      'Accede a los datos que necesitas en tiempo real. Todo esta conectado, organizado y accesible desde una sola plataforma.',
+  },
+  {
+    icon: Palette,
+    title: 'Totalmente personalizable',
+    description:
+      'Desde modulos hasta reportes, puedes configurar la plataforma segun tus especialidades, roles de equipo y objetivos de gestion.',
+  },
+  {
+    icon: Smile,
+    title: 'Intuitivo y facil de usar',
+    description:
+      'Diseñado para que cualquier miembro del equipo lo entienda y use sin necesidad de capacitaciones complejas. A mayor facilidad, mejor adopcion.',
+  },
+  {
+    icon: Layers,
+    title: 'Adaptable a tu forma de trabajar',
+    description:
+      'El software se ajusta a tus flujos de trabajo, no al reves. Funciona en cualquier dispositivo y se adapta a tu operacion diaria.',
+  },
+  {
+    icon: Lock,
+    title: 'Seguridad clinica robusta',
+    description:
+      'Proteccion de datos con estandares medicos, cifrado de extremo a extremo, control de accesos y cumplimiento normativo.',
+  },
+];
 
 export default function Benefits() {
-  const benefits = [
-    { icon: TrendingUp, title: 'Escalable', description: 'Crece junto a tu clínica sin límites' },
-    { icon: Database, title: 'Centralizada', description: 'Toda tu información en un solo lugar' },
-    { icon: Palette, title: 'Personalizable', description: 'Adapta el sistema a tus necesidades' },
-    { icon: Smile, title: 'Fácil de usar', description: 'Interfaz intuitiva y amigable' },
-    { icon: Layers, title: 'Adaptable', description: 'Funciona en cualquier dispositivo' },
-    { icon: Lock, title: 'Seguridad', description: 'Protección total de datos médicos' },
-  ];
-
-  const cardVariants = {
-    initial: { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    whileHover: { scale: 1.03, y: -5 },
-  };
-
   return (
-    <section className="py-20" id="beneficios">
+    <section className="py-24" id="beneficios">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12 text-center"
-        >
-          <h2 className="mb-4 text-4xl font-bold md:text-5xl">Beneficios principales</h2>
-          <p className="text-lg text-slate-500">Todo lo que necesitas en un solo sistema</p>
-        </motion.div>
+        <div className="flex flex-col gap-12 lg:flex-row lg:gap-20">
+          {/* Left column – sticky header */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="lg:sticky lg:top-32 lg:w-[42%] lg:self-start"
+          >
+            <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
+              Beneficios
+            </span>
+            <h2 className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-[#0A1F2E] md:text-5xl">
+              Descubra una nueva era de excelencia operativa e innovacion Para tu clinica.
+            </h2>
+            <p className="mb-8 text-lg leading-relaxed text-[#4A6572]">
+              Lleva tu clinica al siguiente nivel con soluciones que mejoran tu eficiencia operativa y fomentan tu innovacion en cada etapa del proceso asistencial.
+            </p>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {benefits.map((benefit, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              initial="initial"
-              whileInView="whileInView"
-              whileHover="whileHover"
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-            >
-              <Card className="h-full rounded-2xl border-white/80 bg-white/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)] backdrop-blur-lg transition-colors hover:border-sky-200">
-                <CardHeader>
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50">
-                    <benefit.icon className="h-6 w-6 text-sky-500" />
+            {/* Tags */}
+            <div className="flex flex-wrap gap-2.5">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right column – benefits list with teal line */}
+          <div className="relative lg:w-[58%]">
+            {/* Vertical teal line */}
+            <div className="absolute bottom-6 left-[19px] top-6 hidden w-[2px] bg-gradient-to-b from-[#00BFB3]/40 via-[#00BFB3]/20 to-transparent lg:block" />
+
+            {benefits.map((benefit, index) => (
+              <motion.div
+                key={benefit.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                  ease: 'easeOut',
+                }}
+                className="group"
+              >
+                <div className="flex gap-5 py-6 lg:gap-6">
+                  {/* Dot + icon */}
+                  <div className="hidden shrink-0 flex-col items-center lg:flex">
+                    <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(0,191,179,0.15)] ring-1 ring-[rgba(0,191,179,0.2)] transition-all duration-300 group-hover:shadow-[0_4px_16px_rgba(0,191,179,0.25)] group-hover:ring-[rgba(0,191,179,0.35)]">
+                      <benefit.icon className="h-5 w-5 text-[#00BFB3]" />
+                    </div>
                   </div>
-                  <CardTitle className="text-xl text-slate-900">{benefit.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-slate-500">{benefit.description}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+
+                  {/* Text */}
+                  <div className="flex-1">
+                    <div className="mb-1 flex items-center gap-3">
+                      {/* Mobile icon */}
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[rgba(0,191,179,0.1)] lg:hidden">
+                        <benefit.icon className="h-3.5 w-3.5 text-[#00BFB3]" />
+                      </div>
+                      <h3 className="text-xl font-semibold text-[#0A1F2E] transition-colors duration-300 group-hover:text-[#00BFB3]">
+                        {benefit.title}
+                      </h3>
+                    </div>
+                    <p className="text-[15px] leading-relaxed text-[#4A6572] lg:pl-0">
+                      {benefit.description}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                {index < benefits.length - 1 && (
+                  <div className="ml-0 h-px bg-[#E8F0F4] lg:ml-[32px]" />
+                )}
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

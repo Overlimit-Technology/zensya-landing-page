@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { BillingCycle, getPlanPrice, plans } from '@/lib/plans';
 
@@ -37,80 +36,96 @@ export default function Pricing() {
   };
 
   return (
-    <section className="py-20" id="precios">
+    <section className="py-24" id="precios">
       <div className="container mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12 text-center"
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="mb-14 text-center"
         >
-          <h2 className="mb-4 text-4xl font-bold md:text-5xl">Precios transparentes</h2>
-          <p className="mb-8 text-lg text-slate-500">
+          <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
+            Precios
+          </span>
+          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
+            Precios transparentes
+          </h2>
+          <p className="mb-8 text-lg text-[#4A6572]">
             Elige el plan que mejor se adapte a tu clinica
           </p>
 
-          <div className="flex items-center justify-center gap-4">
-            <span className={!isYearly ? 'text-slate-900' : 'text-slate-400'}>Mensual</span>
+          <div className="inline-flex items-center gap-4 rounded-full border border-[#CBD8DE]/60 bg-white/80 px-5 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+            <span className={`text-sm font-medium transition-colors duration-300 ${!isYearly ? 'text-[#0A1F2E]' : 'text-[#4A6572]'}`}>
+              Mensual
+            </span>
             <Switch checked={isYearly} onCheckedChange={setIsYearly} />
-            <span className={isYearly ? 'text-slate-900' : 'text-slate-400'}>
-              Anual <span className="text-sm text-emerald-500">(ahorra 20%)</span>
+            <span className={`text-sm font-medium transition-colors duration-300 ${isYearly ? 'text-[#0A1F2E]' : 'text-[#4A6572]'}`}>
+              Anual{' '}
+              <span className="rounded-full bg-[rgba(0,191,179,0.12)] px-2 py-0.5 text-xs font-semibold text-[#00BFB3]">
+                -20%
+              </span>
             </span>
           </div>
         </motion.div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ scale: 1.03 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
+              transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
             >
-              <Card
-                className={`h-full rounded-2xl border-white/80 bg-white/92 shadow-[0_20px_50px_rgba(15,23,42,0.08)] ${
-                  plan.popular ? 'border-sky-200 shadow-[0_24px_60px_rgba(14,165,233,0.16)]' : ''
+              <div
+                className={`group h-full ${
+                  plan.popular
+                    ? 'pricing-glow relative rounded-[20px] border border-[#00BFB3]/30 bg-white'
+                    : 'card-3d'
                 }`}
               >
                 {plan.popular && (
-                  <div className="rounded-t-2xl bg-gradient-to-r from-sky-500 to-cyan-400 py-2 text-center text-white">
-                    <span className="text-sm font-semibold">Mas popular</span>
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                    <span className="rounded-full bg-[#00BFB3] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(0,191,179,0.3)]">
+                      Mas popular
+                    </span>
                   </div>
                 )}
-                <CardHeader>
-                  <CardTitle className="text-2xl text-slate-900">{plan.name}</CardTitle>
-                  <p className="mt-2 text-sm leading-6 text-slate-500">{plan.description}</p>
-                  <div className="mt-4">
-                    <span className="text-5xl font-bold text-slate-950">
+                <div className={`flex flex-col space-y-1.5 p-6 ${plan.popular ? 'pt-8' : ''}`}>
+                  <h3 className="text-2xl font-bold text-[#0A1F2E]">{plan.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#4A6572]">{plan.description}</p>
+                  <div className="mt-5">
+                    <span className="text-5xl font-bold text-[#0A1F2E]">
                       ${getPlanPrice(plan, billingCycle)}
                     </span>
-                    <span className="text-slate-400">/{isYearly ? 'ano' : 'mes'}</span>
+                    <span className="text-[#4A6572]">/{isYearly ? 'ano' : 'mes'}</span>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <ul className="mb-8 space-y-3">
+                </div>
+                <div className="p-6 pt-0">
+                  <ul className="mb-8 space-y-3.5">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
-                        <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
-                        <span className="text-slate-600">{feature}</span>
+                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[rgba(0,191,179,0.12)]">
+                          <Check className="h-3 w-3 text-[#00BFB3]" />
+                        </div>
+                        <span className="text-sm text-[#4A6572]">{feature}</span>
                       </li>
                     ))}
                   </ul>
                   <Button
                     type="button"
                     onClick={() => handleSelectPlan(plan.id)}
-                    className={`w-full rounded-full ${
+                    className={`w-full rounded-full py-5 text-base font-semibold transition-all duration-300 ${
                       plan.popular
-                        ? 'bg-gradient-to-r from-sky-500 to-cyan-400 text-white hover:from-sky-600 hover:to-cyan-500'
-                        : 'border border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100'
+                        ? 'bg-[#00BFB3] text-white shadow-[0_12px_30px_rgba(0,191,179,0.25)] hover:bg-[#00A89D] hover:shadow-[0_16px_40px_rgba(0,191,179,0.35)]'
+                        : 'border border-[#CBD8DE] bg-white text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] hover:border-[#00BFB3]/40 hover:bg-[#F5FAFD]'
                     }`}
                   >
                     Solicitar este plan
                   </Button>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

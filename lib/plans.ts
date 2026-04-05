@@ -22,8 +22,8 @@ export const plans: PlanDefinition[] = [
     id: 'basic',
     name: 'Basic',
     description: 'Para consultas pequenas que quieren digitalizar su operacion.',
-    monthlyPrice: 19,
-    yearlyPrice: 15,
+    monthlyPrice: 39,
+    yearlyPrice: 31,
     features: [
       'Hasta 50 pacientes',
       'Gestion basica de citas',
@@ -36,8 +36,8 @@ export const plans: PlanDefinition[] = [
     id: 'pro',
     name: 'Pro',
     description: 'Para clinicas en crecimiento que necesitan automatizacion.',
-    monthlyPrice: 49,
-    yearlyPrice: 39,
+    monthlyPrice: 79,
+    yearlyPrice: 63,
     popular: true,
     features: [
       'Pacientes ilimitados',
@@ -53,8 +53,8 @@ export const plans: PlanDefinition[] = [
     id: 'enterprise',
     name: 'Enterprise',
     description: 'Para operaciones de mayor escala con necesidades a medida.',
-    monthlyPrice: 99,
-    yearlyPrice: 79,
+    monthlyPrice: 149,
+    yearlyPrice: 119,
     features: [
       'Todo en Pro',
       'Usuarios ilimitados',
