@@ -10,6 +10,9 @@ import {
   Receipt,
   Brain,
   ShieldCheck,
+  Plug,
+  FileText,
+  Zap,
 } from 'lucide-react';
 import ImagePlaceholder from '@/components/ui/image-placeholder';
 
@@ -68,6 +71,24 @@ const features = [
 
 const extras = [
   {
+    id: 'integration',
+    icon: Plug,
+    title: 'Integracion sin esfuerzo',
+    description:
+      'Conecta con tus herramientas favoritas en minutos sin necesidad de codigo.',
+    color: '#00BFB3',
+    bgColor: 'rgba(0, 191, 179, 0.1)',
+  },
+  {
+    id: 'reports',
+    icon: FileText,
+    title: 'Reportes inteligentes',
+    description:
+      'Genera informes detallados automaticamente con analisis impulsados por IA.',
+    color: '#3B82F6',
+    bgColor: 'rgba(59, 130, 246, 0.1)',
+  },
+  {
     id: 'billing',
     icon: Receipt,
     title: 'Boletas y cotizaciones',
@@ -75,6 +96,15 @@ const extras = [
       'Sistema de facturacion integrado que simplifica tus finanzas clinicas.',
     color: '#8B5CF6',
     bgColor: 'rgba(139, 92, 246, 0.1)',
+  },
+  {
+    id: 'automation',
+    icon: Zap,
+    title: 'Automatiza tu flujo',
+    description:
+      'Automatiza tareas repetitivas y enfocate en lo que realmente importa.',
+    color: '#F59E0B',
+    bgColor: 'rgba(245, 158, 11, 0.1)',
   },
   {
     id: 'ai',
@@ -176,7 +206,7 @@ export default function Features() {
               ))}
             </div>
 
-            {/* Row 3: three extra feature cards */}
+            {/* Row 3: six extra feature cards (merged from UniqueFeatures) */}
             <div className="grid gap-5 md:col-span-2 md:grid-cols-3">
               {extras.map((f, i) => (
                 <motion.div
@@ -184,7 +214,7 @@ export default function Features() {
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: (i + 5) * 0.1, ease: 'easeOut' }}
+                  transition={{ duration: 0.45, delay: (i + 5) * 0.08, ease: 'easeOut' }}
                   className="card-3d group flex flex-col overflow-hidden"
                 >
                   <div className="p-6 text-center md:p-8">

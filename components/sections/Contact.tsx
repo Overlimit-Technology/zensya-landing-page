@@ -2,10 +2,9 @@
 
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { BillingCycle, SelectedPlan } from '@/lib/plans';
-import { MessageSquare, Headphones, Rocket } from 'lucide-react';
+import { MessageSquare, Headphones, Rocket, Plus, ArrowUpRight } from 'lucide-react';
 
 type ContactFormData = {
   requestType: 'contact' | 'plan';
@@ -290,17 +289,25 @@ export default function Contact() {
             </label>
 
             <div className="md:col-span-2">
-              <Button
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-14 w-full rounded-full bg-[#0A1F2E] text-base font-semibold text-white shadow-[0_18px_40px_rgba(10,31,46,0.18)] transition-all duration-300 hover:bg-[#0F2B3D] hover:shadow-[0_22px_50px_rgba(10,31,46,0.25)] disabled:opacity-60"
+                className="group relative inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-[#0A1F2E] text-base font-semibold text-white shadow-[0_18px_40px_rgba(10,31,46,0.18)] transition-all duration-300 hover:bg-[#0F2B3D] hover:shadow-[0_22px_50px_rgba(10,31,46,0.25)] disabled:opacity-60"
               >
-                {isSubmitting
-                  ? 'Guardando solicitud...'
-                  : selectedPlan
-                    ? 'Solicitar plan'
-                    : 'Enviar mensaje'}
-              </Button>
+                <span>
+                  {isSubmitting
+                    ? 'Guardando solicitud...'
+                    : selectedPlan
+                      ? 'Solicitar plan'
+                      : 'Enviar mensaje'}
+                </span>
+                {!isSubmitting && (
+                  <span className="relative h-5 w-5 overflow-hidden">
+                    <Plus className="absolute inset-0 h-5 w-5 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
+                    <ArrowUpRight className="absolute inset-0 h-5 w-5 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />
+                  </span>
+                )}
+              </button>
             </div>
           </form>
         </motion.div>

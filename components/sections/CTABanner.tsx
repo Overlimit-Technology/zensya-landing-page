@@ -1,8 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { Plus, ArrowUpRight } from 'lucide-react';
 
 export default function CTABanner() {
   return (
@@ -72,23 +71,22 @@ export default function CTABanner() {
               transition={{ duration: 0.7, delay: 0.5 }}
               className="flex flex-wrap items-center justify-center gap-4"
             >
-              <Button
-                asChild
-                size="lg"
-                className="group h-14 rounded-full bg-[#00BFB3] px-8 text-base font-semibold text-white shadow-[0_18px_40px_rgba(0,191,179,0.3)] transition-all duration-300 hover:bg-[#00A89D] hover:shadow-[0_22px_50px_rgba(0,191,179,0.4)]"
+              <a
+                href="#contacto"
+                className="btn-glow btn-glow-teal group relative inline-flex h-14 items-center gap-2.5 rounded-full bg-[#00BFB3] px-8 text-base font-semibold text-white"
               >
-                <a href="#contacto" className="flex items-center gap-2">
-                  Registrate ahora
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                className="h-14 rounded-full border border-white/20 bg-white/10 px-8 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20"
+                <span>Registrate ahora</span>
+                <span className="relative h-4 w-4 overflow-hidden">
+                  <Plus className="absolute inset-0 h-4 w-4 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
+                  <ArrowUpRight className="absolute inset-0 h-4 w-4 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />
+                </span>
+              </a>
+              <a
+                href="#precios"
+                className="btn-glow btn-glow-outline inline-flex h-14 items-center rounded-full bg-white/10 px-8 text-base font-semibold text-white backdrop-blur-sm"
               >
-                <a href="#precios">Ver precios</a>
-              </Button>
+                Ver precios
+              </a>
             </motion.div>
           </div>
         </motion.div>

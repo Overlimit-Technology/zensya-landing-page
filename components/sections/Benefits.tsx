@@ -1,6 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 import {
   TrendingUp,
   Database,
@@ -58,17 +59,25 @@ const benefits = [
 ];
 
 export default function Benefits() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start center', 'end center'],
+  });
+
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+
   return (
-    <section className="py-24" id="beneficios">
+    <section className="py-24" id="beneficios" ref={containerRef}>
       <div className="container mx-auto px-6">
-        <div className="flex flex-col gap-12 lg:flex-row lg:gap-20">
-          {/* Left column – sticky header */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[42%_1fr] lg:gap-20">
+          {/* Left column – STICKY */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="lg:sticky lg:top-32 lg:w-[42%] lg:self-start"
+            className="lg:sticky lg:top-[104px] lg:self-start"
           >
             <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
               Beneficios
@@ -93,10 +102,13 @@ export default function Benefits() {
             </div>
           </motion.div>
 
-          {/* Right column – benefits list with teal line */}
-          <div className="relative lg:w-[58%]">
-            {/* Vertical teal line */}
-            <div className="absolute bottom-6 left-[19px] top-6 hidden w-[2px] bg-gradient-to-b from-[#00BFB3]/40 via-[#00BFB3]/20 to-transparent lg:block" />
+          {/* Right column – scrolls normally */}
+          <div className="relative">
+            {/* Vertical teal line – animated with scroll */}
+            <motion.div
+              className="absolute bottom-6 left-[19px] top-6 hidden w-[2px] bg-gradient-to-b from-[#00BFB3] via-[#00BFB3]/60 to-[#00BFB3]/20 lg:block"
+              style={{ height: lineHeight }}
+            />
 
             {benefits.map((benefit, index) => (
               <motion.div

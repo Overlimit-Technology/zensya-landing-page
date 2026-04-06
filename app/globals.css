@@ -500,3 +500,160 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* ── Section Divider with beam ── */
+.section-divider {
+  position: sticky;
+  top: 80px;
+  z-index: 40;
+  height: 1px;
+  background: #E8F0F4;
+  overflow: hidden;
+}
+
+.section-divider::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00BFB3, transparent);
+  animation: beam 5s ease-in-out infinite;
+}
+
+@keyframes beam {
+  0%   { left: -200px; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ── Pricing Featured Card (spinning border + backlight) ── */
+.pricing-featured {
+  position: relative;
+  transform: translateY(-12px) scale(1.03);
+  isolation: isolate;
+}
+
+.pricing-featured::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: 22px;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    #00BFB3,
+    #0A1F2E,
+    #00BFB3,
+    #38BDF8,
+    #00BFB3
+  );
+  animation: glow-spin 6s linear infinite;
+}
+
+.pricing-featured-inner {
+  position: relative;
+  z-index: 1;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pricing-featured-glow {
+  position: absolute;
+  inset: -40px;
+  z-index: -2;
+  border-radius: 40px;
+  background: radial-gradient(ellipse at center, rgba(0, 191, 179, 0.15) 0%, transparent 70%);
+  animation: glow-pulse 3s ease-in-out infinite alternate;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+@keyframes glow-pulse {
+  from { opacity: 0.4; transform: scale(0.95); }
+  to   { opacity: 1;   transform: scale(1.05); }
+}
+
+/* ── Video Marquee ── */
+.video-marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  animation: video-marquee-scroll 30s linear infinite;
+}
+
+.video-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes video-marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.video-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 31, 46, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+/* ── Testimonial Marquee rows ── */
+.testimonial-row {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+}
+
+.testimonial-row-ltr {
+  animation: testimonial-scroll 40s linear infinite;
+}
+
+.testimonial-row-rtl {
+  animation: testimonial-scroll 40s linear infinite reverse;
+}
+
+.testimonial-row:hover {
+  animation-play-state: paused;
+}
+
+@keyframes testimonial-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Integration cards ── */
+.integration-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.integration-card img {
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.integration-card:hover img {
+  filter: grayscale(0%);
+}
+
+.integration-card:hover {
+  border-color: #00BFB3;
+  box-shadow: 0 8px 24px rgba(0, 191, 179, 0.15);
+  transform: scale(1.04);
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
