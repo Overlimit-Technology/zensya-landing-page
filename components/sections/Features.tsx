@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import {
   ChartSpline,
   CalendarClock,
@@ -11,7 +12,6 @@ import {
   Brain,
   ShieldCheck,
   Plug,
-  FileText,
   Zap,
 } from 'lucide-react';
 import ImagePlaceholder from '@/components/ui/image-placeholder';
@@ -81,12 +81,13 @@ const extras = [
   },
   {
     id: 'reports',
-    icon: FileText,
+    icon: null,
     title: 'Reportes inteligentes',
     description:
       'Genera informes detallados automaticamente con analisis impulsados por IA.',
     color: '#3B82F6',
     bgColor: 'rgba(59, 130, 246, 0.1)',
+    imageIcon: '/images/Mesa%20de%20trabajo%204.png',
   },
   {
     id: 'billing',
@@ -222,7 +223,18 @@ export default function Features() {
                       className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
                       style={{ backgroundColor: f.bgColor }}
                     >
-                      <f.icon className="h-6 w-6" style={{ color: f.color }} />
+                      {f.imageIcon ? (
+                        <div className="relative h-7 w-7">
+                          <Image
+                            src={f.imageIcon}
+                            alt={f.title}
+                            fill
+                            className="object-contain"
+                          />
+                        </div>
+                      ) : (
+                        f.icon && <f.icon className="h-6 w-6" style={{ color: f.color }} />
+                      )}
                     </div>
                     <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
                     <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
