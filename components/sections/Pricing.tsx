@@ -78,58 +78,23 @@ export default function Pricing() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
             >
-              {plan.popular ? (
-                /* Featured plan with spinning border + glow */
-                <div className="pricing-featured">
-                  <div className="pricing-featured-glow" />
-                  <div className="pricing-featured-inner group h-full">
-                    <div className="absolute -top-3.5 left-1/2 z-10 -translate-x-1/2">
-                      <span className="rounded-full bg-[#00BFB3] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(0,191,179,0.3)]">
-                        Mas popular
-                      </span>
-                    </div>
-                    <div className="flex flex-col space-y-1.5 p-6 pt-8">
-                      <h3 className="text-2xl font-bold text-[#0A1F2E]">{plan.name}</h3>
-                      <p className="mt-2 text-sm leading-6 text-[#4A6572]">{plan.description}</p>
-                      <div className="mt-5">
-                        <span className="text-5xl font-bold text-[#0A1F2E]">
-                          ${getPlanPrice(plan, billingCycle)}
-                        </span>
-                        <span className="text-[#4A6572]">/{isYearly ? 'ano' : 'mes'}</span>
-                      </div>
-                    </div>
-                    <div className="p-6 pt-0">
-                      <ul className="mb-8 space-y-3.5">
-                        {plan.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-3">
-                            <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[rgba(0,191,179,0.12)]">
-                              <Check className="h-3 w-3 text-[#00BFB3]" />
-                            </div>
-                            <span className="text-sm text-[#4A6572]">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <Button
-                        type="button"
-                        onClick={() => handleSelectPlan(plan.id)}
-                        className="btn-glow btn-glow-teal w-full rounded-full py-5 text-base font-semibold text-white"
-                      >
-                        Solicitar este plan
-                      </Button>
-                    </div>
+              <div className={`pricing-gradient-card ${plan.popular ? 'pricing-gradient-card-popular' : ''}`}>
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 z-20 -translate-x-1/2">
+                    <span className="rounded-full bg-[#00BFB3] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(0,191,179,0.3)]">
+                      Mas popular
+                    </span>
                   </div>
-                </div>
-              ) : (
-                /* Normal plan card */
-                <div className="card-3d group h-full">
-                  <div className="flex flex-col space-y-1.5 p-6">
+                )}
+                <div className="pricing-gradient-card-inner group h-full">
+                  <div className={`flex flex-col space-y-1.5 p-6 ${plan.popular ? 'pt-9' : ''}`}>
                     <h3 className="text-2xl font-bold text-[#0A1F2E]">{plan.name}</h3>
                     <p className="mt-2 text-sm leading-6 text-[#4A6572]">{plan.description}</p>
                     <div className="mt-5">
                       <span className="text-5xl font-bold text-[#0A1F2E]">
                         ${getPlanPrice(plan, billingCycle)}
                       </span>
-                      <span className="text-[#4A6572]">/{isYearly ? 'ano' : 'mes'}</span>
+                      <span className="text-[#4A6572]">/{isYearly ? 'año' : 'mes'}</span>
                     </div>
                   </div>
                   <div className="p-6 pt-0">
@@ -146,13 +111,17 @@ export default function Pricing() {
                     <Button
                       type="button"
                       onClick={() => handleSelectPlan(plan.id)}
-                      className="w-full rounded-full border border-[#CBD8DE] bg-white py-5 text-base font-semibold text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#00BFB3]/40 hover:bg-[#F5FAFD]"
+                      className={
+                        plan.popular
+                          ? 'btn-glow btn-glow-teal w-full rounded-full py-5 text-base font-semibold text-white'
+                          : 'w-full rounded-full border border-[#CBD8DE] bg-white py-5 text-base font-semibold text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#00BFB3]/40 hover:bg-[#F5FAFD]'
+                      }
                     >
                       Solicitar este plan
                     </Button>
                   </div>
                 </div>
-              )}
+              </div>
             </motion.div>
           ))}
         </div>

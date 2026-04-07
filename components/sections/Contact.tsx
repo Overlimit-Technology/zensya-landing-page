@@ -137,7 +137,7 @@ export default function Contact() {
     {
       icon: Headphones,
       title: 'Acompanamiento',
-      desc: 'Podemos orientarte segun el tamano de tu operacion y los modulos que necesites.',
+      desc: 'Podemos orientarte segun el tamano de tu operación y los modulos que necesites.',
     },
     {
       icon: Rocket,

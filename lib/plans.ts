@@ -21,7 +21,7 @@ export const plans: PlanDefinition[] = [
   {
     id: 'basic',
     name: 'Basic',
-    description: 'Para consultas pequenas que quieren digitalizar su operacion.',
+    description: 'Para consultas pequenas que quieren digitalizar su operación.',
     monthlyPrice: 39,
     yearlyPrice: 31,
     features: [

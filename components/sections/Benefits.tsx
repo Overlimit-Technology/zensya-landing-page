@@ -48,7 +48,7 @@ const benefits = [
     icon: Layers,
     title: 'Adaptable a tu forma de trabajar',
     description:
-      'El software se ajusta a tus flujos de trabajo, no al reves. Funciona en cualquier dispositivo y se adapta a tu operacion diaria.',
+      'El software se ajusta a tus flujos de trabajo, no al reves. Funciona en cualquier dispositivo y se adapta a tu operación diaria.',
   },
   {
     icon: Lock,
