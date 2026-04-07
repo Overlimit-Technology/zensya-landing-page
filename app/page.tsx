@@ -9,7 +9,7 @@ import SectionDivider from '@/components/sections/SectionDivider';
 
 // Lazy-load below-the-fold sections
 const Benefits = dynamic(() => import('@/components/sections/Benefits'));
-const VideoMarquee = dynamic(() => import('@/components/sections/VideoMarquee'));
+//const VideoMarquee = dynamic(() => import('@/components/sections/VideoMarquee'));
 const Stats = dynamic(() => import('@/components/sections/Stats'));
 const HowToUse = dynamic(() => import('@/components/sections/HowToUse'));
 const ModuleTabs = dynamic(() => import('@/components/sections/ModuleTabs'));
@@ -31,7 +31,7 @@ export default function Home() {
       <Features />
       <SectionDivider />
       <Benefits />
-      <VideoMarquee />
+      {/*<VideoMarquee />*/}
       <Stats />
       <HowToUse />
       <ModuleTabs />

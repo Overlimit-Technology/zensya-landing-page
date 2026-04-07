@@ -54,7 +54,7 @@ export default function Footer() {
               />
             </div>
             <p className="mb-5 max-w-xs text-sm leading-relaxed text-[#4A6572]">
-              Software medico disenado por medicos para medicos. Optimiza tu clinica con tecnologia de punta.
+              Software medico disenado por medicos para medicos. Optimiza tu clínica con tecnologia de punta.
             </p>
             <div className="flex gap-2">
               {socialLinks.map(({ icon: Icon, href, label }) => (

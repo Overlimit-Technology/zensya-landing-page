@@ -98,7 +98,7 @@ export default function Navbar() {
               href="https://app.zensya.cl/login"
               className="btn-glow btn-glow-teal group inline-flex h-10 items-center gap-2 rounded-full bg-[#00BFB3] px-5 text-[15px] font-medium text-white"
             >
-              <span>Iniciar sesion</span>
+              <span>Iniciar sesión</span>
               <span className="relative h-4 w-4 overflow-hidden">
                 <Plus className="absolute inset-0 h-4 w-4 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
                 <ArrowUpRight className="absolute inset-0 h-4 w-4 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />

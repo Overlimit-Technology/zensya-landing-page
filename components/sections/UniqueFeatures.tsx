@@ -72,7 +72,7 @@ export default function UniqueFeatures() {
             Caracteristicas unicas que marcan la diferencia
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-[#4A6572]">
-            Funciones avanzadas que nos diferencian y potencian tu clinica
+            Funciones avanzadas que nos diferencian y potencian tu clínica
           </p>
         </motion.div>
 

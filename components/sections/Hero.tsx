@@ -169,7 +169,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mx-auto mb-7 max-w-2xl text-xl leading-relaxed text-[#4A6572]"
           >
-            Un software para optimizar la gestion clinica y administrativa de tu clinica.
+            Un software para optimizar la gestión clínica y administrativa de tu clínica.
           </motion.p>
 
           {/* Value props pills */}
@@ -181,8 +181,8 @@ export default function Hero() {
           >
             {[
               { icon: CheckCircle, label: 'Personalizable' },
-              { icon: Zap, label: 'Maximo rendimiento' },
-              { icon: Shield, label: 'Maxima seguridad' },
+              { icon: Zap, label: 'Máximo rendimiento' },
+              { icon: Shield, label: 'Máxima seguridad' },
             ].map((item) => (
               <motion.div
                 key={item.label}
@@ -209,7 +209,7 @@ export default function Hero() {
               href="#beneficios"
               className="btn-glow btn-glow-primary group relative inline-flex h-12 items-center gap-2.5 rounded-full bg-[#0A1F2E] px-7 text-base font-semibold text-white"
             >
-              <span>Mas informacion</span>
+              <span>Mas Información</span>
               <span className="relative h-5 w-5 overflow-hidden">
                 <Plus className="absolute inset-0 h-5 w-5 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
                 <ArrowUpRight className="absolute inset-0 h-5 w-5 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />

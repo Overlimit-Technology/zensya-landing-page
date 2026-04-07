@@ -7,7 +7,7 @@ const mainTestimonial = {
   name: 'Dr. Carlos Mendoza',
   role: 'Director Clinica San Rafael',
   content:
-    'Zensya ha transformado completamente la forma en que gestionamos nuestra clinica. La eficiencia ha aumentado un 300% y nuestros pacientes estan mas satisfechos que nunca.',
+    'Zensya ha transformado completamente la forma en que gestionamos nuestra clínica. La eficiencia ha aumentado un 300% y nuestros pacientes estan mas satisfechos que nunca.',
   rating: 5,
   image: 'https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg',
 };
@@ -34,7 +34,7 @@ const testimonials = [
   {
     name: 'Dr. Felipe Hernandez',
     role: 'Odontologo',
-    content: 'Increible como ha mejorado la eficiencia de nuestra clinica.',
+    content: 'Increible como ha mejorado la eficiencia de nuestra clínica.',
     rating: 5,
   },
   {

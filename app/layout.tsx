@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Zensya',
-  description: 'Software medico disenado para optimizar la gestion de tu clinica.',
+  description: 'Software medico disenado para optimizar la gestión de tu clínica.',
   icons: {
     icon: '/images/Mesa%20de%20trabajo%204.png',
     shortcut: '/images/Mesa%20de%20trabajo%204.png',

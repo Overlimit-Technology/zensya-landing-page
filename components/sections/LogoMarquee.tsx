@@ -24,7 +24,7 @@ export default function LogoMarquee() {
           transition={{ duration: 0.6 }}
           className="mb-8 text-center text-base font-medium text-slate-400"
         >
-          Unete a las clinicas que decidieron mejorar su gestion
+          Únete a las clinicas que decidieron mejorar su gestión
         </motion.p>
       </div>
 

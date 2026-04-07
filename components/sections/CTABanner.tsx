@@ -48,7 +48,7 @@ export default function CTABanner() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl"
             >
-              Transforma tu clinica{' '}
+              Transforma tu clínica{' '}
               <span className="bg-gradient-to-r from-[#00BFB3] to-[#38BDF8] bg-clip-text text-transparent">
                 hoy mismo
               </span>
@@ -61,7 +61,7 @@ export default function CTABanner() {
               transition={{ duration: 0.7, delay: 0.4 }}
               className="mb-10 text-lg text-white/70"
             >
-              Unete a mas de 1,000 clinicas que ya optimizaron su gestion con Zensya
+              Únete a mas de 1,000 clinicas que ya optimizaron su gestión con Zensya
             </motion.p>
 
             <motion.div

@@ -131,7 +131,7 @@ export default function Contact() {
   const infoCards = [
     {
       icon: MessageSquare,
-      title: 'Hablemos de tu clinica',
+      title: 'Hablemos de tu clínica',
       desc: 'Cuentanos que necesitas y te ayudamos a encontrar el plan correcto para tu equipo.',
     },
     {

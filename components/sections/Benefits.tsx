@@ -12,11 +12,11 @@ import {
 } from 'lucide-react';
 
 const tags = [
-  'Maxima Seguridad',
+  'Máxima Seguridad',
   'Personalizable',
   'Facil de usar',
   'Automatiza procesos',
-  'Informacion centralizada',
+  'Información centralizada',
 ];
 
 const benefits = [
@@ -24,11 +24,11 @@ const benefits = [
     icon: TrendingUp,
     title: 'Escalable sin fricciones',
     description:
-      'Desde una clinica pequeña hasta una red de centros, el sistema crece contigo sin necesidad de nuevas plataformas ni migraciones costosas.',
+      'Desde una clínica pequeña hasta una red de centros, el sistema crece contigo sin necesidad de nuevas plataformas ni migraciones costosas.',
   },
   {
     icon: Database,
-    title: 'Informacion centralizada y util',
+    title: 'Información centralizada y util',
     description:
       'Accede a los datos que necesitas en tiempo real. Todo esta conectado, organizado y accesible desde una sola plataforma.',
   },
@@ -36,7 +36,7 @@ const benefits = [
     icon: Palette,
     title: 'Totalmente personalizable',
     description:
-      'Desde modulos hasta reportes, puedes configurar la plataforma segun tus especialidades, roles de equipo y objetivos de gestion.',
+      'Desde modulos hasta reportes, puedes configurar la plataforma segun tus especialidades, roles de equipo y objetivos de gestión.',
   },
   {
     icon: Smile,
@@ -52,7 +52,7 @@ const benefits = [
   },
   {
     icon: Lock,
-    title: 'Seguridad clinica robusta',
+    title: 'Seguridad clínica robusta',
     description:
       'Proteccion de datos con estandares medicos, cifrado de extremo a extremo, control de accesos y cumplimiento normativo.',
   },
@@ -83,10 +83,10 @@ export default function Benefits() {
               Beneficios
             </span>
             <h2 className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-[#0A1F2E] md:text-5xl">
-              Descubra una nueva era de excelencia operativa e innovacion Para tu clinica.
+              Descubra una nueva era de excelencia operativa e innovacion Para tu clínica.
             </h2>
             <p className="mb-8 text-lg leading-relaxed text-[#4A6572]">
-              Lleva tu clinica al siguiente nivel con soluciones que mejoran tu eficiencia operativa y fomentan tu innovacion en cada etapa del proceso asistencial.
+              Lleva tu clínica al siguiente nivel con soluciones que mejoran tu eficiencia operativa y fomentan tu innovacion en cada etapa del proceso asistencial.
             </p>
 
             {/* Tags */}

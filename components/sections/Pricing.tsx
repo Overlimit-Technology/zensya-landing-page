@@ -52,7 +52,7 @@ export default function Pricing() {
             Precios transparentes
           </h2>
           <p className="mb-8 text-lg text-[#4A6572]">
-            Elige el plan que mejor se adapte a tu clinica
+            Elige el plan que mejor se adapte a tu clínica
           </p>
 
           <div className="inline-flex items-center gap-4 rounded-full border border-[#CBD8DE]/60 bg-white/80 px-5 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
