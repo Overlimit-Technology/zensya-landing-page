@@ -203,6 +203,64 @@
     }
   }
 
+  .hero-bottom-divider {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 30;
+    height: 24px;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .hero-bottom-divider::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 1);
+    box-shadow:
+      0 0 18px rgba(255, 255, 255, 0.9),
+      0 0 34px rgba(0, 191, 179, 0.16);
+  }
+
+  .hero-bottom-divider::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: -28%;
+    height: 6px;
+    width: 28%;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0.98),
+      rgba(0, 191, 179, 0.18),
+      rgba(255, 255, 255, 0)
+    );
+    filter: blur(1px);
+    animation: hero-divider-sweep 3.8s ease-in-out infinite;
+  }
+
+  @keyframes hero-divider-sweep {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    14% {
+      opacity: 1;
+    }
+    86% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(456%);
+      opacity: 0;
+    }
+  }
+
   /* Shimmer effect for badges */
   @keyframes shimmer {
     0% {
@@ -274,23 +332,26 @@
     z-index: 0;
     border: none !important;
     overflow: hidden;
+    isolation: isolate;
   }
 
   .btn-glow::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -140%;
     z-index: -2;
     border-radius: inherit;
     background: conic-gradient(
-      from var(--glow-angle, 0deg),
+      from 0deg,
       #00BFB3,
       #0A1F2E,
       #00BFB3,
       #38BDF8,
       #00BFB3
     );
+    transform-origin: center;
     animation: glow-spin 3.5s linear infinite;
+    will-change: transform;
   }
 
   .btn-glow::after {
@@ -320,7 +381,7 @@
 
   .btn-glow-teal::before {
     background: conic-gradient(
-      from var(--glow-angle, 0deg),
+      from 0deg,
       #0A1F2E,
       #00BFB3,
       #0A1F2E,
@@ -385,14 +446,9 @@
   }
 
   @keyframes glow-spin {
-    0%   { --glow-angle: 0deg; }
-    100% { --glow-angle: 360deg; }
-  }
-
-  @property --glow-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
+    to {
+      transform: rotate(1turn);
+    }
   }
 
   /* ── Sky light rays background ── */
@@ -494,6 +550,45 @@
       0 8px 32px rgba(0, 0, 0, 0.12),
       0 12px 8px -4px rgba(0, 0, 0, 0.08);
     transform: translateY(-3px);
+  }
+
+  .feature-preview-orb {
+    animation: feature-preview-orb 8s ease-in-out infinite;
+  }
+
+  .feature-preview-sheen {
+    transform: translateX(-120%);
+    animation: feature-preview-sheen 5.5s ease-in-out infinite;
+    mix-blend-mode: screen;
+  }
+
+  .feature-preview:hover .feature-preview-sheen {
+    animation-duration: 2.8s;
+  }
+
+  @keyframes feature-preview-orb {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.75;
+    }
+    50% {
+      transform: translate3d(1rem, 0.65rem, 0) scale(1.16);
+      opacity: 1;
+    }
+  }
+
+  @keyframes feature-preview-sheen {
+    0%, 42% {
+      transform: translateX(-120%);
+      opacity: 0;
+    }
+    52% {
+      opacity: 0.7;
+    }
+    70%, 100% {
+      transform: translateX(120%);
+      opacity: 0;
+    }
   }
 }
 

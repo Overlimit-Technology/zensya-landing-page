@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card } from '@/components/ui/card';
 import { Users, Clipboard, Brain, Image, DollarSign } from 'lucide-react';
+import ImagePlaceholder from '@/components/ui/image-placeholder';
 
 export default function ModuleTabs() {
   const modules = [
@@ -13,6 +14,9 @@ export default function ModuleTabs() {
       label: 'CRM',
       title: 'Gestion de relaciones con pacientes',
       desc: 'Administra contactos, historial y comunicacion con pacientes en un solo lugar.',
+      image: 'https://i.imgur.com/OleFApK.png',
+      color: '#00BFB3',
+      bgColor: 'rgba(0, 191, 179, 0.12)',
     },
     {
       value: 'registro',
@@ -20,6 +24,9 @@ export default function ModuleTabs() {
       label: 'Registro clinico',
       title: 'Registro clinico electronico',
       desc: 'Fichas clinicas digitales completas con historial medico integrado.',
+      image: 'https://i.imgur.com/bKYE5td.png',
+      color: '#3B82F6',
+      bgColor: 'rgba(59, 130, 246, 0.12)',
     },
     {
       value: 'ia',
@@ -27,6 +34,9 @@ export default function ModuleTabs() {
       label: 'IA',
       title: 'Inteligencia artificial',
       desc: 'Asistente inteligente que agiliza diagnosticos y decisiones clinicas.',
+      image: 'https://i.imgur.com/aRcHItX.png',
+      color: '#8B5CF6',
+      bgColor: 'rgba(139, 92, 246, 0.12)',
     },
     {
       value: 'imaging',
@@ -34,6 +44,9 @@ export default function ModuleTabs() {
       label: 'Imagenologia',
       title: 'Gestion de imagenologia',
       desc: 'Almacena, organiza y visualiza estudios de imagen directamente en el sistema.',
+      image: 'https://i.imgur.com/w4bkTW9.png',
+      color: '#F59E0B',
+      bgColor: 'rgba(245, 158, 11, 0.12)',
     },
     {
       value: 'finanzas',
@@ -41,6 +54,9 @@ export default function ModuleTabs() {
       label: 'Finanzas',
       title: 'Control financiero integral',
       desc: 'Facturacion, cobranzas y reportes financieros automatizados.',
+      image: 'https://i.imgur.com/93BtlCy.png',
+      color: '#10B981',
+      bgColor: 'rgba(16, 185, 129, 0.12)',
     },
   ];
 
@@ -87,17 +103,29 @@ export default function ModuleTabs() {
 
             {modules.map((mod) => (
               <TabsContent key={mod.value} value={mod.value}>
-                <Card className="overflow-hidden rounded-2xl border border-white/80 bg-white/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)]">
-                  <div className="relative flex min-h-[400px] flex-col items-center justify-center border border-[#E8F4FB]/70 bg-gradient-to-br from-[#F5FAFD] via-white to-[#F3FCFA] p-12">
-                    {/* Play button */}
-                    <div className="mb-8 flex h-20 w-20 cursor-pointer items-center justify-center rounded-full bg-[#0A1F2E]/85 shadow-[0_16px_40px_rgba(10,31,46,0.3)] backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-[#0A1F2E]">
-                      <div className="ml-1 h-0 w-0 border-y-[10px] border-y-transparent border-l-[16px] border-l-white" />
+                <Card className="group overflow-hidden rounded-2xl border border-white/80 bg-white/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)]">
+                  <div className="relative grid min-h-[430px] items-center gap-8 overflow-hidden border border-[#E8F4FB]/70 bg-gradient-to-br from-[#F5FAFD] via-white to-[#F3FCFA] p-6 md:grid-cols-[0.9fr_1.1fr] md:p-10">
+                    <div
+                      className="pointer-events-none absolute -left-20 top-10 h-48 w-48 rounded-full blur-3xl transition-transform duration-700 group-hover:scale-125"
+                      style={{ backgroundColor: mod.bgColor }}
+                    />
+                    <div className="relative z-10 text-center md:text-left">
+                      <div
+                        className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl shadow-[0_14px_30px_rgba(10,31,46,0.12)] transition-all duration-300 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:scale-110 md:mx-0"
+                        style={{ backgroundColor: mod.bgColor }}
+                      >
+                        <mod.icon className="h-7 w-7" style={{ color: mod.color }} strokeWidth={1.8} />
+                      </div>
+
+                      <h3 className="mb-3 text-2xl font-bold text-[#0A1F2E] md:text-3xl">
+                        {mod.title}
+                      </h3>
+                      <p className="mx-auto max-w-md text-[#4A6572] md:mx-0">{mod.desc}</p>
                     </div>
 
-                    <h3 className="mb-3 text-center text-2xl font-bold text-[#0A1F2E]">
-                      {mod.title}
-                    </h3>
-                    <p className="max-w-md text-center text-[#4A6572]">{mod.desc}</p>
+                    <div className="relative z-10">
+                      <ImagePlaceholder src={mod.image} label={mod.title} size="lg" className="h-72 md:h-80" />
+                    </div>
                   </div>
                 </Card>
               </TabsContent>

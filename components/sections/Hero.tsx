@@ -194,13 +194,14 @@ export default function Hero() {
               </span>
             </a>
           </motion.div>
+        </motion.div>
 
           {/* Floating dashboard cards – positioned at button height */}
           {/* Total Revenue Card */}
           <motion.div
             animate={floatingAnimation1}
             transition={floatingTransition1}
-            className="absolute -left-2 bottom-[-2rem] z-10 hidden w-56 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-5 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg xl:block"
+            className="absolute -left-20 bottom-[-4rem] z-10 hidden w-56 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-5 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg xl:block"
           >
             <div className="mb-2 text-sm text-[#4A6572]">Total revenue</div>
             <div className="mb-2 text-3xl font-bold text-[#0A1F2E]">$18,055.94</div>
@@ -233,7 +234,7 @@ export default function Hero() {
           <motion.div
             animate={floatingAnimation2}
             transition={floatingTransition2}
-            className="absolute -right-2 bottom-[-2rem] z-20 hidden w-64 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-5 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg xl:block"
+            className="absolute -left-20 bottom-[13rem] z-20 hidden w-64 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-5 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg xl:block"
           >
             <div className="mb-4 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00BFB3] text-white shadow-[0_8px_20px_rgba(0,191,179,0.3)]">
@@ -259,7 +260,7 @@ export default function Hero() {
           <motion.div
             animate={floatingAnimation3}
             transition={floatingTransition3}
-            className="absolute -right-2 bottom-[9rem] z-10 hidden w-56 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-5 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg xl:block"
+            className="absolute -right-16 bottom-[14rem] z-10 hidden w-56 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-5 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg xl:block"
           >
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -277,7 +278,7 @@ export default function Hero() {
           <motion.div
             animate={floatingAnimation4}
             transition={floatingTransition4}
-            className="absolute -left-2 bottom-[10rem] z-10 hidden rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-4 text-left shadow-[0_24px_64px_rgba(0,100,100,0.10)] backdrop-blur-lg xl:block"
+            className="absolute -right-16 bottom-[-2rem] z-10 hidden rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-4 text-left shadow-[0_24px_64px_rgba(0,100,100,0.10)] backdrop-blur-lg xl:block"
             style={{ width: '15rem' }}
           >
             <div className="mb-3 flex items-center justify-between">
@@ -327,8 +328,8 @@ export default function Hero() {
               </span>
             </div>
           </motion.div>
-        </motion.div>
       </div>
+      <div className="hero-bottom-divider" aria-hidden="true" />
     </section>
   );
 }

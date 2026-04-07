@@ -20,7 +20,7 @@ const features = [
     title: 'Estadísticas en tiempo real',
     description:
       'Supervise el rendimiento de los resultados con información en tiempo real y métricas clave.',
-    image: '/images/features/stats.png',
+    image: 'https://i.imgur.com/DL4nxX9.png',
     color: '#00BFB3',
     bgColor: 'rgba(0, 191, 179, 0.12)',
   },
@@ -30,7 +30,7 @@ const features = [
     title: 'Vista general de citas',
     description:
       'Planifica y programa el contenido en todas tus citas de manera eficiente.',
-    image: '/images/features/appointments.png',
+    image: 'https://i.imgur.com/rWumw6L.png',
     color: '#3B82F6',
     bgColor: 'rgba(59, 130, 246, 0.12)',
   },
@@ -40,7 +40,7 @@ const features = [
     title: 'Colaboración de equipo',
     description:
       'Gestiona y mejora la comunicación de tu equipo de manera eficiente.',
-    image: '/images/features/team.png',
+    image: 'https://i.imgur.com/3YPF810.png',
     color: '#8B5CF6',
     bgColor: 'rgba(139, 92, 246, 0.12)',
   },
@@ -50,7 +50,7 @@ const features = [
     title: 'Comunicación con pacientes',
     description:
       'Gestiona las conversaciones para una coordinación fluida con tus pacientes.',
-    image: '/images/features/patients.png',
+    image: 'https://i.imgur.com/aYr03Mv.png',
     color: '#F59E0B',
     bgColor: 'rgba(245, 158, 11, 0.12)',
   },
@@ -60,7 +60,7 @@ const features = [
     title: 'Paneles personalizables',
     description:
       'Adapta tu espacio de trabajo para destacar las cosas que más te importen.',
-    image: '/images/features/dashboards.png',
+    image: 'https://i.imgur.com/E8V4o1p.png',
     color: '#EC4899',
     bgColor: 'rgba(236, 72, 153, 0.12)',
   },
@@ -143,7 +143,7 @@ export default function Features() {
                   <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
                 </div>
                 <div className="mt-auto px-4 pb-4">
-                  <ImagePlaceholder src={undefined} label={f.title} size="lg" />
+                  <ImagePlaceholder src={f.image} label={f.title} size="lg" />
                 </div>
               </motion.div>
             ))}
@@ -170,7 +170,7 @@ export default function Features() {
                     <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
                   </div>
                   <div className="mt-auto px-4 pb-4">
-                    <ImagePlaceholder src={undefined} label={f.title} size="sm" />
+                    <ImagePlaceholder src={f.image} label={f.title} size="sm" />
                   </div>
                 </motion.div>
               ))}

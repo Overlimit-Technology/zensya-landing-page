@@ -86,7 +86,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#contacto"
-              className="group hidden h-10 items-center gap-2 rounded-full border-[1.5px] border-[#CBD8DE] bg-transparent px-5 text-[15px] font-medium text-[#0A1F2E] shadow-[0_8px_24px_rgba(0,100,100,0.06)] transition-all duration-300 hover:border-[#00BFB3]/40 hover:bg-white/70 sm:inline-flex"
+              className="btn-glow btn-glow-outline group hidden h-10 items-center gap-2 rounded-full bg-transparent px-5 text-[15px] font-medium text-[#0A1F2E] shadow-[0_8px_24px_rgba(0,100,100,0.06)] transition-all duration-300 hover:bg-white/70 sm:inline-flex"
             >
               <span>Obten tu demo</span>
               <span className="relative h-4 w-4 overflow-hidden">
