@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import {
   ChartSpline,
   CalendarClock,
@@ -10,6 +11,8 @@ import {
   Receipt,
   Brain,
   ShieldCheck,
+  Plug,
+  Zap,
 } from 'lucide-react';
 import ImagePlaceholder from '@/components/ui/image-placeholder';
 
@@ -68,6 +71,25 @@ const features = [
 
 const extras = [
   {
+    id: 'integration',
+    icon: Plug,
+    title: 'Integracion sin esfuerzo',
+    description:
+      'Conecta con tus herramientas favoritas en minutos sin necesidad de codigo.',
+    color: '#00BFB3',
+    bgColor: 'rgba(0, 191, 179, 0.1)',
+  },
+  {
+    id: 'reports',
+    icon: null,
+    title: 'Reportes inteligentes',
+    description:
+      'Genera informes detallados automaticamente con analisis impulsados por IA.',
+    color: '#3B82F6',
+    bgColor: 'rgba(59, 130, 246, 0.1)',
+    imageIcon: '/images/Mesa%20de%20trabajo%204.png',
+  },
+  {
     id: 'billing',
     icon: Receipt,
     title: 'Boletas y cotizaciones',
@@ -75,6 +97,15 @@ const extras = [
       'Sistema de facturacion integrado que simplifica tus finanzas clinicas.',
     color: '#8B5CF6',
     bgColor: 'rgba(139, 92, 246, 0.1)',
+  },
+  {
+    id: 'automation',
+    icon: Zap,
+    title: 'Automatiza tu flujo',
+    description:
+      'Automatiza tareas repetitivas y enfocate en lo que realmente importa.',
+    color: '#F59E0B',
+    bgColor: 'rgba(245, 158, 11, 0.1)',
   },
   {
     id: 'ai',
@@ -176,7 +207,7 @@ export default function Features() {
               ))}
             </div>
 
-            {/* Row 3: three extra feature cards */}
+            {/* Row 3: six extra feature cards (merged from UniqueFeatures) */}
             <div className="grid gap-5 md:col-span-2 md:grid-cols-3">
               {extras.map((f, i) => (
                 <motion.div
@@ -184,7 +215,7 @@ export default function Features() {
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: (i + 5) * 0.1, ease: 'easeOut' }}
+                  transition={{ duration: 0.45, delay: (i + 5) * 0.08, ease: 'easeOut' }}
                   className="card-3d group flex flex-col overflow-hidden"
                 >
                   <div className="p-6 text-center md:p-8">
@@ -192,7 +223,18 @@ export default function Features() {
                       className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
                       style={{ backgroundColor: f.bgColor }}
                     >
-                      <f.icon className="h-6 w-6" style={{ color: f.color }} />
+                      {f.imageIcon ? (
+                        <div className="relative h-7 w-7">
+                          <Image
+                            src={f.imageIcon}
+                            alt={f.title}
+                            fill
+                            className="object-contain"
+                          />
+                        </div>
+                      ) : (
+                        f.icon && <f.icon className="h-6 w-6" style={{ color: f.color }} />
+                      )}
                     </div>
                     <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
                     <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>

@@ -76,12 +76,12 @@ export default function HowToUse() {
                   <div className="absolute -right-3 top-12 hidden h-[2px] w-6 bg-gradient-to-r from-[#CBD8DE] to-transparent lg:block" />
                 )}
 
-                <div className="card-3d flex h-full flex-col p-8 text-center md:p-10">
+                <div className="card-3d flex h-full flex-col p-10 text-center md:p-12">
                   <div
-                    className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
+                    className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
                     style={{ backgroundColor: step.bgColor }}
                   >
-                    <step.icon className="h-8 w-8" style={{ color: step.color }} />
+                    <step.icon className="h-10 w-10" style={{ color: step.color }} />
                   </div>
 
                   <span

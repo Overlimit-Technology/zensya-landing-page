@@ -1,9 +1,41 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { Sparkles, CircleCheck as CheckCircle, Zap, Shield, Activity, Calendar, TrendingUp, Plus, ArrowUpRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { motion, useMotionValue, useSpring, useInView } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { Sparkles, CircleCheck as CheckCircle, Zap, Shield, Activity, Calendar, TrendingUp, Plus, ArrowUpRight, Star, Users, Award, Cpu } from 'lucide-react';
+
+function HeroCounter({ value, suffix = '' }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const motionValue = useMotionValue(0);
+  const springValue = useSpring(motionValue, { duration: 1800 });
+  const isInView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (isInView) {
+      motionValue.set(value);
+    }
+  }, [isInView, motionValue, value]);
+
+  useEffect(() => {
+    const unsubscribe = springValue.on('change', (latest) => {
+      if (ref.current) {
+        const hasDecimal = value % 1 !== 0;
+        ref.current.textContent = `${hasDecimal ? latest.toFixed(1) : Math.floor(latest)}${suffix}`;
+      }
+    });
+    return unsubscribe;
+  }, [springValue, suffix, value]);
+
+  return <span ref={ref}>0{suffix}</span>;
+}
+
+const heroStats = [
+  { value: 100, suffix: 'k+', label: 'Resenas positivas', icon: Star },
+  { value: 78, suffix: 'k+', label: 'Usuarios satisfechos', icon: Users },
+  { value: 9.5, suffix: '/10', label: 'Calificacion general', icon: Award },
+  { value: 99, suffix: '%', label: 'Automatizacion', icon: Cpu },
+];
 
 export default function Hero() {
   const floatingAnimation1 = { y: [0, -20, 0] };
@@ -151,7 +183,7 @@ export default function Hero() {
               { icon: CheckCircle, label: 'Personalizable' },
               { icon: Zap, label: 'Maximo rendimiento' },
               { icon: Shield, label: 'Maxima seguridad' },
-            ].map((item, i) => (
+            ].map((item) => (
               <motion.div
                 key={item.label}
                 whileHover={{ scale: 1.05, y: -2 }}

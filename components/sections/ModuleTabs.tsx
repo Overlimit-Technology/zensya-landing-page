@@ -93,9 +93,9 @@ export default function ModuleTabs() {
                 <TabsTrigger
                   key={mod.value}
                   value={mod.value}
-                  className="rounded-xl text-[#4A6572] transition-all duration-300 data-[state=active]:bg-[#0A1F2E] data-[state=active]:text-white data-[state=active]:shadow-[0_4px_12px_rgba(10,31,46,0.2)]"
+                  className="rounded-xl text-[#4A6572] transition-all duration-300 data-[state=active]:bg-[#0A1F2E] data-[state=active]:text-white data-[state=active]:shadow-[0_4px_12px_rgba(10,31,46,0.2)] [&_svg]:data-[state=active]:text-white [&_svg]:text-[#4A6572]"
                 >
-                  <mod.icon className="h-4 w-4 md:mr-2" />
+                  <mod.icon className="h-4 w-4 transition-colors duration-300 md:mr-2" style={{ fill: 'none', stroke: 'currentColor' }} />
                   <span className="hidden md:inline">{mod.label}</span>
                 </TabsTrigger>
               ))}

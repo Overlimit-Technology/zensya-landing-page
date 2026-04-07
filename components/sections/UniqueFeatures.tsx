@@ -77,40 +77,37 @@ export default function UniqueFeatures() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, index) => {
-            const fromLeft = index % 2 === 0;
-            return (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, x: fromLeft ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.1,
-                  ease: 'easeOut',
-                }}
-              >
-                <div className="card-3d group flex h-full flex-col p-5 text-center md:p-7">
-                  <div
-                    className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
-                    style={{ backgroundColor: feature.bgColor }}
-                  >
-                    <feature.icon
-                      className="h-5 w-5"
-                      style={{ color: feature.color }}
-                    />
-                  </div>
-                  <h3 className="mb-2 text-lg font-semibold text-[#111827]">
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#6B7280]">
-                    {feature.description}
-                  </p>
+          {features.map((feature, index) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.08,
+                ease: 'easeOut',
+              }}
+            >
+              <div className="card-3d group flex h-full min-h-[220px] flex-col items-center p-7 text-center transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(0,191,179,0.10)]">
+                <div
+                  className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
+                  style={{ backgroundColor: feature.bgColor }}
+                >
+                  <feature.icon
+                    className="h-6 w-6"
+                    style={{ color: feature.color }}
+                  />
                 </div>
-              </motion.div>
-            );
-          })}
+                <h3 className="mb-2 text-lg font-semibold text-[#111827]">
+                  {feature.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#6B7280]">
+                  {feature.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
