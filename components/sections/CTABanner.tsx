@@ -83,8 +83,8 @@ export default function CTABanner() {
               </a>
               <a
                 href="#precios"
-                className="btn-glow btn-glow-outline inline-flex h-14 items-center rounded-full bg-white/10 px-8 text-base font-semibold text-white backdrop-blur-sm"
-              >
+                className="btn-glow btn-glow-outline inline-flex h-14 items-center rounded-full bg-white/10 px-8 text-base font-semibold text-[#00BFB3] backdrop-blur-sm"
+                >
                 Ver precios
               </a>
             </motion.div>
