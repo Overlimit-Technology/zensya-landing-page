@@ -6,7 +6,6 @@ import Hero from '@/components/sections/Hero';
 import LogoMarquee from '@/components/sections/LogoMarquee';
 import Features from '@/components/sections/Features';
 import SectionDivider from '@/components/sections/SectionDivider';
-
 // Lazy-load below-the-fold sections
 const Benefits = dynamic(() => import('@/components/sections/Benefits'));
 //const VideoMarquee = dynamic(() => import('@/components/sections/VideoMarquee'));

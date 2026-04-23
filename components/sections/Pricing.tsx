@@ -2,8 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Check } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Check, Plus, ArrowUpRight } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { BillingCycle, getPlanPrice, plans } from '@/lib/plans';
 
@@ -86,7 +85,7 @@ export default function Pricing() {
                     </span>
                   </div>
                 )}
-                <div className="pricing-gradient-card-inner group h-full">
+                <div className="pricing-gradient-card-inner h-full">
                   <div className={`flex flex-col space-y-1.5 p-6 ${plan.popular ? 'pt-9' : ''}`}>
                     <h3 className="text-2xl font-bold text-[#0A1F2E]">{plan.name}</h3>
                     <p className="mt-2 text-sm leading-6 text-[#4A6572]">{plan.description}</p>
@@ -108,17 +107,27 @@ export default function Pricing() {
                         </li>
                       ))}
                     </ul>
-                    <Button
+                    <button
                       type="button"
                       onClick={() => handleSelectPlan(plan.id)}
                       className={
                         plan.popular
-                          ? 'btn-glow btn-glow-teal w-full rounded-full py-5 text-base font-semibold text-white'
-                          : 'w-full rounded-full border border-[#CBD8DE] bg-white py-5 text-base font-semibold text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#00BFB3]/40 hover:bg-[#F5FAFD]'
+                          ? 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#00BFB3] py-4 text-base font-semibold text-white shadow-[0_0_18px_rgba(0,191,179,0.2),0_12px_36px_rgba(10,31,46,0.22)] transition-all duration-300 hover:bg-[#00A89D] hover:shadow-[0_0_28px_rgba(0,191,179,0.35),0_16px_48px_rgba(10,31,46,0.28)] hover:-translate-y-0.5'
+                          : 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#CBD8DE] bg-white py-4 text-base font-semibold text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#00BFB3] hover:shadow-[0_8px_24px_rgba(0,191,179,0.12)] hover:-translate-y-0.5'
                       }
                     >
-                      Solicitar este plan
-                    </Button>
+                      <span>
+                        {plan.id === 'basic'
+                          ? 'Comenzar ahora'
+                          : plan.id === 'pro'
+                            ? 'Elegir Pro'
+                            : 'Contactar ventas'}
+                      </span>
+                      <span className="relative h-5 w-5 overflow-hidden">
+                        <Plus className="absolute inset-0 h-5 w-5 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
+                        <ArrowUpRight className="absolute inset-0 h-5 w-5 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />
+                      </span>
+                    </button>
                   </div>
                 </div>
               </div>
