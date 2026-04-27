@@ -159,7 +159,7 @@ export default function Contact() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="mb-14 text-center"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
+          <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
             Contacto y ventas
           </span>
           <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">

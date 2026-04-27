@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { LogIn, Upload, Settings, Check } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 export default function HowToUse() {
   const steps = [
@@ -42,23 +43,19 @@ export default function HowToUse() {
   return (
     <section className="py-24">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-16 text-center"
-        >
-          <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
-            Como empezar
-          </span>
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
-            Cuatro pasos para comenzar
-          </h2>
-          <p className="mx-auto max-w-xl text-lg text-[#4A6572]">
-            Contratar y comenzar a usar Zensya es rapido y sencillo
-          </p>
-        </motion.div>
+        <ScrollReveal>
+          <div className="mb-12 text-center">
+            <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
+              Cómo empezar
+            </span>
+            <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
+              Cuatro pasos para comenzar
+            </h2>
+            <p className="mx-auto max-w-xl text-lg text-[#4A6572]">
+              Contratar y comenzar a usar Zensya es rápido y sencillo
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -76,12 +73,12 @@ export default function HowToUse() {
                   <div className="absolute -right-3 top-12 hidden h-[2px] w-6 bg-gradient-to-r from-[#CBD8DE] to-transparent lg:block" />
                 )}
 
-                <div className="card-3d flex h-full flex-col p-10 text-center md:p-12">
+                <div className="card-3d flex h-full flex-col p-6 text-center md:p-8">
                   <div
-                    className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
+                    className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
                     style={{ backgroundColor: step.bgColor }}
                   >
-                    <step.icon className="h-10 w-10" style={{ color: step.color }} />
+                    <step.icon className="h-7 w-7" style={{ color: step.color }} />
                   </div>
 
                   <span

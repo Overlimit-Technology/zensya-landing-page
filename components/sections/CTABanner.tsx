@@ -15,8 +15,8 @@ export default function CTABanner() {
           className="relative overflow-hidden rounded-[2rem] bg-[#0A1F2E] p-12 md:p-20"
         >
           {/* Decorative background elements */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,191,179,0.15),transparent_60%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.1),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(84,197,197,0.15),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(127,216,216,0.1),transparent_60%)]" />
           <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#54C5C5]/10 blur-[100px]" />
           <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-[#7FD8D8]/10 blur-[100px]" />
 
