@@ -98,67 +98,77 @@ export default function Testimonials() {
           <p className="text-lg text-[#4A6572]">Mas de 1,000 clinicas confian en Zensya</p>
         </motion.div>
 
-        {/* Main testimonial */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mx-auto mb-16 max-w-3xl"
-        >
-          <div className="card-3d group">
-            <div className="p-8 md:p-10">
-              <div className="mb-6 flex items-center justify-between">
-                <div className="flex gap-1">
-                  {[...Array(mainTestimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-[#00BFB3] text-[#00BFB3]" />
+        <div className="testimonials-split-layout grid items-stretch gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+          {/* Main testimonial */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="min-w-0"
+          >
+            <div className="card-3d group flex h-full">
+              <div className="flex h-full flex-col justify-between p-7 md:p-9">
+                <div>
+                  <div className="mb-6 flex items-center justify-between">
+                    <div className="flex gap-1">
+                      {[...Array(mainTestimonial.rating)].map((_, i) => (
+                        <Star key={i} className="h-5 w-5 fill-[#00BFB3] text-[#00BFB3]" />
+                      ))}
+                    </div>
+                    <Quote className="h-9 w-9 text-[#00BFB3]/20" />
+                  </div>
+                  <p className="mb-8 text-lg leading-relaxed text-[#0A1F2E]/80 md:text-xl xl:text-2xl">
+                    &ldquo;{mainTestimonial.content}&rdquo;
+                  </p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-[#00BFB3] to-[#0A1F2E] p-[2px]">
+                    <img
+                      src={mainTestimonial.image}
+                      alt={mainTestimonial.name}
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-base font-semibold text-[#0A1F2E]">{mainTestimonial.name}</div>
+                    <div className="text-sm text-[#4A6572]">{mainTestimonial.role}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Diagonal marquee column */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.12, ease: 'easeOut' }}
+            className="testimonial-marquee-panel relative min-w-0 overflow-hidden rounded-[2rem] border border-white/80 bg-white/60 py-8 shadow-[0_20px_60px_rgba(15,23,42,0.08)]"
+          >
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.5)_48%,rgba(234,247,245,0.72)_100%)]" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F5FAFD] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#EAF7F5] to-transparent" />
+
+            <div className="relative space-y-6">
+              <div className="testimonial-diagonal-row relative overflow-hidden">
+                <div className="testimonial-row testimonial-row-ltr">
+                  {row1.map((t, i) => (
+                    <TestimonialCard key={`r1-${i}`} testimonial={t} />
                   ))}
                 </div>
-                <Quote className="h-8 w-8 text-[#00BFB3]/20" />
               </div>
-              <p className="mb-8 text-xl leading-relaxed text-[#0A1F2E]/80 md:text-2xl">
-                &ldquo;{mainTestimonial.content}&rdquo;
-              </p>
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-14 overflow-hidden rounded-full bg-gradient-to-br from-[#00BFB3] to-[#0A1F2E] p-[2px]">
-                  <img
-                    src={mainTestimonial.image}
-                    alt={mainTestimonial.name}
-                    className="h-full w-full rounded-full object-cover"
-                  />
-                </div>
-                <div>
-                  <div className="text-base font-semibold text-[#0A1F2E]">{mainTestimonial.name}</div>
-                  <div className="text-sm text-[#4A6572]">{mainTestimonial.role}</div>
+
+              <div className="testimonial-diagonal-row testimonial-diagonal-row-offset relative overflow-hidden">
+                <div className="testimonial-row testimonial-row-rtl">
+                  {row2.map((t, i) => (
+                    <TestimonialCard key={`r2-${i}`} testimonial={t} />
+                  ))}
                 </div>
               </div>
             </div>
-          </div>
-        </motion.div>
-
-        {/* Double marquee rows */}
-        <div className="space-y-6">
-          {/* Row 1: left to right */}
-          <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F5FAFD] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#F5FAFD] to-transparent" />
-            <div className="testimonial-row testimonial-row-ltr">
-              {row1.map((t, i) => (
-                <TestimonialCard key={`r1-${i}`} testimonial={t} />
-              ))}
-            </div>
-          </div>
-
-          {/* Row 2: right to left */}
-          <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F5FAFD] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#F5FAFD] to-transparent" />
-            <div className="testimonial-row testimonial-row-rtl">
-              {row2.map((t, i) => (
-                <TestimonialCard key={`r2-${i}`} testimonial={t} />
-              ))}
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
