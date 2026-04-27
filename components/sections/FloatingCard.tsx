@@ -52,7 +52,7 @@ export default function FloatingCard() {
           />
 
           {/* Teal glow orb */}
-          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#00BFB3]/20 blur-3xl" />
+          <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#54C5C5]/20 blur-3xl" />
           <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-full bg-[#38BDF8]/15 blur-3xl" />
 
           {/* Card content */}
@@ -61,8 +61,8 @@ export default function FloatingCard() {
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00BFB3]/20">
-                    <Sparkles className="h-4 w-4 text-[#00BFB3]" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#54C5C5]/20">
+                    <Sparkles className="h-4 w-4 text-[#54C5C5]" />
                   </div>
                   <span className="text-lg font-bold tracking-tight text-white">Zensya</span>
                 </div>
@@ -70,8 +70,8 @@ export default function FloatingCard() {
                   Clinical Management
                 </p>
               </div>
-              <div className="rounded-full bg-[#00BFB3]/15 px-3 py-1">
-                <span className="text-[11px] font-semibold text-[#00BFB3]">PRO</span>
+              <div className="rounded-full bg-[#54C5C5]/15 px-3 py-1">
+                <span className="text-[11px] font-semibold text-[#54C5C5]">PRO</span>
               </div>
             </div>
 

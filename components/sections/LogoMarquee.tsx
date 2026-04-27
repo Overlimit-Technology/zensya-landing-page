@@ -35,8 +35,8 @@ export default function LogoMarquee() {
               key={index}
               className="mx-6 inline-flex items-center gap-3 px-5 py-2.5"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(0,191,179,0.08)]">
-                <span className="text-sm font-bold text-[#00BFB3]">{logo.charAt(0)}</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(84,197,197,0.08)]">
+                <span className="text-sm font-bold text-[#54C5C5]">{logo.charAt(0)}</span>
               </span>
               <span className="text-[1.1rem] font-semibold tracking-[-0.01em] text-slate-400 transition-colors duration-500 hover:text-[#0A1F2E]">
                 {logo}

@@ -11,7 +11,7 @@ const platforms = [
   { name: 'TikTok', icon: 'tiktok', color: '#000000' },
   { name: 'Telegram', icon: 'telegram', color: '#26A5E4' },
   { name: 'Meta', icon: 'meta', color: '#0668E1' },
-  { name: 'Klap', initials: 'K', color: '#00BFB3' },
+  { name: 'Klap', initials: 'K', color: '#54C5C5' },
   {
     name: 'Excel',
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Microsoft_Office_Excel_%282019%E2%80%932025%29.svg/1280px-Microsoft_Office_Excel_%282019%E2%80%932025%29.svg.png',
@@ -28,7 +28,7 @@ const modalPlatforms = [
     color: '#B7472A',
   },
   { name: 'SII Chile', initials: 'SII', color: '#006CB7' },
-  { name: 'Fintoc', initials: 'F', color: '#00BFB3' },
+  { name: 'Fintoc', initials: 'F', color: '#54C5C5' },
   {
     name: 'Claude',
     image: 'https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/claude-color.png',
@@ -151,10 +151,10 @@ export default function PlatformIntegrations() {
             transition={{ duration: 0.4, delay: platforms.length * 0.06, ease: 'easeOut' }}
             className="integration-card group flex flex-col items-center gap-3 rounded-2xl border border-[#E8F0F4] bg-white p-6 text-center"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8E3E8] bg-[#0A1F2E] text-white transition-all duration-300 group-hover:border-[#00BFB3] group-hover:bg-[#00BFB3]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8E3E8] bg-[#0A1F2E] text-white transition-all duration-300 group-hover:border-[#54C5C5] group-hover:bg-[#54C5C5]">
               <ChevronRight className="h-5 w-5" />
             </span>
-            <span className="text-sm font-semibold text-[#0A1F2E] transition-colors duration-300 group-hover:text-[#00BFB3]">
+            <span className="text-sm font-semibold text-[#0A1F2E] transition-colors duration-300 group-hover:text-[#54C5C5]">
               Ver mas
             </span>
           </motion.button>
@@ -169,7 +169,7 @@ export default function PlatformIntegrations() {
         >
           <a
             href="#contacto"
-            className="inline-flex items-center gap-1.5 text-base font-semibold text-[#00BFB3] transition-colors hover:text-[#00A89D]"
+            className="inline-flex items-center gap-1.5 text-base font-semibold text-[#54C5C5] transition-colors hover:text-[#00A89D]"
           >
             Necesitas una integracion personalizada? Hablemos
             <span aria-hidden="true">&rarr;</span>
@@ -202,7 +202,7 @@ export default function PlatformIntegrations() {
 
               <div className="relative flex items-start justify-between gap-6 border-b border-[#E8F0F4] px-6 py-6 md:px-8">
                 <div>
-                  <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#CBD8DE]/70 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#00BFB3]">
+                  <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#CBD8DE]/70 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#54C5C5]">
                     <Brain className="h-3.5 w-3.5" />
                     Ecosistema Zensya
                   </span>
@@ -216,7 +216,7 @@ export default function PlatformIntegrations() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D8E3E8] bg-white text-[#0A1F2E] shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-[#00BFB3]/50 hover:text-[#00BFB3]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D8E3E8] bg-white text-[#0A1F2E] shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-[#54C5C5]/50 hover:text-[#54C5C5]"
                   aria-label="Cerrar modal"
                 >
                   <X className="h-5 w-5" />

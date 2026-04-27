@@ -62,7 +62,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CBD8DE]/40 bg-white/80 text-[#4A6572] transition-all duration-300 hover:border-[#00BFB3]/30 hover:bg-[rgba(0,191,179,0.05)] hover:text-[#00BFB3]"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CBD8DE]/40 bg-white/80 text-[#4A6572] transition-all duration-300 hover:border-[#54C5C5]/30 hover:bg-[rgba(0,191,179,0.05)] hover:text-[#54C5C5]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -81,7 +81,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#00BFB3]"
+                      className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#54C5C5]"
                     >
                       {link.label}
                     </a>
@@ -98,13 +98,13 @@ export default function Footer() {
               &copy; 2026 Zensya. Todos los derechos reservados.
             </p>
             <div className="flex gap-6">
-              <a href="#" className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#00BFB3]">
+              <a href="#" className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#54C5C5]">
                 Privacidad
               </a>
-              <a href="#" className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#00BFB3]">
+              <a href="#" className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#54C5C5]">
                 Terminos
               </a>
-              <a href="#" className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#00BFB3]">
+              <a href="#" className="text-sm text-[#4A6572] transition-colors duration-300 hover:text-[#54C5C5]">
                 Cookies
               </a>
             </div>

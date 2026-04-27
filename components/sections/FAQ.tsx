@@ -63,9 +63,9 @@ export default function FAQ() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="card-3d !border-b-0 px-6 data-[state=open]:!border-[rgba(0,191,179,0.35)]"
+                className="card-3d !border-b-0 px-6 data-[state=open]:!border-[rgba(84,197,197,0.35)]"
               >
-                <AccordionTrigger className="py-6 text-left text-[#0A1F2E] hover:no-underline [&[data-state=open]>svg]:text-[#00BFB3]">
+                <AccordionTrigger className="py-6 text-left text-[#0A1F2E] hover:no-underline [&[data-state=open]>svg]:text-[#54C5C5]">
                   <span className="text-lg font-semibold">{faq.question}</span>
                 </AccordionTrigger>
                 <AccordionContent className="pb-6 leading-relaxed text-[#4A6572]">

@@ -17,8 +17,8 @@ export default function CTABanner() {
           {/* Decorative background elements */}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,191,179,0.15),transparent_60%)]" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.1),transparent_60%)]" />
-          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#00BFB3]/10 blur-[100px]" />
-          <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-[#38BDF8]/10 blur-[100px]" />
+          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#54C5C5]/10 blur-[100px]" />
+          <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-[#7FD8D8]/10 blur-[100px]" />
 
           {/* Grid pattern overlay */}
           <div
@@ -49,7 +49,7 @@ export default function CTABanner() {
               className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl"
             >
               Transforma tu clínica{' '}
-              <span className="bg-gradient-to-r from-[#00BFB3] to-[#38BDF8] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#54C5C5] to-[#7FD8D8] bg-clip-text text-transparent">
                 hoy mismo
               </span>
             </motion.h2>
@@ -73,7 +73,7 @@ export default function CTABanner() {
             >
               <a
                 href="#contacto"
-                className="btn-glow btn-glow-teal group relative inline-flex h-14 items-center gap-2.5 rounded-full bg-[#00BFB3] px-8 text-base font-semibold text-white"
+                className="btn-glow btn-glow-teal group relative inline-flex h-14 items-center gap-2.5 rounded-full bg-[#54C5C5] px-8 text-base font-semibold text-white"
               >
                 <span>Registrate ahora</span>
                 <span className="relative h-4 w-4 overflow-hidden">
@@ -83,7 +83,7 @@ export default function CTABanner() {
               </a>
               <a
                 href="#precios"
-                className="btn-glow btn-glow-outline inline-flex h-14 items-center rounded-full bg-white/10 px-8 text-base font-semibold text-[#00BFB3] backdrop-blur-sm"
+                className="btn-glow btn-glow-outline inline-flex h-14 items-center rounded-full bg-white/10 px-8 text-base font-semibold text-[#54C5C5] backdrop-blur-sm"
                 >
                 Ver precios
               </a>

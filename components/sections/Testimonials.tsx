@@ -56,14 +56,14 @@ function TestimonialCard({ testimonial }: { testimonial: typeof testimonials[num
     <div className="w-80 flex-shrink-0 rounded-2xl border border-[#E8F0F4] bg-white p-6">
       <div className="mb-3 flex gap-1">
         {[...Array(testimonial.rating)].map((_, i) => (
-          <Star key={i} className="h-4 w-4 fill-[#00BFB3] text-[#00BFB3]" />
+          <Star key={i} className="h-4 w-4 fill-[#54C5C5] text-[#54C5C5]" />
         ))}
       </div>
       <p className="mb-4 text-sm leading-relaxed text-[#0A1F2E]/80">
         &ldquo;{testimonial.content}&rdquo;
       </p>
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#00BFB3] to-[#0A1F2E] text-xs font-bold text-white">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#54C5C5] to-[#0A1F2E] text-xs font-bold text-white">
           {testimonial.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
         </div>
         <div>
@@ -111,16 +111,16 @@ export default function Testimonials() {
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex gap-1">
                   {[...Array(mainTestimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-[#00BFB3] text-[#00BFB3]" />
+                    <Star key={i} className="h-5 w-5 fill-[#54C5C5] text-[#54C5C5]" />
                   ))}
                 </div>
-                <Quote className="h-8 w-8 text-[#00BFB3]/20" />
+                <Quote className="h-8 w-8 text-[#54C5C5]/20" />
               </div>
               <p className="mb-8 text-xl leading-relaxed text-[#0A1F2E]/80 md:text-2xl">
                 &ldquo;{mainTestimonial.content}&rdquo;
               </p>
               <div className="flex items-center gap-4">
-                <div className="h-14 w-14 overflow-hidden rounded-full bg-gradient-to-br from-[#00BFB3] to-[#0A1F2E] p-[2px]">
+                <div className="h-14 w-14 overflow-hidden rounded-full bg-gradient-to-br from-[#54C5C5] to-[#0A1F2E] p-[2px]">
                   <img
                     src={mainTestimonial.image}
                     alt={mainTestimonial.name}

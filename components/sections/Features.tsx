@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import {
   ChartSpline,
@@ -15,6 +14,7 @@ import {
   Zap,
 } from 'lucide-react';
 import ImagePlaceholder from '@/components/ui/image-placeholder';
+import ScrollReveal from './ScrollReveal';
 
 const features = [
   {
@@ -24,8 +24,8 @@ const features = [
     description:
       'Supervise el rendimiento de los resultados con información en tiempo real y métricas clave.',
     image: 'https://i.imgur.com/DL4nxX9.png',
-    color: '#00BFB3',
-    bgColor: 'rgba(0, 191, 179, 0.12)',
+    color: '#54C5C5',
+    bgColor: 'rgba(84, 197, 197, 0.12)',
   },
   {
     id: 'appointments',
@@ -70,60 +70,16 @@ const features = [
 ];
 
 const extras = [
+  { icon: Plug, title: 'Integraciones', color: '#54C5C5' },
+  { icon: Brain, title: 'IA clínica', color: '#3B82F6' },
+  { icon: Receipt, title: 'Facturación', color: '#8B5CF6' },
+  { icon: Zap, title: 'Automatización', color: '#F59E0B' },
+  { icon: ShieldCheck, title: 'Seguridad', color: '#10B981' },
   {
-    id: 'integration',
-    icon: Plug,
-    title: 'Integracion sin esfuerzo',
-    description:
-      'Conecta con tus herramientas favoritas en minutos sin necesidad de codigo.',
-    color: '#00BFB3',
-    bgColor: 'rgba(0, 191, 179, 0.1)',
-  },
-  {
-    id: 'reports',
     icon: null,
-    title: 'Reportes inteligentes',
-    description:
-      'Genera informes detallados automaticamente con analisis impulsados por IA.',
-    color: '#3B82F6',
-    bgColor: 'rgba(59, 130, 246, 0.1)',
-    imageIcon: '/images/Mesa%20de%20trabajo%204.png',
-  },
-  {
-    id: 'billing',
-    icon: Receipt,
-    title: 'Boletas y cotizaciones',
-    description:
-      'Sistema de facturacion integrado que simplifica tus finanzas clinicas.',
-    color: '#8B5CF6',
-    bgColor: 'rgba(139, 92, 246, 0.1)',
-  },
-  {
-    id: 'automation',
-    icon: Zap,
-    title: 'Automatiza tu flujo',
-    description:
-      'Automatiza tareas repetitivas y enfocate en lo que realmente importa.',
-    color: '#F59E0B',
-    bgColor: 'rgba(245, 158, 11, 0.1)',
-  },
-  {
-    id: 'ai',
-    icon: Brain,
-    title: 'IA que simplifica',
-    description:
-      'Inteligencia artificial que te ayuda con diagnosticos y decisiones clinicas.',
+    title: 'Reportes IA',
     color: '#EC4899',
-    bgColor: 'rgba(236, 72, 153, 0.1)',
-  },
-  {
-    id: 'security',
-    icon: ShieldCheck,
-    title: 'Seguridad avanzada',
-    description:
-      'Cifrado de extremo a extremo y cumplimiento con regulaciones medicas.',
-    color: '#10B981',
-    bgColor: 'rgba(16, 185, 129, 0.1)',
+    imageIcon: '/images/Mesa%20de%20trabajo%204.png',
   },
 ];
 
@@ -133,116 +89,91 @@ export default function Features() {
       <div className="py-24">
         <div className="container mx-auto px-6">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="mb-14 text-center"
-          >
-            <span className="mb-4 inline-block rounded-full border border-[#E5E7EB] bg-white px-4 py-1.5 text-[13px] font-medium text-[#4B5563]">
-              Software 100% personalizable
-            </span>
-            <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#111827] md:text-5xl">
-              Todo en una solución
-            </h2>
-            <p className="mx-auto max-w-2xl text-lg text-[#6B7280]">
-              Cada módulo de Zensya está diseñado para integrarse perfectamente con los demás. Sin fricciones, sin datos perdidos.
-            </p>
-          </motion.div>
+          <ScrollReveal>
+            <div className="mb-14 text-center">
+              <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
+                Software 100% personalizable
+              </span>
+              <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#111827] md:text-5xl">
+                Todo en una solución
+              </h2>
+              <p className="mx-auto max-w-2xl text-lg text-[#6B7280]">
+                Cada módulo de Zensya está diseñado para integrarse perfectamente con los demás. Sin fricciones, sin datos perdidos.
+              </p>
+            </div>
+          </ScrollReveal>
 
-          {/* Bento grid */}
+          {/* Bento grid — 2 hero cards + 3 secondary */}
           <div className="grid auto-rows-auto gap-5 md:grid-cols-2">
-            {/* Row 1: two large cards */}
-            {features.slice(0, 2).map((f, i) => (
-              <motion.div
+            {features.slice(0, 2).map((f) => (
+              <div
                 key={f.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.1, ease: 'easeOut' }}
                 className="card-3d group flex flex-col overflow-hidden"
               >
-                <div className="p-5 pb-4 text-center md:p-7 md:pb-4">
+                <div className="p-5 pb-3 text-center md:p-6 md:pb-3">
                   <div
-                    className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
+                    className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
                     style={{ backgroundColor: f.bgColor }}
                   >
                     <f.icon className="h-5 w-5" style={{ color: f.color }} strokeWidth={1.8} />
                   </div>
-                  <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
+                  <h3 className="mb-1.5 text-lg font-semibold text-[#111827]">{f.title}</h3>
                   <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
                 </div>
                 <div className="mt-auto px-4 pb-4">
                   <ImagePlaceholder src={f.image} label={f.title} size="lg" />
                 </div>
-              </motion.div>
+              </div>
             ))}
 
-            {/* Row 2: three cards with images */}
             <div className="grid gap-5 md:col-span-2 md:grid-cols-3">
-              {features.slice(2).map((f, i) => (
-                <motion.div
+              {features.slice(2).map((f) => (
+                <div
                   key={f.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: (i + 2) * 0.1, ease: 'easeOut' }}
                   className="card-3d group flex flex-col overflow-hidden"
                 >
-                  <div className="p-5 pb-4 text-center md:p-7 md:pb-4">
+                  <div className="p-5 pb-3 text-center md:p-6 md:pb-3">
                     <div
-                      className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
+                      className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
                       style={{ backgroundColor: f.bgColor }}
                     >
                       <f.icon className="h-5 w-5" style={{ color: f.color }} />
                     </div>
-                    <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
+                    <h3 className="mb-1.5 text-lg font-semibold text-[#111827]">{f.title}</h3>
                     <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
                   </div>
                   <div className="mt-auto px-4 pb-4">
                     <ImagePlaceholder src={f.image} label={f.title} size="sm" />
                   </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Row 3: six extra feature cards (merged from UniqueFeatures) */}
-            <div className="grid gap-5 md:col-span-2 md:grid-cols-3">
-              {extras.map((f, i) => (
-                <motion.div
-                  key={f.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: (i + 5) * 0.08, ease: 'easeOut' }}
-                  className="card-3d group flex flex-col overflow-hidden"
-                >
-                  <div className="p-6 text-center md:p-8">
-                    <div
-                      className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                      style={{ backgroundColor: f.bgColor }}
-                    >
-                      {f.imageIcon ? (
-                        <div className="relative h-7 w-7">
-                          <Image
-                            src={f.imageIcon}
-                            alt={f.title}
-                            fill
-                            className="object-contain"
-                          />
-                        </div>
-                      ) : (
-                        f.icon && <f.icon className="h-6 w-6" style={{ color: f.color }} />
-                      )}
-                    </div>
-                    <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
-                    <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
-                  </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
+
+          {/* Extras — compact icon strip */}
+          <ScrollReveal delay={0.15}>
+            <div className="mx-auto mt-10 max-w-4xl">
+              <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
+                {extras.map((f) => (
+                  <div
+                    key={f.title}
+                    className="group flex flex-col items-center gap-2.5 rounded-2xl border border-transparent bg-white/60 p-4 text-center transition-all duration-300 hover:border-[#54C5C5]/20 hover:bg-white hover:shadow-[0_8px_24px_rgba(84,197,197,0.08)]"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5FAFD] transition-transform duration-300 group-hover:scale-110">
+                      {f.imageIcon ? (
+                        <div className="relative h-5 w-5">
+                          <Image src={f.imageIcon} alt={f.title} fill className="object-contain" />
+                        </div>
+                      ) : (
+                        f.icon && <f.icon className="h-5 w-5" style={{ color: f.color }} />
+                      )}
+                    </div>
+                    <span className="text-xs font-semibold text-[#4A6572]">{f.title}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -50,8 +50,8 @@ export default function Stats() {
       suffix: '/10',
       label: 'Calificacion general',
       icon: Award,
-      color: '#00BFB3',
-      bgColor: 'rgba(0, 191, 179, 0.1)',
+      color: '#54C5C5',
+      bgColor: 'rgba(84, 197, 197, 0.1)',
     },
     {
       value: 99,
@@ -89,9 +89,9 @@ export default function Stats() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1, ease: 'easeOut' }}
                 >
-                  <div className="card-3d p-5 md:p-6 text-center group transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,191,179,0.15)] hover:-translate-y-2">
-                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(0,191,179,0.1)] transition-all duration-300 group-hover:scale-110">
-                      <stat.icon className="h-5 w-5 text-[#00BFB3]" />
+                  <div className="card-3d p-5 md:p-6 text-center group transition-all duration-300 hover:shadow-[0_20px_50px_rgba(84,197,197,0.15)] hover:-translate-y-2">
+                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(84,197,197,0.1)] transition-all duration-300 group-hover:scale-110">
+                      <stat.icon className="h-5 w-5 text-[#54C5C5]" />
                     </div>
                     <div className="mb-1 text-3xl font-bold text-[#0A1F2E] md:text-4xl">
                       <Counter value={stat.value} suffix={stat.suffix} />

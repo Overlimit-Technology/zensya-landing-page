@@ -147,7 +147,7 @@ export default function Contact() {
   ];
 
   const inputClass =
-    'h-14 w-full rounded-2xl border border-[#CBD8DE]/50 bg-[#F5FAFD] px-5 text-[#0A1F2E] outline-none transition-all duration-300 focus:border-[#00BFB3]/50 focus:bg-white focus:shadow-[0_0_0_3px_rgba(0,191,179,0.08)]';
+    'h-14 w-full rounded-2xl border border-[#CBD8DE]/50 bg-[#F5FAFD] px-5 text-[#0A1F2E] outline-none transition-all duration-300 focus:border-[#54C5C5]/50 focus:bg-white focus:shadow-[0_0_0_3px_rgba(84,197,197,0.08)]';
 
   return (
     <section className="py-24" id="contacto">
@@ -182,8 +182,8 @@ export default function Contact() {
           <div className="space-y-8">
             {infoCards.map((card, i) => (
               <div key={i} className="flex gap-4">
-                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[rgba(0,191,179,0.1)]">
-                  <card.icon className="h-5 w-5 text-[#00BFB3]" />
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[rgba(84,197,197,0.1)]">
+                  <card.icon className="h-5 w-5 text-[#54C5C5]" />
                 </div>
                 <div>
                   <h4 className="mb-1 text-lg font-semibold text-[#0A1F2E]">{card.title}</h4>
@@ -195,8 +195,8 @@ export default function Contact() {
 
           {/* Form side */}
           <form className="grid grid-cols-1 gap-5 md:grid-cols-2" onSubmit={handleSubmit}>
-            <div className="rounded-2xl border border-[#00BFB3]/20 bg-[rgba(0,191,179,0.05)] p-5 text-[#4A6572] md:col-span-2">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00BFB3]">
+            <div className="rounded-2xl border border-[#54C5C5]/20 bg-[rgba(84,197,197,0.05)] p-5 text-[#4A6572] md:col-span-2">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#54C5C5]">
                 Tipo de solicitud
               </p>
               <p className="mt-2 text-base font-semibold text-[#0A1F2E]">
@@ -284,7 +284,7 @@ export default function Contact() {
                 placeholder="Cuentanos que plan quieres, cuando quieres partir y si necesitas demo."
                 rows={5}
                 required
-                className="w-full rounded-2xl border border-[#CBD8DE]/50 bg-[#F5FAFD] px-5 py-4 text-[#0A1F2E] outline-none transition-all duration-300 focus:border-[#00BFB3]/50 focus:bg-white focus:shadow-[0_0_0_3px_rgba(0,191,179,0.08)]"
+                className="w-full rounded-2xl border border-[#CBD8DE]/50 bg-[#F5FAFD] px-5 py-4 text-[#0A1F2E] outline-none transition-all duration-300 focus:border-[#54C5C5]/50 focus:bg-white focus:shadow-[0_0_0_3px_rgba(84,197,197,0.08)]"
               />
             </label>
 

@@ -22,7 +22,9 @@
       "Bash(cp .backup-landing/Benefits.tsx components/sections/Benefits.tsx)",
       "Bash(cp .backup-landing/Stats.tsx components/sections/Stats.tsx)",
       "Bash(cp .backup-landing/HowToUse.tsx components/sections/HowToUse.tsx)",
-      "WebFetch(domain:onlycards.dora.run)"
+      "WebFetch(domain:onlycards.dora.run)",
+      "Bash(npm install:*)",
+      "Bash(git checkout:*)"
     ]
   }
 }

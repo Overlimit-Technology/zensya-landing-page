@@ -104,7 +104,7 @@ export default function ModuleTabs() {
                   >
                     <mod.icon
                       className={`h-5 w-5 transition-colors duration-300 ${
-                        isActive ? 'text-[#00BFB3]' : 'text-[#8DA4B0]'
+                        isActive ? 'text-[#54C5C5]' : 'text-[#8DA4B0]'
                       }`}
                       strokeWidth={1.8}
                     />
@@ -124,7 +124,7 @@ export default function ModuleTabs() {
                     {isActive && (
                       <motion.div
                         layoutId="module-underline"
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00BFB3] to-[#38BDF8]"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#54C5C5] to-[#7FD8D8]"
                         transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -156,12 +156,12 @@ export default function ModuleTabs() {
                 className="relative grid min-h-[420px] items-center gap-8 p-8 md:grid-cols-[0.9fr_1.1fr] md:p-12"
               >
                 {/* Decorative orb */}
-                <div className="pointer-events-none absolute -left-20 top-10 h-56 w-56 rounded-full bg-[rgba(0,191,179,0.08)] blur-3xl" />
+                <div className="pointer-events-none absolute -left-20 top-10 h-56 w-56 rounded-full bg-[rgba(84,197,197,0.08)] blur-3xl" />
 
                 {/* Left: info */}
                 <div className="relative z-10 text-center md:text-left">
-                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[rgba(0,191,179,0.1)] shadow-[0_8px_24px_rgba(10,31,46,0.08)] md:mx-0">
-                    <active.icon className="h-7 w-7 text-[#00BFB3]" strokeWidth={1.8} />
+                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[rgba(84,197,197,0.1)] shadow-[0_8px_24px_rgba(10,31,46,0.08)] md:mx-0">
+                    <active.icon className="h-7 w-7 text-[#54C5C5]" strokeWidth={1.8} />
                   </div>
 
                   <h3 className="mb-3 text-2xl font-bold text-[#0A1F2E] md:text-3xl">
@@ -173,7 +173,7 @@ export default function ModuleTabs() {
 
                   <a
                     href="#contacto"
-                    className="group/btn relative mx-auto inline-flex h-12 items-center gap-2.5 rounded-full bg-[#0A1F2E] px-7 text-sm font-semibold text-white shadow-[0_0_18px_rgba(0,191,179,0.15),0_12px_36px_rgba(10,31,46,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0F2B3D] hover:shadow-[0_0_28px_rgba(0,191,179,0.3),0_16px_48px_rgba(10,31,46,0.22)] md:mx-0"
+                    className="group/btn relative mx-auto inline-flex h-12 items-center gap-2.5 rounded-full bg-[#0A1F2E] px-7 text-sm font-semibold text-white shadow-[0_0_18px_rgba(84,197,197,0.15),0_12px_36px_rgba(10,31,46,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0F2B3D] hover:shadow-[0_0_28px_rgba(84,197,197,0.3),0_16px_48px_rgba(10,31,46,0.22)] md:mx-0"
                   >
                     <span>Explorar módulo</span>
                     <span className="relative h-4 w-4 overflow-hidden">

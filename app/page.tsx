@@ -3,6 +3,8 @@
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/sections/Navbar';
 import Hero from '@/components/sections/Hero';
+import CustomCursor from '@/components/sections/CustomCursor';
+import GSAPScrollEffects from '@/components/sections/GSAPScrollEffects';
 import LogoMarquee from '@/components/sections/LogoMarquee';
 import Features from '@/components/sections/Features';
 import SectionDivider from '@/components/sections/SectionDivider';
@@ -23,6 +25,8 @@ const Footer = dynamic(() => import('@/components/sections/Footer'));
 export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-transparent text-slate-950">
+      <CustomCursor />
+      <GSAPScrollEffects />
       <Navbar />
       <Hero />
       <SectionDivider />

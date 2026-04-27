@@ -34,8 +34,8 @@ export default function HowToUse() {
       step: 'Terminado',
       title: 'Activamos tu clínica',
       description: 'Habilitamos Zensya para que empieces a usarlo con tu equipo.',
-      color: '#00BFB3',
-      bgColor: 'rgba(0, 191, 179, 0.1)',
+      color: '#54C5C5',
+      bgColor: 'rgba(84, 197, 197, 0.1)',
     },
   ];
 

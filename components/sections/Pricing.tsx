@@ -61,7 +61,7 @@ export default function Pricing() {
             <Switch checked={isYearly} onCheckedChange={setIsYearly} />
             <span className={`text-sm font-medium transition-colors duration-300 ${isYearly ? 'text-[#0A1F2E]' : 'text-[#4A6572]'}`}>
               Anual{' '}
-              <span className="rounded-full bg-[rgba(0,191,179,0.12)] px-2 py-0.5 text-xs font-semibold text-[#00BFB3]">
+              <span className="rounded-full bg-[rgba(84,197,197,0.12)] px-2 py-0.5 text-xs font-semibold text-[#54C5C5]">
                 -20%
               </span>
             </span>
@@ -80,7 +80,7 @@ export default function Pricing() {
               <div className={`pricing-gradient-card ${plan.popular ? 'pricing-gradient-card-popular' : ''}`}>
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 z-20 -translate-x-1/2">
-                    <span className="rounded-full bg-[#00BFB3] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(0,191,179,0.3)]">
+                    <span className="rounded-full bg-[#54C5C5] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(84,197,197,0.3)]">
                       Mas popular
                     </span>
                   </div>
@@ -100,8 +100,8 @@ export default function Pricing() {
                     <ul className="mb-8 space-y-3.5">
                       {plan.features.map((feature) => (
                         <li key={feature} className="flex items-start gap-3">
-                          <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[rgba(0,191,179,0.12)]">
-                            <Check className="h-3 w-3 text-[#00BFB3]" />
+                          <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[rgba(84,197,197,0.12)]">
+                            <Check className="h-3 w-3 text-[#54C5C5]" />
                           </div>
                           <span className="text-sm text-[#4A6572]">{feature}</span>
                         </li>
@@ -112,8 +112,8 @@ export default function Pricing() {
                       onClick={() => handleSelectPlan(plan.id)}
                       className={
                         plan.popular
-                          ? 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#00BFB3] py-4 text-base font-semibold text-white shadow-[0_0_18px_rgba(0,191,179,0.2),0_12px_36px_rgba(10,31,46,0.22)] transition-all duration-300 hover:bg-[#00A89D] hover:shadow-[0_0_28px_rgba(0,191,179,0.35),0_16px_48px_rgba(10,31,46,0.28)] hover:-translate-y-0.5'
-                          : 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#CBD8DE] bg-white py-4 text-base font-semibold text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#00BFB3] hover:shadow-[0_8px_24px_rgba(0,191,179,0.12)] hover:-translate-y-0.5'
+                          ? 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#54C5C5] py-4 text-base font-semibold text-white shadow-[0_0_18px_rgba(84,197,197,0.2),0_12px_36px_rgba(10,31,46,0.22)] transition-all duration-300 hover:bg-[#47b3b3] hover:shadow-[0_0_28px_rgba(84,197,197,0.35),0_16px_48px_rgba(10,31,46,0.28)] hover:-translate-y-0.5'
+                          : 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#CBD8DE] bg-white py-4 text-base font-semibold text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#54C5C5] hover:shadow-[0_8px_24px_rgba(84,197,197,0.12)] hover:-translate-y-0.5'
                       }
                     >
                       <span>
