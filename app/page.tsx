@@ -12,6 +12,8 @@ import SectionDivider from '@/components/sections/SectionDivider';
 const Benefits = dynamic(() => import('@/components/sections/Benefits'));
 //const VideoMarquee = dynamic(() => import('@/components/sections/VideoMarquee'));
 const Stats = dynamic(() => import('@/components/sections/Stats'));
+const HorizontalScrollText = dynamic(() => import('@/components/sections/HorizontalScrollText'));
+const ZensyaHelix = dynamic(() => import('@/components/sections/ZensyaHelix'));
 const HowToUse = dynamic(() => import('@/components/sections/HowToUse'));
 const ModuleTabs = dynamic(() => import('@/components/sections/ModuleTabs'));
 const PlatformIntegrations = dynamic(() => import('@/components/sections/PlatformIntegrations'));
@@ -29,6 +31,8 @@ export default function Home() {
       <GSAPScrollEffects />
       <Navbar />
       <Hero />
+      {/* Wrapper that slides over the pinned hero */}
+      <div className="relative z-10 bg-[#FAFCFB]" style={{ backgroundImage: 'radial-gradient(circle at top left, rgba(232,244,251,0.95), transparent 20rem), radial-gradient(circle at top right, rgba(234,247,245,0.92), transparent 20rem), linear-gradient(180deg, #FAFCFB 0%, #FFFFFF 46%, #EAF7F5 100%)' }}>
       <SectionDivider />
       <LogoMarquee />
       <Features />
@@ -36,6 +40,8 @@ export default function Home() {
       <Benefits />
       {/*<VideoMarquee />*/}
       <Stats />
+      <HorizontalScrollText />
+      <ZensyaHelix />
       <HowToUse />
       <ModuleTabs />
       <PlatformIntegrations />
@@ -46,6 +52,7 @@ export default function Home() {
       <FAQ />
       <CTABanner />
       <Footer />
+      </div>
     </main>
   );
 }

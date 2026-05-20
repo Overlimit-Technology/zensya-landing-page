@@ -24,7 +24,12 @@
       "Bash(cp .backup-landing/HowToUse.tsx components/sections/HowToUse.tsx)",
       "WebFetch(domain:onlycards.dora.run)",
       "Bash(npm install:*)",
-      "Bash(git checkout:*)"
+      "Bash(git checkout:*)",
+      "Bash(ls -lt \"C:/Users/migue/Downloads/\"*.png)",
+      "Bash(ls -lt \"C:/Users/migue/Pictures/Screenshots/\"*.png)",
+      "Bash(ls -lt \"C:/Users/migue/OneDrive/Pictures/Screenshots/\"*.png)",
+      "Bash(ls -lt \"C:/Users/migue/Videos/Screenshots/\"*.png)",
+      "Bash(ls -lt \"C:/Users/migue/Desktop/\"*.png)"
     ]
   }
 }

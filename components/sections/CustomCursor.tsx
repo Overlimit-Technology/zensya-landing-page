@@ -5,17 +5,20 @@ import { useEffect, useRef } from 'react';
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const glow = glowRef.current;
+    if (!dot || !ring || !glow) return;
 
     // Hide on touch devices
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (isTouchDevice) {
       dot.style.display = 'none';
       ring.style.display = 'none';
+      glow.style.display = 'none';
       return;
     }
 
@@ -23,6 +26,8 @@ export default function CustomCursor() {
     let mouseY = 0;
     let ringX = 0;
     let ringY = 0;
+    let glowX = 0;
+    let glowY = 0;
     let animId: number;
 
     const onMouseMove = (e: MouseEvent) => {
@@ -35,6 +40,10 @@ export default function CustomCursor() {
       ringX += (mouseX - ringX) * 0.15;
       ringY += (mouseY - ringY) * 0.15;
       ring.style.transform = `translate(${ringX - 16}px, ${ringY - 16}px)`;
+      // Glow follows with more delay for a soft feel
+      glowX += (mouseX - glowX) * 0.08;
+      glowY += (mouseY - glowY) * 0.08;
+      glow.style.transform = `translate(${glowX - 200}px, ${glowY - 200}px)`;
       animId = requestAnimationFrame(animateRing);
     };
 
@@ -104,6 +113,7 @@ export default function CustomCursor() {
     <>
       <div ref={dotRef} className="cursor-dot" />
       <div ref={ringRef} className="cursor-ring" />
+      <div ref={glowRef} className="cursor-glow" />
     </>
   );
 }

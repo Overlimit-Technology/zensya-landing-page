@@ -9,6 +9,18 @@ gsap.registerPlugin(ScrollTrigger);
 export default function GSAPScrollEffects() {
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Hero pin: hero stays fixed, next section slides up over it
+      const heroEl = document.querySelector<HTMLElement>('#inicio');
+      if (heroEl) {
+        ScrollTrigger.create({
+          trigger: heroEl,
+          start: 'top top',
+          end: 'bottom top',
+          pin: true,
+          pinSpacing: false,
+        });
+      }
+
       // Smooth parallax on section backgrounds
       gsap.utils.toArray<HTMLElement>('.section-gradient-soft, .section-gradient-teal').forEach((el) => {
         gsap.fromTo(
