@@ -14,22 +14,22 @@ export default function Hero3DObject() {
     if (!el) return;
 
     const ctx = gsap.context(() => {
-      // Main rotation driven by scroll
+      // Scroll: rotate, shrink and fade out as hero exits
       gsap.to(el, {
         rotateY: 360,
         rotateX: 20,
-        scale: 0.6,
+        scale: 0.5,
         opacity: 0,
         ease: 'none',
         scrollTrigger: {
           trigger: '#inicio',
           start: 'top top',
           end: 'bottom top',
-          scrub: 1.5,
+          scrub: 1.2,
         },
       });
 
-      // Idle floating animation
+      // Idle floating animation (runs independently)
       gsap.to(el, {
         y: -15,
         duration: 3,

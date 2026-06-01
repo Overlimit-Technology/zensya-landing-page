@@ -1,163 +1,162 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import Reveal from './Reveal';
 import ScrollReveal from './ScrollReveal';
-import {
-  TrendingUp,
-  Database,
-  Palette,
-  Smile,
-  Layers,
-  Lock,
-} from 'lucide-react';
 
-const tags = [
-  'Máxima Seguridad',
-  'Personalizable',
-  'Facil de usar',
-  'Automatiza procesos',
-  'Información centralizada',
-];
+function ArrowIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12h14M13 5l7 7-7 7" />
+    </svg>
+  );
+}
 
-const benefits = [
+const items = [
   {
-    icon: TrendingUp,
-    title: 'Escalable sin fricciones',
-    description:
-      'Desde una clínica pequeña hasta una red de centros, el sistema crece contigo sin necesidad de nuevas plataformas ni migraciones costosas.',
+    n: '01', t: 'Escalable sin fricciones',
+    b: 'Desde una clínica pequeña hasta una red de centros, el sistema crece contigo sin necesidad de nuevas plataformas ni migraciones costosas.',
+    tag: 'Crecimiento',
+    viz: (
+      <div className="bz bz-scale">
+        <span className="bz-node n-1">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        </span>
+        <span className="bz-line bl-1" />
+        <span className="bz-node n-2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        </span>
+        <span className="bz-line bl-2" />
+        <span className="bz-node n-3">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        </span>
+        <span className="bz-line bl-3" />
+        <span className="bz-node n-4 is-on">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        </span>
+        <span className="bz-label" style={{ fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)' }}>Red conectada</span>
+      </div>
+    )
   },
   {
-    icon: Database,
-    title: 'Información centralizada y util',
-    description:
-      'Accede a los datos que necesitas en tiempo real. Todo esta conectado, organizado y accesible desde una sola plataforma.',
+    n: '02', t: 'Información centralizada',
+    b: 'Accede a los datos que necesitas en tiempo real. Todo está conectado, organizado y accesible desde una sola plataforma.',
+    tag: 'Datos',
+    viz: (
+      <div className="bz bz-data">
+        <span className="bz-orb" />
+        {Array.from({ length: 6 }).map((_, i) => (
+          <span key={i} className={`bz-sat sat-${i + 1}`} />
+        ))}
+        <svg className="bz-orbit" viewBox="0 0 200 120" preserveAspectRatio="none">
+          <ellipse cx="100" cy="60" rx="85" ry="36" stroke="rgba(84,197,197,0.3)" strokeWidth="1" fill="none" strokeDasharray="3 4" />
+          <ellipse cx="100" cy="60" rx="60" ry="22" stroke="rgba(84,197,197,0.5)" strokeWidth="1" fill="none" strokeDasharray="3 4" />
+        </svg>
+      </div>
+    )
   },
   {
-    icon: Palette,
-    title: 'Totalmente personalizable',
-    description:
-      'Desde modulos hasta reportes, puedes configurar la plataforma segun tus especialidades, roles de equipo y objetivos de gestión.',
+    n: '03', t: 'Totalmente personalizable',
+    b: 'Desde módulos hasta reportes, configura la plataforma según tus especialidades, roles de equipo y objetivos.',
+    tag: 'Configuración',
+    viz: (
+      <div className="bz bz-custom">
+        <span className="bz-tile t-1" />
+        <span className="bz-tile t-2 is-on" />
+        <span className="bz-tile t-3" />
+        <span className="bz-tile t-4 is-on" />
+        <span className="bz-tile t-5" />
+        <span className="bz-tile t-6 is-on" />
+        <span className="bz-cursor" />
+      </div>
+    )
   },
   {
-    icon: Smile,
-    title: 'Intuitivo y facil de usar',
-    description:
-      'Diseñado para que cualquier miembro del equipo lo entienda y use sin necesidad de capacitaciones complejas. A mayor facilidad, mejor adopcion.',
+    n: '04', t: 'Intuitivo y fácil de usar',
+    b: 'Diseñado para que cualquier miembro del equipo lo entienda y use sin necesidad de capacitaciones complejas. Mayor facilidad, mejor adopción.',
+    tag: 'UX',
+    viz: (
+      <div className="bz bz-easy">
+        <div className="bz-tap">
+          <span className="bz-finger" />
+          <span className="bz-ripple" />
+          <span className="bz-ripple bz-ripple-2" />
+        </div>
+        <div className="bz-steps">
+          <span className="bz-step is-done">1</span>
+          <span className="bz-step-line" />
+          <span className="bz-step is-done">2</span>
+          <span className="bz-step-line" />
+          <span className="bz-step is-on">3</span>
+        </div>
+      </div>
+    )
   },
   {
-    icon: Layers,
-    title: 'Adaptable a tu forma de trabajar',
-    description:
-      'El software se ajusta a tus flujos de trabajo, no al reves. Funciona en cualquier dispositivo y se adapta a tu operación diaria.',
+    n: '05', t: 'Adaptable a tu forma de trabajar',
+    b: 'El software se ajusta a tus flujos de trabajo, no al revés. Funciona en cualquier dispositivo y se adapta a tu operación diaria.',
+    tag: 'Multi-dispositivo',
+    viz: (
+      <div className="bz bz-devices">
+        <span className="bz-dv bz-dv-laptop"><span className="bz-screen" /></span>
+        <span className="bz-dv bz-dv-tablet"><span className="bz-screen" /></span>
+        <span className="bz-dv bz-dv-phone"><span className="bz-screen" /></span>
+        <span className="bz-sync" style={{ fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)' }}>↻ sync</span>
+      </div>
+    )
   },
   {
-    icon: Lock,
-    title: 'Seguridad clínica robusta',
-    description:
-      'Proteccion de datos con estandares medicos, cifrado de extremo a extremo, control de accesos y cumplimiento normativo.',
-  },
+    n: '06', t: 'Seguridad clínica robusta',
+    b: 'Protección de datos con estándares médicos, cifrado de extremo a extremo, control de accesos y cumplimiento normativo.',
+    tag: 'Protección',
+    viz: (
+      <div className="bz bz-sec">
+        <svg viewBox="0 0 80 80" fill="none" className="bz-shield">
+          <path d="M40 8L66 18v22c0 14-11 26-26 30-15-4-26-16-26-30V18L40 8z" stroke="#54C5C5" strokeWidth="1.5" fill="rgba(84,197,197,0.06)" />
+          <path d="M30 40l8 8 14-14" stroke="#54C5C5" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="bz-lock" style={{ fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)' }}>AES-256</span>
+        <span className="bz-pulse-ring" />
+        <span className="bz-pulse-ring bz-pulse-ring-2" />
+      </div>
+    )
+  }
 ];
 
 export default function Benefits() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start center', 'end center'],
-  });
-
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-
   return (
-    <section className="py-24" id="beneficios" ref={containerRef}>
+    <section className="sec" id="beneficios">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[42%_1fr] lg:gap-20">
-          {/* Left column – STICKY */}
-          <div className="lg:sticky lg:top-[104px] lg:self-start">
-            <ScrollReveal>
-              <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-sm font-medium text-[#54C5C5]">
-                Beneficios
-              </span>
-            </ScrollReveal>
-            <ScrollReveal delay={0.1}>
-              <h2 className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-[#0A1F2E] md:text-5xl">
-                Descubra una nueva era de excelencia operativa e innovacion Para tu clínica.
-              </h2>
-            </ScrollReveal>
-            <ScrollReveal delay={0.2}>
-              <p className="mb-8 text-lg leading-relaxed text-[#4A6572]">
-                Lleva tu clínica al siguiente nivel con soluciones que mejoran tu eficiencia operativa y fomentan tu innovacion en cada etapa del proceso asistencial.
-              </p>
-            </ScrollReveal>
+        <div className="sec-head">
+          <ScrollReveal>
+            <div className="eyebrow"><span className="dot" />Beneficios</div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.08}>
+            <h2 className="sec-title">
+              Descubre una nueva era de <em className="serif-italic">excelencia operativa</em>.
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.16}>
+            <p className="sec-intro mx-auto max-w-xl">
+              Lleva tu clínica al siguiente nivel con soluciones que mejoran tu eficiencia operativa y fomentan la innovación en cada etapa del proceso asistencial.
+            </p>
+          </ScrollReveal>
+        </div>
 
-            {/* Tags */}
-            <ScrollReveal delay={0.3}>
-              <div className="flex flex-wrap gap-2.5">
-                {tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[#54C5C5]/15 bg-[#54C5C5]/5 px-4 py-1.5 text-sm font-medium text-[#0E5F5F] transition-all duration-300 hover:bg-[#54C5C5]/10 hover:border-[#54C5C5]/25"
-                  >
-                    {tag}
-                  </span>
-                ))}
+        <div className="bens-grid">
+          {items.map((item, i) => (
+            <Reveal key={item.n} delay={(i % 3) * 80} className={`benx benx-${i + 1}`}>
+              <div className="benx-top">
+                <span className="benx-tag">{item.tag}</span>
+                <span className="benx-num">{item.n}</span>
               </div>
-            </ScrollReveal>
-          </div>
-
-          {/* Right column – scrolls normally */}
-          <div className="relative">
-            {/* Vertical teal line – animated with scroll */}
-            <motion.div
-              className="absolute bottom-6 left-[19px] top-6 hidden w-[2px] bg-gradient-to-b from-[#54C5C5] via-[#54C5C5]/60 to-[#54C5C5]/20 lg:block"
-              style={{ height: lineHeight }}
-            />
-
-            {benefits.map((benefit, index) => (
-              <motion.div
-                key={benefit.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.08,
-                  ease: 'easeOut',
-                }}
-                className="group"
-              >
-                <div className="flex gap-5 py-6 lg:gap-6">
-                  {/* Dot + icon */}
-                  <div className="hidden shrink-0 flex-col items-center lg:flex">
-                    <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(84,197,197,0.15)] ring-1 ring-[rgba(84,197,197,0.2)] transition-all duration-300 group-hover:shadow-[0_4px_16px_rgba(84,197,197,0.25)] group-hover:ring-[rgba(84,197,197,0.35)]">
-                      <benefit.icon className="h-5 w-5 text-[#54C5C5]" />
-                    </div>
-                  </div>
-
-                  {/* Text */}
-                  <div className="flex-1">
-                    <div className="mb-1 flex items-center gap-3">
-                      {/* Mobile icon */}
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[rgba(84,197,197,0.1)] lg:hidden">
-                        <benefit.icon className="h-3.5 w-3.5 text-[#54C5C5]" />
-                      </div>
-                      <h3 className="text-xl font-semibold text-[#0A1F2E] transition-colors duration-300 group-hover:text-[#54C5C5]">
-                        {benefit.title}
-                      </h3>
-                    </div>
-                    <p className="text-[15px] leading-relaxed text-[#4A6572] lg:pl-0">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Divider */}
-                {index < benefits.length - 1 && (
-                  <div className="ml-0 h-px bg-[#E8F0F4] lg:ml-[32px]" />
-                )}
-              </motion.div>
-            ))}
-          </div>
+              <div className="benx-viz">{item.viz}</div>
+              <div className="benx-foot">
+                <h3 className="benx-t">{item.t}</h3>
+                <p className="benx-b">{item.b}</p>
+              </div>
+              <div className="benx-arrow"><ArrowIcon /></div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

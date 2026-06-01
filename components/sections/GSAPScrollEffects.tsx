@@ -39,23 +39,6 @@ export default function GSAPScrollEffects() {
         );
       });
 
-      // 3D rotating geometric element that responds to scroll
-      const hero3dEl = document.querySelector('.hero-3d-object');
-      if (hero3dEl) {
-        gsap.to(hero3dEl, {
-          rotateY: 360,
-          rotateX: 15,
-          scale: 0.8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#inicio',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        });
-      }
-
       // Card-3d staggered scale-in on scroll
       gsap.utils.toArray<HTMLElement>('.card-3d').forEach((card) => {
         gsap.fromTo(

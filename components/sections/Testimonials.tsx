@@ -1,163 +1,87 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Star, Quote } from 'lucide-react';
+import Reveal from './Reveal';
+import ScrollReveal from './ScrollReveal';
 
-const mainTestimonial = {
-  name: 'Dr. Carlos Mendoza',
-  role: 'Director Clinica San Rafael',
-  content:
-    'Zensya ha transformado completamente la forma en que gestionamos nuestra clínica. La eficiencia ha aumentado un 300% y nuestros pacientes estan mas satisfechos que nunca.',
-  rating: 5,
-  image: 'https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg',
-};
-
-const testimonials = [
-  {
-    name: 'Dra. Maria Gonzalez',
-    role: 'Pediatra',
-    content: 'La mejor inversion que hemos hecho. Super intuitivo y potente.',
-    rating: 5,
-  },
-  {
-    name: 'Dr. Roberto Silva',
-    role: 'Cirujano',
-    content: 'El soporte tecnico es excepcional. Responden en minutos.',
-    rating: 5,
-  },
-  {
-    name: 'Dra. Ana Martinez',
-    role: 'Dermatologa',
-    content: 'Ahorramos 10 horas semanales en tareas administrativas.',
-    rating: 5,
-  },
-  {
-    name: 'Dr. Felipe Hernandez',
-    role: 'Odontologo',
-    content: 'Increible como ha mejorado la eficiencia de nuestra clínica.',
-    rating: 5,
-  },
-  {
-    name: 'Dra. Patricia Morales',
-    role: 'Neurocirujana',
-    content: 'Definitivamente la mejor solucion para clinicas modernas.',
-    rating: 5,
-  },
-  {
-    name: 'Dr. Juan Romero',
-    role: 'Cardiologo',
-    content: 'La implementacion fue rapida y sin complicaciones. Excelente!',
-    rating: 5,
-  },
-];
-
-function TestimonialCard({ testimonial }: { testimonial: typeof testimonials[number] }) {
+function StarIcon() {
   return (
-    <div className="w-80 flex-shrink-0 rounded-2xl border border-[#E8F0F4] bg-white p-6">
-      <div className="mb-3 flex gap-1">
-        {[...Array(testimonial.rating)].map((_, i) => (
-          <Star key={i} className="h-4 w-4 fill-[#54C5C5] text-[#54C5C5]" />
-        ))}
-      </div>
-      <p className="mb-4 text-sm leading-relaxed text-[#0A1F2E]/80">
-        &ldquo;{testimonial.content}&rdquo;
-      </p>
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#54C5C5] to-[#0A1F2E] text-xs font-bold text-white">
-          {testimonial.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
-        </div>
-        <div>
-          <div className="text-sm font-semibold text-[#0A1F2E]">{testimonial.name}</div>
-          <div className="text-xs text-[#4A6572]">{testimonial.role}</div>
-        </div>
-      </div>
-    </div>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l3 7 7 .6-5.3 4.6L18 21l-6-3.6L6 21l1.3-6.8L2 9.6 9 9z" />
+    </svg>
   );
 }
 
-export default function Testimonials() {
-  const row1 = [...testimonials, ...testimonials];
-  const row2 = [...testimonials.slice(3), ...testimonials.slice(0, 3), ...testimonials.slice(3), ...testimonials.slice(0, 3)];
-
+function ArrowIcon() {
   return (
-    <section className="section-gradient-soft py-24">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12h14M13 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+const miniTestimonials = [
+  { q: 'Las funciones son potentes y fáciles de usar. Crecimos más rápido con esta solución.', n: 'Henry Williams', r: 'Ops Manager, MediCenter' },
+  { q: 'Su enfoque innovador agilizó nuestros procesos y aumentó la eficiencia. Súper recomendado.', n: 'Grace Johnson', r: 'VP Engineering, Vectra' },
+  { q: 'Servicio impecable de principio a fin. Entregaron exactamente lo que necesitábamos.', n: 'James Thompson', r: 'Analyst, Realty Health' },
+];
+
+export default function Testimonials() {
+  return (
+    <section className="sec" id="testimonios">
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-14 text-center"
-        >
-          <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
-            Testimonios
-          </span>
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
-            Lo que dicen nuestros clientes
-          </h2>
-          <p className="text-lg text-[#4A6572]">Mas de 1,000 clinicas confian en Zensya</p>
-        </motion.div>
+        <div className="sec-head">
+          <ScrollReveal>
+            <div className="eyebrow"><span className="dot" />Testimonios</div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.08}>
+            <h2 className="sec-title">
+              Lo que dicen <em className="serif-italic">nuestros clientes</em>.
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.16}>
+            <p className="sec-intro">Más de 1.200 clínicas en LATAM confían en Zensya cada día.</p>
+          </ScrollReveal>
+        </div>
 
-        {/* Main testimonial */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mx-auto mb-16 max-w-3xl"
-        >
-          <div className="card-3d group">
-            <div className="p-8 md:p-10">
-              <div className="mb-6 flex items-center justify-between">
-                <div className="flex gap-1">
-                  {[...Array(mainTestimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-[#54C5C5] text-[#54C5C5]" />
-                  ))}
-                </div>
-                <Quote className="h-8 w-8 text-[#54C5C5]/20" />
+        <div className="tests">
+          {/* Big card */}
+          <Reveal className="t-big">
+            <figure>
+              <div className="t-avatar">CM</div>
+              <div className="t-stars">
+                {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
               </div>
-              <p className="mb-8 text-xl leading-relaxed text-[#0A1F2E]/80 md:text-2xl">
-                &ldquo;{mainTestimonial.content}&rdquo;
-              </p>
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-14 overflow-hidden rounded-full bg-gradient-to-br from-[#54C5C5] to-[#0A1F2E] p-[2px]">
-                  <img
-                    src={mainTestimonial.image}
-                    alt={mainTestimonial.name}
-                    className="h-full w-full rounded-full object-cover"
-                  />
-                </div>
+              <blockquote className="t-quote">
+                Zensya cambió la forma en que operamos. La eficiencia subió 300% y los pacientes están más satisfechos que nunca. La mejor inversión tecnológica que hemos hecho.
+              </blockquote>
+              <figcaption className="t-cap">
                 <div>
-                  <div className="text-base font-semibold text-[#0A1F2E]">{mainTestimonial.name}</div>
-                  <div className="text-sm text-[#4A6572]">{mainTestimonial.role}</div>
+                  <div className="t-name">Dr. Carlos Mendoza</div>
+                  <div className="t-role">Director, Clínica San Rafael</div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+                <a href="#contacto" className="t-link">
+                  Leer el caso <ArrowIcon />
+                </a>
+              </figcaption>
+            </figure>
+          </Reveal>
 
-        {/* Double marquee rows */}
-        <div className="space-y-6">
-          {/* Row 1: left to right */}
-          <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F5FAFD] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#F5FAFD] to-transparent" />
-            <div className="testimonial-row testimonial-row-ltr">
-              {row1.map((t, i) => (
-                <TestimonialCard key={`r1-${i}`} testimonial={t} />
-              ))}
-            </div>
-          </div>
-
-          {/* Row 2: right to left */}
-          <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F5FAFD] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#F5FAFD] to-transparent" />
-            <div className="testimonial-row testimonial-row-rtl">
-              {row2.map((t, i) => (
-                <TestimonialCard key={`r2-${i}`} testimonial={t} />
-              ))}
-            </div>
+          {/* Mini column */}
+          <div className="t-mini-col">
+            {miniTestimonials.map((t, i) => (
+              <Reveal key={i} delay={i * 80} className="t-mini">
+                <figure>
+                  <div className="t-stars">
+                    {[...Array(5)].map((_, j) => <StarIcon key={j} />)}
+                  </div>
+                  <blockquote>{t.q}</blockquote>
+                  <figcaption>
+                    <div className="t-name">{t.n}</div>
+                    <div className="t-role">{t.r}</div>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>

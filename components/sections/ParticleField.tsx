@@ -28,17 +28,20 @@ export default function ParticleField() {
       ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
     };
 
+    // Respect reduced-motion preference
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const createParticles = () => {
-      const count = Math.min(60, Math.floor(canvas.offsetWidth / 20));
+      const count = prefersReduced ? 0 : Math.min(40, Math.floor(canvas.offsetWidth / 28));
       particles = [];
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * canvas.offsetWidth,
           y: Math.random() * canvas.offsetHeight,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          size: Math.random() * 2 + 1,
-          opacity: Math.random() * 0.4 + 0.1,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          size: Math.random() * 1.5 + 0.5,
+          opacity: Math.random() * 0.35 + 0.08,
         });
       }
     };
@@ -46,7 +49,7 @@ export default function ParticleField() {
     const draw = () => {
       ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
 
-      particles.forEach((p, i) => {
+      particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
 
@@ -59,21 +62,6 @@ export default function ParticleField() {
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(84, 197, 197, ${p.opacity})`;
         ctx.fill();
-
-        // Connect nearby particles
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = p.x - particles[j].x;
-          const dy = p.y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(84, 197, 197, ${0.08 * (1 - dist / 120)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
       });
 
       animationId = requestAnimationFrame(draw);

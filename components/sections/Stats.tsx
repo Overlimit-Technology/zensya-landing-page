@@ -1,152 +1,80 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useInView } from 'framer-motion';
-import { TrendingUp, Users, Clock, Globe } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import Reveal from './Reveal';
 import ScrollReveal from './ScrollReveal';
 
-function AnimatedCounter({
-  value,
-  suffix = '',
-  prefix = '',
-}: {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, { duration: 2000 });
-  const isInView = useInView(ref, { once: true });
+function useCount(target: number, ms: number, start: boolean) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    let raf: number;
+    let t0: number | undefined;
+    const tick = (t: number) => {
+      t0 = t0 ?? t;
+      const p = Math.min(1, (t - t0) / ms);
+      setV(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [start, target, ms]);
+  return v;
+}
+
+function StatCard({ value, suffix, label, delay = 0 }: { value: number; suffix: string; label: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  const count = useCount(value, 1500, seen);
 
   useEffect(() => {
-    if (isInView) motionValue.set(value);
-  }, [isInView, motionValue, value]);
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setSeen(true); io.disconnect(); } },
+      { threshold: 0.3 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-  useEffect(() => {
-    const unsubscribe = springValue.on('change', (latest) => {
-      if (ref.current) {
-        const hasDecimal = value % 1 !== 0;
-        ref.current.textContent = `${prefix}${hasDecimal ? latest.toFixed(1) : Math.floor(latest)}${suffix}`;
-      }
-    });
-    return unsubscribe;
-  }, [springValue, suffix, prefix, value]);
+  const display = value % 1 !== 0 ? count.toFixed(1) : Math.round(count).toString();
 
   return (
-    <span ref={ref}>
-      {prefix}0{suffix}
-    </span>
+    <Reveal delay={delay} className="stat-card">
+      <div ref={ref}>
+        <div className="stat-n">
+          {display}<span>{suffix}</span>
+        </div>
+        <div className="stat-l">{label}</div>
+      </div>
+    </Reveal>
   );
 }
 
-const stats = [
-  {
-    value: 95,
-    suffix: '%',
-    label: 'Satisfacción de clientes',
-    description: 'Clínicas que recomiendan Zensya',
-    icon: TrendingUp,
-    color: '#54C5C5',
-    span: 'col-span-1',
-  },
-  {
-    value: 2500,
-    suffix: '+',
-    label: 'Profesionales activos',
-    description: 'Médicos usando la plataforma',
-    icon: Users,
-    color: '#3B82F6',
-    span: 'col-span-1',
-  },
-  {
-    value: 40,
-    suffix: '%',
-    label: 'Menos tiempo administrativo',
-    description: 'Horas ahorradas en gestión',
-    icon: Clock,
-    color: '#F59E0B',
-    span: 'col-span-1',
-  },
-  {
-    value: 150,
-    suffix: '+',
-    label: 'Clínicas conectadas',
-    description: 'En todo el país',
-    icon: Globe,
-    color: '#10B981',
-    span: 'col-span-1',
-  },
-];
-
 export default function Stats() {
   return (
-    <section className="py-24" id="estadisticas">
+    <section className="stats-section" id="estadisticas">
       <div className="container mx-auto px-6">
-        <ScrollReveal>
-          <div className="mb-14 text-center">
-            <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
-              Por qué elegirnos
-            </span>
-            <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
-              Resultados reales para tu clínica
+        <div className="stats-head">
+          <ScrollReveal>
+            <div className="eyebrow"><span className="dot" />Por qué elegirnos</div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.08}>
+            <h2 className="sec-title">
+              Números que <em className="serif-italic">hablan</em> por nosotros.
             </h2>
-            <p className="mx-auto max-w-2xl text-lg text-[#4A6572]">
-              Clínicas que confían en Zensya mejoran su eficiencia desde el primer día
-            </p>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+          <ScrollReveal delay={0.16}>
+            <p className="sec-intro">Resultados reales de clínicas que confían en Zensya.</p>
+          </ScrollReveal>
+        </div>
 
-        {/* Bento grid */}
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 30, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
-              className={`group relative overflow-hidden rounded-2xl border border-[#0A1F2E]/[0.06] bg-white p-6 transition-all duration-500 hover:border-[#54C5C5]/30 hover:shadow-[0_8px_40px_rgba(84,197,197,0.12)] md:p-8 ${
-                index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''
-              } ${index === 3 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
-            >
-              {/* Subtle corner glow on hover */}
-              <div
-                className="absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                style={{ background: stat.color }}
-              />
-
-              {/* Accent line top */}
-              <div
-                className="absolute left-0 top-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full"
-                style={{ background: `linear-gradient(90deg, ${stat.color}, transparent)` }}
-              />
-
-              <div className="relative z-10">
-                <div
-                  className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                  style={{ backgroundColor: `${stat.color}15` }}
-                >
-                  <stat.icon className="h-5 w-5" style={{ color: stat.color }} />
-                </div>
-
-                <div className="mb-1 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                </div>
-
-                <h3 className="mb-1 text-base font-semibold text-[#0A1F2E]">
-                  {stat.label}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#4A6572]/70">
-                  {stat.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+        <div className="stats-grid">
+          <StatCard value={100} suffix="k+" label="Reseñas positivas" delay={0} />
+          <StatCard value={78} suffix="k+" label="Usuarios satisfechos" delay={80} />
+          <StatCard value={9.5} suffix="/10" label="Calificación general" delay={160} />
+          <StatCard value={99} suffix="%" label="Automatización inteligente" delay={240} />
         </div>
       </div>
     </section>

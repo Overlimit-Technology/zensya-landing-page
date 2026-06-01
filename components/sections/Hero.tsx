@@ -31,10 +31,10 @@ function HeroCounter({ value, suffix = '' }: { value: number; suffix?: string })
 }
 
 const heroStats = [
-  { value: 100, suffix: 'k+', label: 'Resenas positivas', icon: Star },
+  { value: 100, suffix: 'k+', label: 'Reseñas positivas', icon: Star },
   { value: 78, suffix: 'k+', label: 'Usuarios satisfechos', icon: Users },
-  { value: 9.5, suffix: '/10', label: 'Calificacion general', icon: Award },
-  { value: 99, suffix: '%', label: 'Automatizacion', icon: Cpu },
+  { value: 9.5, suffix: '/10', label: 'Calificación general', icon: Award },
+  { value: 99, suffix: '%', label: 'Automatización', icon: Cpu },
 ];
 
 export default function Hero() {
@@ -54,7 +54,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden"
+      className="relative z-0 min-h-screen overflow-hidden"
       id="inicio"
     >
       {/* Animated mesh gradient background */}
@@ -179,20 +179,20 @@ export default function Hero() {
               className="flex flex-wrap items-center justify-center gap-4"
             >
               <a
-                href="#beneficios"
+                href="#contacto"
                 className="btn-glow btn-glow-celeste group relative inline-flex h-14 items-center gap-2.5 rounded-full bg-[#54C5C5] px-8 text-base font-semibold text-white shadow-[0_0_24px_rgba(84,197,197,0.4),0_8px_32px_rgba(84,197,197,0.25)]"
               >
-                <span>Mas Información</span>
+                <span>Obtén tu demo</span>
                 <span className="relative h-5 w-5 overflow-hidden">
                   <Plus className="absolute inset-0 h-5 w-5 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
                   <ArrowUpRight className="absolute inset-0 h-5 w-5 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />
                 </span>
               </a>
               <a
-                href="#contacto"
+                href="#beneficios"
                 className="group relative inline-flex h-14 items-center gap-2.5 rounded-full border-2 border-white/40 bg-white/20 px-8 text-base font-semibold text-white backdrop-blur-md shadow-[0_4px_20px_rgba(255,255,255,0.1)] transition-all duration-300 hover:bg-white/30 hover:border-white/60 hover:shadow-[0_4px_28px_rgba(255,255,255,0.18)]"
               >
-                <span>Obten tu demo</span>
+                <span>Más Información</span>
                 <span className="relative h-5 w-5 overflow-hidden">
                   <Plus className="absolute inset-0 h-5 w-5 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
                   <ArrowUpRight className="absolute inset-0 h-5 w-5 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />
@@ -202,33 +202,21 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Hero Stats Counters */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.85 }}
-          className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4"
-        >
-          {heroStats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.9 + i * 0.1 }}
-              whileHover={{ scale: 1.05, y: -4 }}
-              className="group rounded-2xl border border-white/10 bg-white/[0.07] p-4 text-center backdrop-blur-md transition-colors duration-300 hover:bg-white/[0.12]"
-            >
-              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-[#54C5C5]/20 transition-all duration-300 group-hover:bg-[#54C5C5]/30 group-hover:scale-110">
-                <stat.icon className="h-5 w-5 text-[#7FD8D8]" />
-              </div>
-              <div className="text-2xl font-bold text-white md:text-3xl">
-                <HeroCounter value={stat.value} suffix={stat.suffix} />
-              </div>
-              <p className="mt-1 text-xs font-medium text-white/50">{stat.label}</p>
-            </motion.div>
-          ))}
-        </motion.div>
       </motion.div>
+
+      {/* Invisible anchor so GSAP knows where to place the BalanceCard */}
+      <div
+        id="card-dummy"
+        style={{
+          position: 'absolute',
+          bottom: '6rem',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 300,
+          height: 182,
+          pointerEvents: 'none',
+        }}
+      />
 
       {/* Floating dashboard cards */}
       <motion.div
@@ -239,7 +227,7 @@ export default function Hero() {
         className="absolute left-8 top-[40%] z-10 hidden xl:block"
       >
         <div className="animate-float w-56 rounded-2xl border border-white/15 bg-white/10 p-5 text-left backdrop-blur-xl">
-          <div className="mb-2 text-sm text-white/60">Total revenue</div>
+          <div className="mb-2 text-sm text-white/60">Ingresos totales</div>
           <div className="mb-2 text-3xl font-bold text-white">$18,055.94</div>
           <div className="text-sm font-medium text-[#7FD8D8]">+15.03%</div>
           <div className="mt-4 h-16 overflow-hidden rounded-xl bg-white/5">
@@ -280,7 +268,7 @@ export default function Hero() {
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white/70">Active users</div>
+              <div className="text-sm font-semibold text-white/70">Usuarios activos</div>
               <div className="text-2xl font-bold text-white">150K+</div>
             </div>
           </div>
