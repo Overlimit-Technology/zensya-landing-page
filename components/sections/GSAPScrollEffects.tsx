@@ -8,6 +8,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function GSAPScrollEffects() {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Prevent browser scroll-restoration from causing GSAP pin glitches
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
     const ctx = gsap.context(() => {
       // Hero pin: hero stays fixed, next section slides up over it
       const heroEl = document.querySelector<HTMLElement>('#inicio');
@@ -18,6 +26,7 @@ export default function GSAPScrollEffects() {
           end: 'bottom top',
           pin: true,
           pinSpacing: false,
+          invalidateOnRefresh: true,
         });
       }
 
@@ -117,6 +126,8 @@ export default function GSAPScrollEffects() {
 
     return () => ctx.revert();
   }, []);
+
+  // No cleanup needed when reduced-motion skips the effect
 
   return null;
 }
