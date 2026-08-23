@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useHeroTheme } from '@/lib/hero-theme';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,49 +13,83 @@ const PHONE_W = 480;  // laptop screen width
 const PHONE_H = 370;  // laptop screen (320) + base (28) + gap (22)
 
 // ─────────────────────────────────────────────────────────────
-// BalanceCard (CSS puro via globals.css)
+// StoryCard — same design as FeatureNodes ClinicalCard
+// This is the card that "flies" from the tree section down to the laptop
 // ─────────────────────────────────────────────────────────────
-function BalanceCard() {
+function StoryCard({ dark }: { dark: boolean }) {
   return (
-    <div className="bc-wrap">
-      <div className="bc">
-        {/* Top row */}
-        <div className="bc-top">
-          <div className="bc-bank">
-            <div className="bc-logo">
-              {/* Zensya cross icon */}
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <rect x="5" y="0" width="4" height="14" rx="1.5" fill="currentColor"/>
-                <rect x="0" y="5" width="14" height="4" rx="1.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <div className="bc-bank-info">
-              <span className="bc-bank-name">Zensya Clínica</span>
-              <span className="bc-number">Panel de gestión · 2026</span>
-            </div>
+    <div
+      style={{
+        background: dark
+          ? 'linear-gradient(135deg, #0E2D3E, #0A1F2E)'
+          : 'linear-gradient(135deg, #C8EAE5, #EAF7F5)',
+        border: dark
+          ? '1px solid rgba(84,197,197,0.2)'
+          : '1px solid rgba(84,197,197,0.4)',
+        borderRadius: 20,
+        boxShadow: dark
+          ? '0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(84,197,197,0.1)'
+          : '0 20px 60px rgba(84,197,197,0.15), 0 0 40px rgba(84,197,197,0.1)',
+        padding: 28,
+        width: CARD_W,
+        position: 'relative',
+      }}
+    >
+      {/* Top row */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(84,197,197,0.15)', border: '1px solid rgba(84,197,197,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#54C5C5', flexShrink: 0 }}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="5" y="0" width="4" height="14" rx="1.5" fill="currentColor" />
+              <rect x="0" y="5" width="14" height="4" rx="1.5" fill="currentColor" />
+            </svg>
           </div>
-          <div className="bc-chip bc-chip-zensya">
-            <span>PRO</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: dark ? '#E8F4FB' : '#0A1F2E', letterSpacing: '-0.01em' }}>
+              Zensya Clínica
+            </span>
+            <span style={{ fontSize: 10.5, color: dark ? 'rgba(255,255,255,0.38)' : 'rgba(10,31,46,0.45)', letterSpacing: '0.02em' }}>
+              Panel de gestión · 2026
+            </span>
           </div>
         </div>
-        {/* Amount */}
-        <div className="bc-mid">
-          <div className="bc-amount">$2.400.000</div>
-          <div className="bc-delta">↑ +18% vs mes anterior</div>
+        <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: '#54C5C5', background: 'rgba(84,197,197,0.12)', border: '1px solid rgba(84,197,197,0.25)', borderRadius: 6, padding: '3px 8px' }}>
+          PRO
         </div>
-        {/* Footer */}
-        <div className="bc-bottom">
-          <div className="bc-col">
-            <span className="bc-col-label">Pacientes</span>
-            <span className="bc-col-value income">48 activos</span>
+      </div>
+
+      {/* Amount */}
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ fontSize: 28, fontWeight: 700, color: dark ? '#FFFFFF' : '#0A1F2E', letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 6 }}>
+          $2.400.000
+        </div>
+        <div style={{ fontSize: 12, color: '#54C5C5', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 500 }}>
+          <span style={{ fontSize: 13 }}>↑</span>
+          +18% vs mes anterior
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div style={{ display: 'flex', alignItems: 'center', paddingTop: 16, borderTop: dark ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(10,31,46,0.07)' }}>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 10, color: dark ? 'rgba(255,255,255,0.35)' : 'rgba(10,31,46,0.4)', marginBottom: 3, letterSpacing: '0.04em', textTransform: 'uppercase' as const }}>
+            Pacientes
           </div>
-          <div className="bc-divider" />
-          <div className="bc-col">
-            <span className="bc-col-label">Disponible</span>
-            <span className="bc-col-value">5 hrs hoy</span>
+          <div style={{ fontSize: 13, fontWeight: 600, color: '#54C5C5' }}>48 activos</div>
+        </div>
+        <div style={{ width: 1, height: 28, background: dark ? 'rgba(255,255,255,0.08)' : 'rgba(10,31,46,0.08)' }} />
+        <div style={{ flex: 1, paddingLeft: 20 }}>
+          <div style={{ fontSize: 10, color: dark ? 'rgba(255,255,255,0.35)' : 'rgba(10,31,46,0.4)', marginBottom: 3, letterSpacing: '0.04em', textTransform: 'uppercase' as const }}>
+            Disponible
+          </div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: dark ? 'rgba(255,255,255,0.7)' : 'rgba(10,31,46,0.7)' }}>
+            5 hrs hoy
           </div>
         </div>
       </div>
+
+      {/* Top inner glow */}
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(84,197,197,0.4), transparent)', borderRadius: '20px 20px 0 0', pointerEvents: 'none' }} />
     </div>
   );
 }
@@ -81,7 +116,7 @@ function ScreenDashboard() {
           <span className="ps-stat-l">Citas hoy</span>
         </div>
         <div className="ps-stat">
-          <span className="ps-stat-n purple">48</span>
+          <span className="ps-stat-n teal" style={{ opacity: 0.7 }}>48</span>
           <span className="ps-stat-l">Pacientes</span>
         </div>
         <div className="ps-stat">
@@ -110,12 +145,12 @@ function ScreenDashboard() {
 function ScreenPatients() {
   const patients = [
     { name: 'Carlos Rojas', time: '10:30', status: 'activo', color: '#54C5C5' },
-    { name: 'Ana Morales', time: '11:00', status: 'espera', color: '#FFB347' },
+    { name: 'Ana Morales', time: '11:00', status: 'espera', color: 'rgba(84,197,197,0.5)' },
     { name: 'Pedro Silva', time: '11:30', status: 'activo', color: '#54C5C5' },
-    { name: 'Laura Díaz', time: '12:00', status: 'nuevo', color: '#9B8FEF' },
+    { name: 'Laura Díaz', time: '12:00', status: 'nuevo', color: 'rgba(84,197,197,0.7)' },
   ];
   return (
-    <div className="phone-screen">
+    <div className="phone-screen" style={{ opacity: 1 }}>
       <div className="ps-topbar">
         <span className="ps-topbar-time">9:41</span>
         <div className="ps-topbar-icons"><span /></div>
@@ -157,12 +192,12 @@ function ScreenPatients() {
 function ScreenAgenda() {
   const slots = [
     { time: '09:00', name: 'María González', type: 'Consulta', color: '#54C5C5' },
-    { time: '10:30', name: 'Carlos Rojas', type: 'Control', color: '#8B3FD4' },
-    { time: '11:00', name: 'Ana Morales', type: 'Urgencia', color: '#C4287A' },
-    { time: '12:30', name: '', type: 'Disponible', color: 'rgba(255,255,255,0.2)' },
+    { time: '10:30', name: 'Carlos Rojas', type: 'Control', color: 'rgba(84,197,197,0.7)' },
+    { time: '11:00', name: 'Ana Morales', type: 'Urgencia', color: 'rgba(84,197,197,0.45)' },
+    { time: '12:30', name: '', type: 'Disponible', color: 'rgba(255,255,255,0.15)' },
   ];
   return (
-    <div className="phone-screen">
+    <div className="phone-screen" style={{ opacity: 1 }}>
       <div className="ps-topbar">
         <span className="ps-topbar-time">9:41</span>
         <div className="ps-topbar-icons"><span /></div>
@@ -195,12 +230,12 @@ function ScreenAgenda() {
 
 function ScreenAnalytics() {
   const metrics = [
-    { label: 'Ocupación', val: '85%', pct: 85, color: 'rgba(84,197,197,0.7)' },
-    { label: 'Conversión', val: '72%', pct: 72, color: 'rgba(139,63,212,0.7)' },
-    { label: 'Satisfacción', val: '91%', pct: 91, color: 'rgba(196,40,122,0.7)' },
+    { label: 'Ocupación', val: '85%', pct: 85, color: 'rgba(84,197,197,0.9)' },
+    { label: 'Conversión', val: '72%', pct: 72, color: 'rgba(84,197,197,0.6)' },
+    { label: 'Satisfacción', val: '91%', pct: 91, color: 'rgba(84,197,197,0.75)' },
   ];
   return (
-    <div className="phone-screen">
+    <div className="phone-screen" style={{ opacity: 1 }}>
       <div className="ps-topbar">
         <span className="ps-topbar-time">9:41</span>
         <div className="ps-topbar-icons"><span /></div>
@@ -226,7 +261,7 @@ function ScreenAnalytics() {
       </div>
       <div className="ps-ai-insight">
         <span className="ps-ai-label">
-          ✦ IA detectó +23% de citas los jueves
+          IA detectó +23% de citas los jueves
         </span>
       </div>
     </div>
@@ -234,14 +269,19 @@ function ScreenAnalytics() {
 }
 
 // ─────────────────────────────────────────────────────────────
+// Screen sequence — one per story panel
+// ─────────────────────────────────────────────────────────────
+const SCREENS = [ScreenDashboard, ScreenPatients, ScreenAgenda, ScreenAnalytics];
+
+// ─────────────────────────────────────────────────────────────
 // Story panel data
 // ─────────────────────────────────────────────────────────────
 const PANELS = [
   {
     eyebrow: '01 — Gestión',
-    line1: 'Todo tu negocio',
-    accent: 'en un tablero',
-    body: 'Visualiza en tiempo real el rendimiento de tu clínica: ingresos, citas activas y pacientes, todos desde una vista centralizada.',
+    line1: 'Todo el software',
+    accent: 'unificado',
+    body: 'Un solo panel que reemplaza todas tus herramientas. Ingresos, pacientes, agenda y equipo centralizados, sin saltar entre sistemas.',
   },
   {
     eyebrow: '02 — Pacientes',
@@ -267,15 +307,21 @@ const PANELS = [
 // Main component
 // ─────────────────────────────────────────────────────────────
 export default function StorySection() {
+  const { heroTheme } = useHeroTheme();
+  const dark = heroTheme === 'dark';
+
   const cardRef = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const screenRefs = useRef<(HTMLDivElement | null)[]>([null, null, null, null]);
 
   useEffect(() => {
     const card = cardRef.current;
     const phone = phoneRef.current;
     const section = sectionRef.current;
     if (!card || !phone || !section) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const hero = document.querySelector<HTMLElement>('#inicio');
 
@@ -291,9 +337,11 @@ export default function StorySection() {
     const phoneX = containerLeft + innerW * 0.5 + innerW * 0.25 - PHONE_W / 2;
     const phoneY = Math.max(20, (vh - PHONE_H) / 2);
 
-    // Card start: center of screen — same position as FeatureNodes card
-    // giving the visual impression the card flies out of the FeatureNodes section
-    const startX = vw / 2 - CARD_W / 2;
+    // Card start: match FeatureNodes card center (card column = 28% of 1120px layout)
+    // so the animation feels like the card leaves the FeatureNodes section
+    const fnLayoutW = Math.min(vw, 1120);
+    const fnLayoutLeft = Math.max(0, (vw - fnLayoutW) / 2);
+    const startX = fnLayoutLeft + fnLayoutW * 0.14 - CARD_W / 2;
     const startY = vh / 2 - CARD_H / 2;
 
     // Card end: upper-left corner of laptop, floating above-left
@@ -370,7 +418,13 @@ export default function StorySection() {
       // Story panels — text slides in from left (no screen switching)
       const panels = section.querySelectorAll<HTMLElement>('.story-panel');
 
-      panels.forEach((panel) => {
+      const switchScreen = (idx: number) => {
+        screenRefs.current.forEach((screen, j) => {
+          if (screen) gsap.to(screen, { autoAlpha: j === idx ? 1 : 0, duration: 0.5, ease: 'power2.inOut' });
+        });
+      };
+
+      panels.forEach((panel, i) => {
         const textEl = panel.querySelector<HTMLElement>('.story-panel-text');
         if (textEl) {
           gsap.fromTo(
@@ -389,14 +443,21 @@ export default function StorySection() {
             }
           );
         }
+
+        ScrollTrigger.create({
+          trigger: panel,
+          start: 'top 65%',
+          onEnter: () => switchScreen(i),
+          onEnterBack: () => switchScreen(i),
+        });
       });
 
-      // Exit — fade out as story section itself ends
+      // Exit — fade out before Features section text appears
       gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'bottom 85%',
-          end: 'bottom 20%',
+          start: 'bottom 100%',
+          end: 'bottom 50%',
           scrub: 0.6,
         },
       }).to([card, phone], {
@@ -417,29 +478,37 @@ export default function StorySection() {
   return (
     <>
       {/* Gradient fade into dark story section */}
-      <div className="story-fade-in" />
+      <div className="story-fade-in" style={!dark ? { background: 'linear-gradient(180deg, #FFFFFF 0%, #B8E0D9 100%)' } : undefined} />
 
       {/* ── Cinema Stage (position:fixed overlay) ── */}
       <div className="cinema-stage">
         {/* Laptop mockup first (rendered behind card) */}
         <div ref={phoneRef} style={{ position: 'absolute', top: 0, left: 0, opacity: 0, visibility: 'hidden' }}>
-          <div className="cinema-laptop">
+          <div className={`cinema-laptop${!dark ? ' cinema-laptop-light' : ''}`}>
             <div className="laptop-camera" />
             <div className="laptop-screen-inner">
-              <ScreenDashboard />
+              {SCREENS.map((Screen, i) => (
+                <div
+                  key={i}
+                  ref={el => { screenRefs.current[i] = el; }}
+                  style={{ position: 'absolute', inset: 0, opacity: i === 0 ? 1 : 0 }}
+                >
+                  <Screen />
+                </div>
+              ))}
             </div>
             <div className="laptop-base" />
           </div>
         </div>
 
-        {/* Balance Card second (rendered on top of laptop) */}
+        {/* Zensya card (same as FeatureNodes card) — flies from tree section to laptop */}
         <div ref={cardRef} style={{ position: 'absolute', top: 0, left: 0, opacity: 0, visibility: 'hidden' }}>
-          <BalanceCard />
+          <StoryCard dark={dark} />
         </div>
       </div>
 
       {/* ── Story section (provides scroll space + text) ── */}
-      <section ref={sectionRef} id="story" className="story-section">
+      <section ref={sectionRef} id="story" className="story-section" style={!dark ? { background: 'radial-gradient(ellipse 90% 35% at 50% 0%, rgba(84,197,197,0.25) 0%, transparent 55%), linear-gradient(180deg, #B8E0D9 0%, #D8F2EE 30%, #FFFFFF 65%, #D0EDE8 100%)' } : undefined}>
         <div className="story-inner">
           {/* Left: empty phase-1 space + 4 text panels */}
           <div className="story-left">
@@ -448,16 +517,16 @@ export default function StorySection() {
             {PANELS.map((p, i) => (
               <div key={i} className="story-panel">
                 <div className="story-panel-text">
-                  <span className="story-eyebrow">
+                  <span className="story-eyebrow" style={!dark ? { color: 'rgba(84,197,197,0.9)', borderColor: 'rgba(84,197,197,0.25)', background: 'rgba(84,197,197,0.06)' } : undefined}>
                     <span className="story-eyebrow-dot" />
                     {p.eyebrow}
                   </span>
-                  <h2 className="story-title">
+                  <h2 className="story-title" style={!dark ? { color: '#0A1F2E' } : undefined}>
                     {p.line1}
                     <br />
                     <span className="story-accent">{p.accent}</span>
                   </h2>
-                  <p className="story-body">{p.body}</p>
+                  <p className="story-body" style={!dark ? { color: 'rgba(10,31,46,0.6)' } : undefined}>{p.body}</p>
                 </div>
               </div>
             ))}
@@ -469,7 +538,7 @@ export default function StorySection() {
       </section>
 
       {/* Gradient fade into next section */}
-      <div className="story-fade-out" />
+      <div className="story-fade-out" style={!dark ? { background: 'linear-gradient(180deg, #D0EDE8 0%, #FFFFFF 100%)' } : undefined} />
     </>
   );
 }

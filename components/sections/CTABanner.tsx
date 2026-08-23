@@ -20,13 +20,13 @@ export default function CTABanner() {
           style={{
             background: dark
               ? 'linear-gradient(135deg, #040E1C 0%, #071B2E 60%, #0A1F2E 100%)'
-              : 'linear-gradient(135deg, #0A1F2E 0%, #122E42 100%)',
+              : 'linear-gradient(135deg, #F0FAF9 0%, #E8F6F4 55%, #F5FBFA 100%)',
             border: dark
               ? '1px solid rgba(84,197,197,0.22)'
-              : '1px solid rgba(84,197,197,0.12)',
+              : '1px solid rgba(84,197,197,0.22)',
             boxShadow: dark
               ? '0 0 80px rgba(84,197,197,0.08), inset 0 0 60px rgba(84,197,197,0.04)'
-              : '0 32px 80px rgba(10,31,46,0.3)',
+              : '0 8px 48px rgba(84,197,197,0.10), 0 1px 3px rgba(10,31,46,0.05)',
           }}
         >
           {/* Top-right teal glow */}
@@ -72,7 +72,8 @@ export default function CTABanner() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl"
+              className="mb-6 text-4xl font-bold tracking-tight md:text-5xl"
+              style={{ color: dark ? 'white' : '#0A1F2E' }}
             >
               Transforma tu clínica{' '}
               <span className="bg-gradient-to-r from-[#54C5C5] to-[#7FD8D8] bg-clip-text text-transparent">
@@ -87,7 +88,7 @@ export default function CTABanner() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.4 }}
               className="mb-10 text-lg"
-              style={{ color: 'rgba(255,255,255,0.58)' }}
+              style={{ color: dark ? 'rgba(255,255,255,0.58)' : '#4A6572' }}
             >
               Únete a más de 1.000 clínicas que ya optimizaron su gestión con Zensya
             </motion.p>
@@ -102,7 +103,7 @@ export default function CTABanner() {
             >
               <a
                 href="#contacto"
-                className="group inline-flex h-13 items-center gap-2 rounded-full px-8 text-base font-semibold transition-all duration-300 hover:-translate-y-0.5"
+                className="group inline-flex h-12 items-center gap-2 rounded-full px-8 text-base font-semibold transition-all duration-300 hover:-translate-y-0.5"
                 style={{ background: '#54C5C5', color: '#0A1F2E', boxShadow: '0 0 28px rgba(84,197,197,0.35)' }}
               >
                 <span>Regístrate ahora</span>
@@ -110,8 +111,11 @@ export default function CTABanner() {
               </a>
               <a
                 href="#precios"
-                className="inline-flex h-13 items-center rounded-full px-8 text-base font-semibold transition-all duration-300 hover:bg-white/10"
-                style={{ border: '1px solid rgba(255,255,255,0.18)', background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.78)' }}
+                className="inline-flex h-12 items-center rounded-full px-8 text-base font-semibold transition-all duration-300"
+                style={dark
+                  ? { border: '1px solid rgba(255,255,255,0.18)', background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.78)' }
+                  : { border: '1px solid rgba(10,31,46,0.18)', background: 'rgba(10,31,46,0.05)', color: '#0A1F2E' }
+                }
               >
                 Ver precios
               </a>

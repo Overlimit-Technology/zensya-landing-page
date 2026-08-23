@@ -178,26 +178,37 @@ export default function Contact() {
               : '0 8px 48px rgba(15,23,42,0.08)',
           }}
         >
-          {/* Left info panel — always dark navy */}
+          {/* Left info panel — dark in dark mode, teal-light in light mode */}
           <div
             className="relative overflow-hidden p-10"
-            style={{ background: 'linear-gradient(160deg, #071B2E 0%, #0A1F2E 100%)' }}
+            style={{
+              background: dark
+                ? 'linear-gradient(160deg, #071B2E 0%, #0A1F2E 100%)'
+                : 'linear-gradient(160deg, #E4F5F2 0%, #EEF8F6 60%, #F5FBFA 100%)',
+            }}
           >
             {/* Decorative glows */}
             <div
               className="pointer-events-none absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse 70% 50% at 20% 10%, rgba(84,197,197,0.12), transparent)' }}
+              style={{ background: dark
+                ? 'radial-gradient(ellipse 70% 50% at 20% 10%, rgba(84,197,197,0.12), transparent)'
+                : 'radial-gradient(ellipse 70% 50% at 20% 10%, rgba(84,197,197,0.20), transparent)' }}
             />
             <div
               className="pointer-events-none absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse 50% 40% at 80% 90%, rgba(84,197,197,0.07), transparent)' }}
+              style={{ background: dark
+                ? 'radial-gradient(ellipse 50% 40% at 80% 90%, rgba(84,197,197,0.07), transparent)'
+                : 'radial-gradient(ellipse 50% 40% at 80% 90%, rgba(84,197,197,0.14), transparent)' }}
             />
 
             <div className="relative z-10">
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em]" style={{ color: '#54C5C5' }}>
                 Tu clínica merece la mejor gestión
               </p>
-              <h3 className="mb-8 text-2xl font-bold leading-snug text-white">
+              <h3
+                className="mb-8 text-2xl font-bold leading-snug"
+                style={{ color: dark ? 'white' : '#0A1F2E' }}
+              >
                 Estamos aquí para ayudarte a dar el siguiente paso
               </h3>
 
@@ -207,13 +218,23 @@ export default function Contact() {
                   <div key={card.title} className="flex gap-4">
                     <div
                       className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl"
-                      style={{ background: 'rgba(84,197,197,0.12)', border: '1px solid rgba(84,197,197,0.22)' }}
+                      style={{
+                        background: dark ? 'rgba(84,197,197,0.12)' : 'rgba(84,197,197,0.16)',
+                        border: dark ? '1px solid rgba(84,197,197,0.22)' : '1px solid rgba(84,197,197,0.30)',
+                      }}
                     >
-                      <card.icon className="h-4.5 w-4.5" style={{ color: '#7FD8D8' }} />
+                      <card.icon className="h-4.5 w-4.5" style={{ color: dark ? '#7FD8D8' : '#2A9090' }} />
                     </div>
                     <div>
-                      <h4 className="mb-0.5 text-sm font-semibold text-white">{card.title}</h4>
-                      <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>{card.desc}</p>
+                      <h4
+                        className="mb-0.5 text-sm font-semibold"
+                        style={{ color: dark ? 'white' : '#0A1F2E' }}
+                      >
+                        {card.title}
+                      </h4>
+                      <p className="text-sm leading-relaxed" style={{ color: dark ? 'rgba(255,255,255,0.5)' : '#4A6572' }}>
+                        {card.desc}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -223,14 +244,22 @@ export default function Contact() {
               <div className="mt-10 flex flex-wrap gap-3">
                 <div
                   className="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium"
-                  style={{ background: 'rgba(84,197,197,0.10)', border: '1px solid rgba(84,197,197,0.20)', color: '#7FD8D8' }}
+                  style={{
+                    background: dark ? 'rgba(84,197,197,0.10)' : 'rgba(84,197,197,0.14)',
+                    border: dark ? '1px solid rgba(84,197,197,0.20)' : '1px solid rgba(84,197,197,0.28)',
+                    color: dark ? '#7FD8D8' : '#2A9090',
+                  }}
                 >
                   <Shield className="h-3.5 w-3.5" />
                   Datos cifrados
                 </div>
                 <div
                   className="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium"
-                  style={{ background: 'rgba(84,197,197,0.10)', border: '1px solid rgba(84,197,197,0.20)', color: '#7FD8D8' }}
+                  style={{
+                    background: dark ? 'rgba(84,197,197,0.10)' : 'rgba(84,197,197,0.14)',
+                    border: dark ? '1px solid rgba(84,197,197,0.20)' : '1px solid rgba(84,197,197,0.28)',
+                    color: dark ? '#7FD8D8' : '#2A9090',
+                  }}
                 >
                   <Clock className="h-3.5 w-3.5" />
                   Respuesta en 24h

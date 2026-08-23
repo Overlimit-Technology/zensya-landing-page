@@ -1,22 +1,26 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { Check, Plus, ArrowUpRight } from 'lucide-react';
-import { Switch } from '@/components/ui/switch';
+import { Check, ArrowUpRight, Zap, Sparkles, Building2 } from 'lucide-react';
 import { BillingCycle, getPlanPrice, plans } from '@/lib/plans';
+import { useHeroTheme } from '@/lib/hero-theme';
+
+const planMeta = {
+  basic:      { icon: Zap,       label: 'Esencial' },
+  pro:        { icon: Sparkles,  label: 'Recomendado' },
+  enterprise: { icon: Building2, label: 'Escala' },
+} as const;
 
 export default function Pricing() {
   const [isYearly, setIsYearly] = useState(false);
+  const { heroTheme } = useHeroTheme();
+  const dark = heroTheme === 'dark';
   const billingCycle: BillingCycle = isYearly ? 'yearly' : 'monthly';
 
   const handleSelectPlan = (planId: string) => {
-    const selectedPlan = plans.find((plan) => plan.id === planId);
-
-    if (!selectedPlan) {
-      return;
-    }
-
+    const selectedPlan = plans.find((p) => p.id === planId);
+    if (!selectedPlan) return;
     window.dispatchEvent(
       new CustomEvent('plan:selected', {
         detail: {
@@ -27,16 +31,21 @@ export default function Pricing() {
         },
       })
     );
-
-    document.getElementById('contacto')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    });
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <section className="py-24" id="precios">
-      <div className="container mx-auto px-6">
+    <section className="relative overflow-hidden py-24" id="precios">
+      {/* Ambient teal glow — centred behind popular card */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[700px] w-[700px] rounded-full opacity-[0.07]"
+        style={{ background: 'radial-gradient(circle, #54C5C5 0%, transparent 70%)' }}
+      />
+
+      <div className="container relative z-10 mx-auto px-6">
+
+        {/* ── Header ─────────────────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -44,96 +53,246 @@ export default function Pricing() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="mb-14 text-center"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
-            Precios
+          <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
+            Planes y precios
           </span>
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
-            Precios transparentes
+          <h2 className="mb-3 text-4xl font-bold tracking-tight text-[#0A1F2E] dark:text-white md:text-5xl">
+            Invierte en la gestión de{' '}
+            <em className="font-serif italic text-[#54C5C5]">tu clínica</em>
           </h2>
-          <p className="mb-8 text-lg text-[#4A6572]">
-            Elige el plan que mejor se adapte a tu clínica
+          <p className="mb-10 text-lg text-[#4A6572] dark:text-white/45">
+            Sin contratos largos · Cancela cuando quieras
           </p>
 
-          <div className="inline-flex items-center gap-4 rounded-full border border-[#CBD8DE]/60 bg-white/80 px-5 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
-            <span className={`text-sm font-medium transition-colors duration-300 ${!isYearly ? 'text-[#0A1F2E]' : 'text-[#4A6572]'}`}>
+          {/* Billing toggle */}
+          <div
+            className="inline-flex items-center gap-1 rounded-full p-1"
+            style={{
+              background: dark ? 'rgba(14,45,62,0.7)' : 'rgba(234,247,245,0.8)',
+              border: dark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(84,197,197,0.18)',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setIsYearly(false)}
+              className="relative rounded-full px-5 py-2 text-sm font-medium transition-all duration-300"
+              style={{
+                background: !isYearly ? (dark ? 'rgba(84,197,197,0.15)' : '#ffffff') : 'transparent',
+                color: !isYearly ? (dark ? '#7FD8D8' : '#0A1F2E') : (dark ? 'rgba(255,255,255,0.4)' : '#8DA4B0'),
+                boxShadow: !isYearly ? (dark ? '0 2px 8px rgba(0,0,0,0.3)' : '0 2px 8px rgba(10,31,46,0.08)') : 'none',
+              }}
+            >
               Mensual
-            </span>
-            <Switch checked={isYearly} onCheckedChange={setIsYearly} />
-            <span className={`text-sm font-medium transition-colors duration-300 ${isYearly ? 'text-[#0A1F2E]' : 'text-[#4A6572]'}`}>
-              Anual{' '}
-              <span className="rounded-full bg-[rgba(84,197,197,0.12)] px-2 py-0.5 text-xs font-semibold text-[#54C5C5]">
-                -20%
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsYearly(true)}
+              className="relative flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-all duration-300"
+              style={{
+                background: isYearly ? (dark ? 'rgba(84,197,197,0.15)' : '#ffffff') : 'transparent',
+                color: isYearly ? (dark ? '#7FD8D8' : '#0A1F2E') : (dark ? 'rgba(255,255,255,0.4)' : '#8DA4B0'),
+                boxShadow: isYearly ? (dark ? '0 2px 8px rgba(0,0,0,0.3)' : '0 2px 8px rgba(10,31,46,0.08)') : 'none',
+              }}
+            >
+              Anual
+              <span className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ background: 'rgba(84,197,197,0.15)', color: '#54C5C5' }}>
+                −20%
               </span>
-            </span>
+            </button>
           </div>
         </motion.div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 md:grid-cols-3">
-          {plans.map((plan, index) => (
-            <motion.div
-              key={plan.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
-            >
-              <div className={`pricing-gradient-card ${plan.popular ? 'pricing-gradient-card-popular' : ''}`}>
-                {plan.popular && (
+        {/* ── Cards grid ─────────────────────────────────────── */}
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-5 pt-6 md:grid-cols-3">
+          {plans.map((plan, index) => {
+            const { icon: Icon, label } = planMeta[plan.id as keyof typeof planMeta];
+            const price = getPlanPrice(plan, billingCycle);
+            const pop = !!plan.popular;
+
+            return (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 36 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: index * 0.1, ease: 'easeOut' }}
+                className={`relative ${pop ? 'z-10' : ''}`}
+              >
+                {/* Badge lives here — OUTSIDE overflow-hidden card */}
+                {pop && (
                   <div className="absolute -top-4 left-1/2 z-20 -translate-x-1/2">
-                    <span className="rounded-full bg-[#54C5C5] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(84,197,197,0.3)]">
-                      Mas popular
+                    <span
+                      className="flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] shadow-lg"
+                      style={{ background: 'linear-gradient(90deg, #54C5C5, #7FD8D8)', color: '#071B2E' }}
+                    >
+                      <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                      Más popular
                     </span>
                   </div>
                 )}
-                <div className="pricing-gradient-card-inner h-full">
-                  <div className={`flex flex-col space-y-1.5 p-6 ${plan.popular ? 'pt-9' : ''}`}>
-                    <h3 className="text-2xl font-bold text-[#0A1F2E]">{plan.name}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#4A6572]">{plan.description}</p>
-                    <div className="mt-5">
-                      <span className="text-5xl font-bold text-[#0A1F2E]">
-                        ${getPlanPrice(plan, billingCycle)}
-                      </span>
-                      <span className="text-[#4A6572]">/{isYearly ? 'año' : 'mes'}</span>
+
+                <div
+                  className="group relative flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5"
+                  style={pop ? {
+                    borderRadius: '24px',
+                    background: dark
+                      ? 'linear-gradient(160deg, #0F3D4A 0%, #0A2B38 50%, #071B2E 100%)'
+                      : 'linear-gradient(160deg, #0A2030 0%, #071B2E 100%)',
+                    border: '1px solid rgba(84,197,197,0.3)',
+                    boxShadow: '0 0 0 1px rgba(84,197,197,0.12), 0 24px 64px rgba(84,197,197,0.18), 0 8px 32px rgba(0,0,0,0.4)',
+                    padding: '32px 28px 28px',
+                  } : {
+                    borderRadius: '20px',
+                    background: dark
+                      ? 'linear-gradient(145deg, #0E2D3E 0%, #0A1F2E 100%)'
+                      : 'linear-gradient(160deg, #F7FDFC 0%, #EDF8F6 100%)',
+                    border: dark ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(84,197,197,0.18)',
+                    boxShadow: dark
+                      ? '0 4px 28px rgba(0,0,0,0.4)'
+                      : '0 8px 32px rgba(10,31,46,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
+                    padding: '28px',
+                  }}
+                >
+                  {/* Decorative orbs for popular (clipped inside this div) */}
+                  {pop && (
+                    <>
+                      <div className="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #54C5C5 0%, transparent 70%)' }} />
+                      <div className="pointer-events-none absolute -bottom-12 -right-12 h-32 w-32 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #7FD8D8 0%, transparent 70%)' }} />
+                    </>
+                  )}
+
+                  {/* Subtle top accent line for light non-popular */}
+                  {!pop && !dark && (
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] rounded-t-[20px]" style={{ background: 'linear-gradient(90deg, transparent, rgba(84,197,197,0.35), transparent)' }} />
+                  )}
+
+                  {/* Icon + label row */}
+                  <div className="mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="flex h-10 w-10 items-center justify-center rounded-xl"
+                        style={{
+                          background: pop ? 'rgba(84,197,197,0.18)' : dark ? 'rgba(84,197,197,0.1)' : 'rgba(84,197,197,0.07)',
+                          border: `1px solid ${pop ? 'rgba(84,197,197,0.38)' : dark ? 'rgba(84,197,197,0.18)' : 'rgba(84,197,197,0.15)'}`,
+                        }}
+                      >
+                        <Icon className="h-5 w-5 text-[#54C5C5]" strokeWidth={1.8} />
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#54C5C5]">
+                          {label}
+                        </p>
+                        <h3 className="text-lg font-bold leading-tight" style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E' }}>
+                          {plan.name}
+                        </h3>
+                      </div>
                     </div>
                   </div>
-                  <div className="p-6 pt-0">
-                    <ul className="mb-8 space-y-3.5">
-                      {plan.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-3">
-                          <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[rgba(84,197,197,0.12)]">
-                            <Check className="h-3 w-3 text-[#54C5C5]" />
-                          </div>
-                          <span className="text-sm text-[#4A6572]">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectPlan(plan.id)}
-                      className={
-                        plan.popular
-                          ? 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#54C5C5] py-4 text-base font-semibold text-white shadow-[0_0_18px_rgba(84,197,197,0.2),0_12px_36px_rgba(10,31,46,0.22)] transition-all duration-300 hover:bg-[#47b3b3] hover:shadow-[0_0_28px_rgba(84,197,197,0.35),0_16px_48px_rgba(10,31,46,0.28)] hover:-translate-y-0.5'
-                          : 'group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#CBD8DE] bg-white py-4 text-base font-semibold text-[#0A1F2E] shadow-[0_4px_12px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#54C5C5] hover:shadow-[0_8px_24px_rgba(84,197,197,0.12)] hover:-translate-y-0.5'
-                      }
-                    >
-                      <span>
-                        {plan.id === 'basic'
-                          ? 'Comenzar ahora'
-                          : plan.id === 'pro'
-                            ? 'Elegir Pro'
-                            : 'Contactar ventas'}
+
+                  {/* Price block */}
+                  <div className="mb-5">
+                    <div className="flex items-end gap-1">
+                      <span className="mb-1.5 text-sm font-medium" style={{ color: pop ? 'rgba(255,255,255,0.4)' : dark ? 'rgba(255,255,255,0.3)' : '#8DA4B0' }}>
+                        $
                       </span>
-                      <span className="relative h-5 w-5 overflow-hidden">
-                        <Plus className="absolute inset-0 h-5 w-5 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0" />
-                        <ArrowUpRight className="absolute inset-0 h-5 w-5 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100" />
-                      </span>
-                    </button>
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={`${plan.id}-${price}`}
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                          transition={{ duration: 0.2 }}
+                          className="text-[58px] font-bold leading-none tracking-tight"
+                          style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E' }}
+                        >
+                          {price}
+                        </motion.span>
+                      </AnimatePresence>
+                      <div className="mb-2 flex flex-col">
+                        <span className="text-xs font-medium leading-tight" style={{ color: pop ? 'rgba(255,255,255,0.35)' : dark ? 'rgba(255,255,255,0.25)' : '#8DA4B0' }}>
+                          USD
+                        </span>
+                        <span className="text-xs font-medium leading-tight" style={{ color: pop ? 'rgba(255,255,255,0.35)' : dark ? 'rgba(255,255,255,0.25)' : '#8DA4B0' }}>
+                          /{isYearly ? 'año' : 'mes'}
+                        </span>
+                      </div>
+                    </div>
+                    {isYearly && (
+                      <p className="mt-0.5 text-xs" style={{ color: pop ? 'rgba(255,255,255,0.38)' : dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}>
+                        ${plan.monthlyPrice}/mes sin descuento
+                      </p>
+                    )}
                   </div>
+
+                  <p className="mb-6 text-sm leading-relaxed" style={{ color: pop ? 'rgba(255,255,255,0.5)' : dark ? 'rgba(255,255,255,0.42)' : '#4A6572' }}>
+                    {plan.description}
+                  </p>
+
+                  {/* Divider */}
+                  <div className="mb-6 h-px w-full" style={{ background: pop ? 'rgba(84,197,197,0.18)' : dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)' }} />
+
+                  {/* Features */}
+                  <ul className="mb-7 flex-1 space-y-2.5">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-center gap-3">
+                        <span
+                          className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
+                          style={{
+                            background: pop ? 'rgba(84,197,197,0.22)' : dark ? 'rgba(84,197,197,0.1)' : 'rgba(84,197,197,0.08)',
+                            border: `1px solid ${pop ? 'rgba(84,197,197,0.45)' : 'rgba(84,197,197,0.22)'}`,
+                          }}
+                        >
+                          <Check className="h-3 w-3 text-[#54C5C5]" strokeWidth={2.5} />
+                        </span>
+                        <span className="text-sm" style={{ color: pop ? 'rgba(255,255,255,0.8)' : dark ? 'rgba(255,255,255,0.55)' : '#4A6572' }}>
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA */}
+                  <button
+                    type="button"
+                    onClick={() => handleSelectPlan(plan.id)}
+                    className="group/btn relative flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5"
+                    style={pop ? {
+                      background: 'linear-gradient(135deg, #54C5C5 0%, #7FD8D8 100%)',
+                      color: '#071B2E',
+                      boxShadow: '0 4px 20px rgba(84,197,197,0.45)',
+                    } : {
+                      background: dark ? 'rgba(84,197,197,0.08)' : 'rgba(84,197,197,0.06)',
+                      border: `1px solid ${dark ? 'rgba(84,197,197,0.22)' : 'rgba(84,197,197,0.18)'}`,
+                      color: '#54C5C5',
+                    }}
+                  >
+                    <span>
+                      {plan.id === 'basic'
+                        ? 'Comenzar ahora'
+                        : plan.id === 'pro'
+                        ? 'Elegir Pro'
+                        : 'Contactar ventas'}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                  </button>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Bottom note */}
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="mt-10 text-center text-sm"
+          style={{ color: dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}
+        >
+          14 días de prueba gratuita incluidos · Sin tarjeta de crédito requerida
+        </motion.p>
       </div>
     </section>
   );

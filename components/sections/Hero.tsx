@@ -71,7 +71,7 @@ export default function Hero() {
   /* ─── LIGHT HERO ─────────────────────────────────────── */
   if (heroTheme === 'light') {
     return (
-      <section ref={sectionRef} className="relative z-0 min-h-screen overflow-hidden pb-20 pt-28" id="inicio">
+      <section ref={sectionRef} className="relative z-0 min-h-screen overflow-hidden pb-16 pt-24 md:pb-20 md:pt-28" id="inicio">
         {/* Sky light rays */}
         <div className="sky-aurora">
           <div className="sky-ray sky-ray--1" />
@@ -108,7 +108,7 @@ export default function Hero() {
               />
             </video>
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.28)_0%,rgba(255,255,255,0.08)_42%,rgba(255,255,255,0.88)_100%)]" />
-            <div className="absolute inset-x-[8%] top-0 h-28 bg-[radial-gradient(circle_at_top,rgba(0,191,179,0.12),transparent_62%)] blur-2xl" />
+            <div className="absolute inset-x-[8%] top-0 h-28 bg-[radial-gradient(circle_at_top,rgba(84,197,197,0.12),transparent_62%)] blur-2xl" />
           </div>
           <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white via-white/85 to-transparent" />
         </div>
@@ -126,7 +126,7 @@ export default function Hero() {
 
         <div className="absolute inset-x-0 top-20 hidden h-[34rem] bg-[linear-gradient(180deg,rgba(232,244,251,0.38)_0%,rgba(255,255,255,0.44)_46%,rgba(234,247,245,0.18)_100%)] lg:block" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(232,244,251,0.52),rgba(255,255,255,0.34)_42%,rgba(234,247,245,0.44)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,191,179,0.08),transparent_42%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(84,197,197,0.08),transparent_42%)]" />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.82)_52%,rgba(234,247,245,1)_100%)]" />
 
         {/* Main hero content */}
@@ -142,10 +142,10 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-5 mt-3 inline-flex items-center gap-2 rounded-full border border-[rgba(0,191,179,0.35)] bg-white/88 px-4 py-2 text-[#4A6572] shadow-[0_12px_32px_rgba(0,100,100,0.06)] backdrop-blur-sm"
+              className="mb-5 mt-3 inline-flex items-center gap-2 rounded-full border border-[rgba(84,197,197,0.35)] bg-white/88 px-4 py-2 text-[#4A6572] shadow-[0_12px_32px_rgba(10,31,46,0.06)] backdrop-blur-sm"
             >
               <span className="relative flex h-5 w-5 items-center justify-center">
-                <Sparkles className="h-4 w-4 text-[#00BFB3]" />
+                <Sparkles className="h-4 w-4 text-[#54C5C5]" />
                 <span className="badge-shimmer absolute inset-0 rounded-full" />
               </span>
               <span className="text-sm font-medium">Nuevo · Potenciado con inteligencia artificial</span>
@@ -156,7 +156,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-              className="hero-glow-text mb-5 text-5xl font-extrabold tracking-[-1.5px] text-[#0A1F2E] md:text-[64px] md:leading-[1.08]"
+              className="hero-glow-text mb-5 text-[2rem] font-extrabold tracking-[-1.5px] text-[#0A1F2E] sm:text-5xl md:text-[64px] md:leading-[1.08]"
             >
               Software hecho por Médicos para Médicos
             </motion.h1>
@@ -166,7 +166,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="mx-auto mb-7 max-w-2xl text-xl leading-relaxed text-[#4A6572]"
+              className="mx-auto mb-7 max-w-2xl text-base leading-relaxed text-[#4A6572] sm:text-xl"
             >
               Un software para optimizar la gestión clínica y administrativa de tu clínica.
             </motion.p>
@@ -185,8 +185,8 @@ export default function Hero() {
                   transition={{ type: 'spring', stiffness: 400, damping: 17 }}
                   className="flex items-center gap-2 rounded-full border border-[#CBD8DE] bg-white/92 px-4 py-2 text-[#0A1F2E] shadow-[0_10px_20px_rgba(0,100,100,0.04)]"
                 >
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(0,190,179,0.15)]">
-                    <item.icon className="h-3.5 w-3.5 text-[#00BFB3]" />
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(84,197,197,0.15)]">
+                    <item.icon className="h-3.5 w-3.5 text-[#54C5C5]" />
                   </span>
                   <span className="text-sm font-medium">{item.label}</span>
                 </motion.div>
@@ -237,12 +237,12 @@ export default function Hero() {
             <div className="text-sm font-medium text-[#E67E22]">+15.03%</div>
             <div className="mt-4 h-24 overflow-hidden rounded-xl bg-gradient-to-br from-[#F5FAFD] via-white to-[#F3FCFA]">
               <svg viewBox="0 0 200 80" className="h-full w-full">
-                <path d="M0 60 Q30 50, 50 55 T100 35 T150 45 T200 20" fill="none" stroke="#00BFB3" strokeWidth="2" strokeLinecap="round" />
+                <path d="M0 60 Q30 50, 50 55 T100 35 T150 45 T200 20" fill="none" stroke="#54C5C5" strokeWidth="2" strokeLinecap="round" />
                 <path d="M0 60 Q30 50, 50 55 T100 35 T150 45 T200 20 V80 H0 Z" fill="url(#chartGradientL)" opacity="0.15" />
                 <defs>
                   <linearGradient id="chartGradientL" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#00BFB3" />
-                    <stop offset="100%" stopColor="#00BFB3" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#54C5C5" />
+                    <stop offset="100%" stopColor="#54C5C5" stopOpacity="0" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -258,7 +258,7 @@ export default function Hero() {
               className="w-64 rounded-2xl border border-white/80 bg-[rgba(255,255,255,0.96)] p-5 text-left shadow-[0_24px_64px_rgba(0,100,100,0.08)] backdrop-blur-lg"
             >
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00BFB3] text-white shadow-[0_8px_20px_rgba(0,191,179,0.3)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#54C5C5] text-white shadow-[0_8px_20px_rgba(84,197,197,0.3)]">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
@@ -268,7 +268,7 @@ export default function Hero() {
             </div>
             <div className="flex gap-2">
               <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#F2C28D] to-[#E67E22] shadow-sm" />
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#7BDDD6] to-[#00BFB3] shadow-sm" />
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#7BDDD6] to-[#54C5C5] shadow-sm" />
               <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#BCEDE8] to-[#72D6CB] shadow-sm" />
               <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#D8E3E8] to-[#CBD8DE] shadow-sm" />
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5FAFD] text-xs font-semibold text-[#4A6572]">+12</div>
@@ -286,7 +286,7 @@ export default function Hero() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <div className="mb-1 text-sm text-[#4A6572]">Digital Product</div>
-                <div className="text-2xl font-bold text-[#00BFB3]">5,490</div>
+                <div className="text-2xl font-bold text-[#54C5C5]">5,490</div>
               </div>
               <div>
                 <div className="mb-1 text-sm text-[#4A6572]">Physical Product</div>
@@ -306,20 +306,20 @@ export default function Hero() {
           >
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(0,191,179,0.12)]">
-                  <Calendar className="h-4 w-4 text-[#00BFB3]" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[rgba(84,197,197,0.12)]">
+                  <Calendar className="h-4 w-4 text-[#54C5C5]" />
                 </div>
                 <span className="text-sm font-semibold text-[#0A1F2E]">Citas de hoy</span>
               </div>
               <motion.div
                 animate={{ scale: [1, 1.25, 1], opacity: [1, 0.6, 1] }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                className="h-2.5 w-2.5 rounded-full bg-[#00BFB3]"
+                className="h-2.5 w-2.5 rounded-full bg-[#54C5C5]"
               />
             </div>
             <div className="mb-3 flex items-end gap-2">
               <span className="text-3xl font-bold text-[#0A1F2E]">24</span>
-              <div className="mb-1 flex items-center gap-1 text-xs font-medium text-[#00BFB3]">
+              <div className="mb-1 flex items-center gap-1 text-xs font-medium text-[#54C5C5]">
                 <TrendingUp className="h-3.5 w-3.5" />
                 <span>+3 vs ayer</span>
               </div>
@@ -330,13 +330,13 @@ export default function Hero() {
                   key={i}
                   animate={{ scaleY: [0.6, 1, 0.6] }}
                   transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut', delay: i * 0.12 }}
-                  className="w-4 origin-bottom rounded-sm bg-gradient-to-t from-[#00BFB3] to-[#7BDDD6]"
+                  className="w-4 origin-bottom rounded-sm bg-gradient-to-t from-[#54C5C5] to-[#7BDDD6]"
                   style={{ height: `${h * 0.48}px` }}
                 />
               ))}
             </div>
-            <div className="mt-3 flex items-center gap-2 rounded-lg bg-[rgba(0,191,179,0.06)] px-3 py-2">
-              <Activity className="h-3.5 w-3.5 text-[#00BFB3]" />
+            <div className="mt-3 flex items-center gap-2 rounded-lg bg-[rgba(84,197,197,0.06)] px-3 py-2">
+              <Activity className="h-3.5 w-3.5 text-[#54C5C5]" />
               <span className="text-xs text-[#4A6572]">
                 <span className="font-semibold text-[#0A1F2E]">18</span> confirmadas &nbsp;·&nbsp;
                 <span className="font-semibold text-[#E67E22]">6</span> pendientes
@@ -411,7 +411,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
-              className="hero-glow-text mb-6 text-5xl font-extrabold tracking-[-2px] md:text-7xl md:leading-[1.05]"
+              className="hero-glow-text mb-6 text-[2rem] font-extrabold tracking-[-2px] sm:text-5xl md:text-7xl md:leading-[1.05]"
             >
               Software hecho por Médicos para Médicos
             </motion.h1>
@@ -421,7 +421,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.45 }}
-              className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-white/70"
+              className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/70 sm:text-xl"
             >
               Un software para optimizar la gestión clínica y administrativa de tu clínica.
             </motion.p>
@@ -479,32 +479,6 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Stats grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.85 }}
-          className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4"
-        >
-          {heroStats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.9 + i * 0.1 }}
-              whileHover={{ scale: 1.05, y: -4 }}
-              className="group rounded-2xl border border-white/10 bg-white/[0.07] p-4 text-center backdrop-blur-md transition-colors duration-300 hover:bg-white/[0.12]"
-            >
-              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-[#54C5C5]/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#54C5C5]/30">
-                <stat.icon className="h-5 w-5 text-[#7FD8D8]" />
-              </div>
-              <div className="text-2xl font-bold text-white md:text-3xl">
-                <HeroCounter value={stat.value} suffix={stat.suffix} />
-              </div>
-              <p className="mt-1 text-xs font-medium text-white/50">{stat.label}</p>
-            </motion.div>
-          ))}
-        </motion.div>
       </motion.div>
 
       {/* Left floating card */}

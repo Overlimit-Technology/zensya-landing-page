@@ -4,28 +4,28 @@ import Image from 'next/image';
 
 const footerLinks = {
   Producto: [
-    { label: 'Características', href: '#caracteristicas' },
+    { label: 'Módulos', href: '#paginas' },
     { label: 'Precios', href: '#precios' },
+    { label: 'Integraciones', href: '#integraciones' },
     { label: 'Seguridad', href: '#' },
-    { label: 'Integraciones', href: '#' },
   ],
   Empresa: [
-    { label: 'Sobre nosotros', href: '#' },
+    { label: 'Sobre Zensya', href: '#' },
     { label: 'Blog', href: '#' },
-    { label: 'Carreras', href: '#' },
+    { label: 'Trabaja con nosotros', href: '#' },
     { label: 'Contacto', href: '#contacto' },
   ],
   Recursos: [
-    { label: 'Documentación', href: '#' },
-    { label: 'Guías', href: '#' },
-    { label: 'API', href: '#' },
-    { label: 'Soporte', href: '#' },
+    { label: 'Centro de ayuda', href: '#' },
+    { label: 'Guías de inicio', href: '#' },
+    { label: 'Estado del sistema', href: '#' },
+    { label: 'Soporte técnico', href: '#contacto' },
   ],
   Legal: [
-    { label: 'Privacidad', href: '#' },
-    { label: 'Términos', href: '#' },
-    { label: 'Cookies', href: '#' },
-    { label: 'Licencias', href: '#' },
+    { label: 'Política de privacidad', href: '#' },
+    { label: 'Términos de uso', href: '#' },
+    { label: 'Política de cookies', href: '#' },
+    { label: 'Cumplimiento normativo', href: '#' },
   ],
 };
 
@@ -44,7 +44,7 @@ export default function Footer() {
               className="h-14 w-auto"
             />
             <p className="footer-tag-new">
-              Software médico diseñado por médicos para médicos. Optimiza tu clínica con tecnología de punta.
+              Plataforma de gestión clínica integral para equipos médicos modernos. Tecnología que simplifica tu operación.
             </p>
             <a href="mailto:hola@zensya.cl" className="footer-mail-new">
               hola@zensya.cl

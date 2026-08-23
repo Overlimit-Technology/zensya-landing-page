@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useHeroTheme } from '@/lib/hero-theme';
 
 /* ─────────────────────────────────────────────
    Inline SVG icons — no external library needed
@@ -10,7 +11,7 @@ import { motion, useInView } from 'framer-motion';
 function IconPaciente() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-      strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+      strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7">
       <circle cx="12" cy="7" r="4" />
       <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
     </svg>
@@ -20,7 +21,7 @@ function IconPaciente() {
 function IconCita() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-      strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+      strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7">
       <rect x="3" y="4" width="18" height="18" rx="2" />
       <line x1="16" y1="2" x2="16" y2="6" />
       <line x1="8" y1="2" x2="8" y2="6" />
@@ -33,7 +34,7 @@ function IconCita() {
 function IconConsulta() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-      strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+      strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7">
       <path d="M4.5 6.5C4.5 4.6 6 3 8 3s3.5 1.6 3.5 3.5v5c0 2.8-2.2 5-5 5H6" />
       <path d="M11.5 11.5A5 5 0 0 0 16 16" />
       <circle cx="17" cy="17" r="3" />
@@ -44,7 +45,7 @@ function IconConsulta() {
 function IconFichaClinica() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-      strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+      strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7">
       <rect x="5" y="2" width="14" height="20" rx="2" />
       <path d="M9 7h6M9 11h6M9 15h4" />
       <path d="M12 2v3" />
@@ -55,7 +56,7 @@ function IconFichaClinica() {
 function IconFacturacion() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-      strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+      strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7">
       <path d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z" />
       <path d="M4 8h16" />
       <path d="M12 12v4m-2-2h4" />
@@ -125,9 +126,10 @@ interface NodeProps {
   step: (typeof STEPS)[number];
   isVisible: boolean;
   isActive: boolean;
+  dark?: boolean;
 }
 
-function WorkflowNode({ step, isVisible, isActive }: NodeProps) {
+function WorkflowNode({ step, isVisible, isActive, dark }: NodeProps) {
   return (
     <motion.div
       className="flex flex-col items-center gap-2.5"
@@ -137,12 +139,12 @@ function WorkflowNode({ step, isVisible, isActive }: NodeProps) {
     >
       {/* Circle */}
       <div
-        className="workflow-node relative flex h-14 w-14 items-center justify-center rounded-full border-2 transition-all duration-700"
+        className="workflow-node relative flex h-16 w-16 items-center justify-center rounded-full border-2 transition-all duration-700"
         style={{
           borderColor: isActive ? '#54C5C5' : 'rgba(84,197,197,0.25)',
           background: isActive
             ? 'linear-gradient(135deg, rgba(84,197,197,0.18) 0%, rgba(84,197,197,0.06) 100%)'
-            : 'rgba(255,255,255,0.6)',
+            : dark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.6)',
           color: isActive ? '#54C5C5' : '#6B8FA0',
           boxShadow: isActive
             ? '0 0 0 6px rgba(84,197,197,0.08), 0 0 24px rgba(84,197,197,0.22)'
@@ -167,7 +169,7 @@ function WorkflowNode({ step, isVisible, isActive }: NodeProps) {
       <div className="text-center">
         <p
           className="text-[13px] font-semibold leading-tight transition-colors duration-700"
-          style={{ color: isActive ? '#0A1F2E' : '#4A6572' }}
+          style={{ color: isActive ? (dark ? '#E8F4FB' : '#0A1F2E') : (dark ? 'rgba(255,255,255,0.55)' : '#4A6572') }}
         >
           {step.label}
         </p>
@@ -184,6 +186,8 @@ function WorkflowNode({ step, isVisible, isActive }: NodeProps) {
 export default function ZensyaHelix() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const diagramRef = useRef<HTMLDivElement>(null);
+  const { heroTheme } = useHeroTheme();
+  const dark = heroTheme === 'dark';
 
   const isInView = useInView(diagramRef, { once: false, margin: '-80px' });
 
@@ -220,7 +224,7 @@ export default function ZensyaHelix() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="mb-4 text-3xl font-bold tracking-tight text-[#0A1F2E] md:text-4xl lg:text-5xl"
+            className="mb-4 text-3xl font-bold tracking-tight text-[#0A1F2E] dark:text-white md:text-4xl lg:text-5xl"
           >
             Deja de perder tiempo,<br />
             empieza a{' '}
@@ -232,7 +236,7 @@ export default function ZensyaHelix() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="mb-8 max-w-md text-lg text-[#4A6572]"
+            className="mb-8 max-w-md text-lg text-[#4A6572] dark:text-white/50"
           >
             Automatiza tu gestión, optimiza agendas y enfócate en lo que importa: tus pacientes.
           </motion.p>
@@ -252,7 +256,7 @@ export default function ZensyaHelix() {
             </a>
             <a
               href="#contacto"
-              className="inline-flex h-12 items-center rounded-full border border-[#0A1F2E]/15 px-7 text-sm font-semibold text-[#0A1F2E] transition-all hover:border-[#54C5C5]/40 hover:shadow-md"
+              className="inline-flex h-12 items-center rounded-full border border-[#0A1F2E]/15 px-7 text-sm font-semibold text-[#0A1F2E] transition-all hover:border-[#54C5C5]/40 hover:shadow-md dark:border-white/15 dark:text-white"
             >
               Solicitar demo
             </a>
@@ -267,11 +271,15 @@ export default function ZensyaHelix() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="relative w-full max-w-[520px] rounded-2xl border border-[#54C5C5]/12 p-6 pt-8 pb-8"
+            className="relative w-full max-w-[640px] rounded-2xl border border-[#54C5C5]/12 p-8 pt-10 pb-10"
             style={{
-              background: 'rgba(255,255,255,0.72)',
+              background: dark
+                ? 'linear-gradient(135deg, #0E2D3E, #0A1F2E)'
+                : 'rgba(255,255,255,0.72)',
               backdropFilter: 'blur(12px)',
-              boxShadow: '0 4px 40px rgba(84,197,197,0.08), 0 1px 4px rgba(10,31,46,0.05)',
+              boxShadow: dark
+                ? '0 4px 40px rgba(84,197,197,0.1), 0 1px 4px rgba(0,0,0,0.3)'
+                : '0 4px 40px rgba(84,197,197,0.08), 0 1px 4px rgba(10,31,46,0.05)',
             }}
           >
             {/* Card header */}
@@ -283,7 +291,7 @@ export default function ZensyaHelix() {
               <span className="text-[12px] font-semibold uppercase tracking-widest text-[#54C5C5]">
                 Flujo Clínico
               </span>
-              <span className="ml-auto text-[11px] text-[#4A6572]/60">Zensya ERP</span>
+              <span className="ml-auto text-[11px] text-[#4A6572]/60 dark:text-white/30">Zensya ERP</span>
             </div>
 
             {/* Nodes + connectors row */}
@@ -294,6 +302,7 @@ export default function ZensyaHelix() {
                     step={step}
                     isVisible={isInView}
                     isActive={isInView}
+                    dark={dark}
                   />
                   {i < STEPS.length - 1 && (
                     <Connector index={i} isVisible={isInView} />
@@ -332,8 +341,8 @@ export default function ZensyaHelix() {
                   className="rounded-xl px-3 py-2.5 text-center"
                   style={{ background: 'rgba(84,197,197,0.06)', border: '1px solid rgba(84,197,197,0.12)' }}
                 >
-                  <p className="text-sm font-bold text-[#0A1F2E]">{stat.value}</p>
-                  <p className="text-[10px] text-[#4A6572] mt-0.5 leading-tight">{stat.label}</p>
+                  <p className="text-sm font-bold text-[#0A1F2E] dark:text-white">{stat.value}</p>
+                  <p className="text-[10px] text-[#4A6572] mt-0.5 leading-tight dark:text-white/45">{stat.label}</p>
                 </div>
               ))}
             </motion.div>

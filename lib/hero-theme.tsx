@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { MotionConfig } from 'framer-motion';
 
 type HeroTheme = 'light' | 'dark';
 
@@ -50,7 +51,9 @@ export function HeroThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <HeroThemeContext.Provider value={{ heroTheme, toggleHeroTheme }}>
-      {children}
+      <MotionConfig reducedMotion="user">
+        {children}
+      </MotionConfig>
     </HeroThemeContext.Provider>
   );
 }

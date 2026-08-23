@@ -41,6 +41,16 @@ export default function Navbar() {
     ['0 0 0 rgba(0,0,0,0)', '0 1px 0 rgba(0,0,0,0.06)']
   );
   const shellBlur = useTransform(scrollY, [0, 140], ['blur(8px)', 'blur(20px)']);
+  const shellBackgroundDark = useTransform(
+    scrollY,
+    [0, 140],
+    ['rgba(7,27,46,0.05)', 'rgba(7,27,46,0.95)']
+  );
+  const shellBorderDark = useTransform(
+    scrollY,
+    [0, 140],
+    ['rgba(255,255,255,0.1)', 'rgba(255,255,255,0.12)']
+  );
   const logoHeight = useTransform(scrollY, [0, 140], [84, 70]);
 
   return (
@@ -54,8 +64,8 @@ export default function Navbar() {
           paddingTop: shellPaddingY,
           paddingBottom: shellPaddingY,
           marginTop: shellTop,
-          backgroundColor: shellBackground,
-          borderColor: shellBorder,
+          backgroundColor: heroTheme === 'dark' ? shellBackgroundDark : shellBackground,
+          borderColor: heroTheme === 'dark' ? shellBorderDark : shellBorder,
           boxShadow: shellShadow,
           backdropFilter: shellBlur,
         }}
@@ -92,10 +102,10 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#contacto"
-              className={`btn-glow group hidden h-10 items-center gap-2.5 rounded-full px-5 text-base font-semibold whitespace-nowrap sm:inline-flex transition-colors duration-300 ${
-                scrolled || heroTheme === 'light'
-                  ? 'btn-glow-outline bg-white text-[#0A1F2E]'
-                  : 'border border-white/25 bg-white/10 text-white hover:bg-white/20'
+              className={`group hidden h-10 items-center gap-2.5 rounded-full px-5 text-base font-semibold whitespace-nowrap sm:inline-flex transition-all duration-300 ${
+                heroTheme === 'dark'
+                  ? 'border border-white/25 bg-white/[0.08] text-white hover:bg-white/[0.14]'
+                  : 'btn-glow btn-glow-outline bg-white text-[#0A1F2E]'
               }`}
             >
               <span>Obtén tu demo</span>
@@ -120,7 +130,7 @@ export default function Navbar() {
               className={`hidden h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 md:flex ${
                 scrolled || heroTheme === 'light'
                   ? 'border border-border bg-background text-foreground hover:border-primary/40 hover:text-primary'
-                  : 'border border-white/25 bg-white/10 text-white hover:bg-white/20'
+                  : 'border border-white/40 bg-white/15 text-white hover:bg-white/25'
               }`}
               aria-label={heroTheme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             >
@@ -165,6 +175,16 @@ export default function Navbar() {
             >
               Obtén tu demo
             </a>
+            <div className="mt-1 border-t border-border/40 pt-3">
+              <button
+                onClick={toggleHeroTheme}
+                className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-[15px] font-medium text-foreground transition-colors hover:bg-primary/8 hover:text-primary"
+                aria-label={heroTheme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              >
+                {heroTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                <span>{heroTheme === 'dark' ? 'Modo claro' : 'Modo oscuro'}</span>
+              </button>
+            </div>
           </motion.div>
         )}
       </motion.nav>

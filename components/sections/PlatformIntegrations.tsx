@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Brain, ChevronRight, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const platforms = [
   { name: 'WhatsApp', icon: 'whatsapp', color: '#25D366' },
@@ -104,6 +104,35 @@ function PlatformMark({
 
 export default function PlatformIntegrations() {
   const [isOpen, setIsOpen] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const modal = modalRef.current;
+    if (!modal) return;
+
+    const focusable = modal.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    first?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setIsOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   return (
     <section className="py-24">
@@ -118,10 +147,10 @@ export default function PlatformIntegrations() {
           <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
             Integraciones
           </span>
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
+          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] dark:text-white md:text-5xl">
             Conectado con tus plataformas favoritas
           </h2>
-          <p className="mx-auto max-w-2xl text-lg text-[#4A6572]">
+          <p className="mx-auto max-w-2xl text-lg text-[#4A6572] dark:text-white/50">
             Centraliza todas tus comunicaciones sin salir de Zensya
           </p>
         </motion.div>
@@ -135,9 +164,9 @@ export default function PlatformIntegrations() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.06, ease: 'easeOut' }}
             >
-              <div className="integration-card group flex flex-col items-center gap-3 rounded-2xl border border-[#E8F0F4] bg-white p-6 text-center">
+              <div className="integration-card group flex flex-col items-center gap-3 rounded-2xl border border-[#E8F0F4] bg-white p-6 text-center dark:border-[rgba(255,255,255,0.08)] dark:bg-[#0E2D3E]">
                 <PlatformMark platform={platform} />
-                <span className="text-sm font-medium text-[#4A6572]">{platform.name}</span>
+                <span className="text-sm font-medium text-[#4A6572] dark:text-white/50">{platform.name}</span>
               </div>
             </motion.div>
           ))}
@@ -149,13 +178,13 @@ export default function PlatformIntegrations() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: platforms.length * 0.06, ease: 'easeOut' }}
-            className="integration-card group flex flex-col items-center gap-3 rounded-2xl border border-[#E8F0F4] bg-white p-6 text-center"
+            className="integration-card group flex flex-col items-center gap-3 rounded-2xl border border-[#E8F0F4] bg-white p-6 text-center dark:border-[rgba(255,255,255,0.08)] dark:bg-[#0E2D3E]"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8E3E8] bg-[#0A1F2E] text-white transition-all duration-300 group-hover:border-[#54C5C5] group-hover:bg-[#54C5C5]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8E3E8] bg-[#0A1F2E] text-white transition-all duration-300 group-hover:border-[#54C5C5] group-hover:bg-[#54C5C5] dark:border-[rgba(255,255,255,0.12)] dark:bg-white/10">
               <ChevronRight className="h-5 w-5" />
             </span>
-            <span className="text-sm font-semibold text-[#0A1F2E] transition-colors duration-300 group-hover:text-[#54C5C5]">
-              Ver mas
+            <span className="text-sm font-semibold text-[#0A1F2E] transition-colors duration-300 group-hover:text-[#54C5C5] dark:text-white">
+              Ver más
             </span>
           </motion.button>
         </div>
@@ -171,7 +200,7 @@ export default function PlatformIntegrations() {
             href="#contacto"
             className="inline-flex items-center gap-1.5 text-base font-semibold text-[#54C5C5] transition-colors hover:text-[#00A89D]"
           >
-            Necesitas una integracion personalizada? Hablemos
+            ¿Necesitas una integración personalizada? Hablemos
             <span aria-hidden="true">&rarr;</span>
           </a>
         </motion.div>
@@ -187,10 +216,11 @@ export default function PlatformIntegrations() {
             onClick={() => setIsOpen(false)}
           >
             <motion.div
+              ref={modalRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="integrations-modal-title"
-              className="relative max-h-[88vh] w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-[0_30px_90px_rgba(10,31,46,0.28)]"
+              className="relative max-h-[88vh] w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-[0_30px_90px_rgba(10,31,46,0.28)] dark:border-[rgba(255,255,255,0.12)] dark:bg-[#071B2E]"
               initial={{ opacity: 0, y: 30, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -200,23 +230,23 @@ export default function PlatformIntegrations() {
               <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[rgba(0,191,179,0.14)] blur-3xl" />
               <div className="pointer-events-none absolute -right-24 top-24 h-64 w-64 rounded-full bg-[rgba(56,189,248,0.12)] blur-3xl" />
 
-              <div className="relative flex items-start justify-between gap-6 border-b border-[#E8F0F4] px-6 py-6 md:px-8">
+              <div className="relative flex items-start justify-between gap-6 border-b border-[#E8F0F4] px-6 py-6 dark:border-[rgba(255,255,255,0.08)] md:px-8">
                 <div>
-                  <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#CBD8DE]/70 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#54C5C5]">
+                  <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#CBD8DE]/70 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#54C5C5] dark:border-[rgba(255,255,255,0.12)] dark:bg-[rgba(255,255,255,0.05)]">
                     <Brain className="h-3.5 w-3.5" />
                     Ecosistema Zensya
                   </span>
-                  <h3 id="integrations-modal-title" className="text-2xl font-bold text-[#0A1F2E] md:text-3xl">
-                    Mas integraciones disponibles
+                  <h3 id="integrations-modal-title" className="text-2xl font-bold text-[#0A1F2E] dark:text-white md:text-3xl">
+                    Más integraciones disponibles
                   </h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4A6572]">
-                    Conecta comunicaciones, pagos, documentos, IA, infraestructura y servicios locales en una misma operacion.
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4A6572] dark:text-white/50">
+                    Conecta comunicaciones, pagos, documentos, IA, infraestructura y servicios locales en una misma operación.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D8E3E8] bg-white text-[#0A1F2E] shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-[#54C5C5]/50 hover:text-[#54C5C5]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D8E3E8] bg-white text-[#0A1F2E] shadow-[0_8px_20px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-[#54C5C5]/50 hover:text-[#54C5C5] dark:border-[rgba(255,255,255,0.12)] dark:bg-white/10 dark:text-white"
                   aria-label="Cerrar modal"
                 >
                   <X className="h-5 w-5" />
@@ -231,10 +261,10 @@ export default function PlatformIntegrations() {
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: index * 0.025, ease: 'easeOut' }}
-                      className="integration-card group flex min-h-[128px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#E8F0F4] bg-white/90 p-5 text-center"
+                      className="integration-card group flex min-h-[128px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#E8F0F4] bg-white/90 p-5 text-center dark:border-[rgba(255,255,255,0.08)] dark:bg-[#0E2D3E]/90"
                     >
                       <PlatformMark platform={platform} />
-                      <span className="text-sm font-medium text-[#4A6572] transition-colors duration-300 group-hover:text-[#0A1F2E]">
+                      <span className="text-sm font-medium text-[#4A6572] transition-colors duration-300 group-hover:text-[#0A1F2E] dark:text-white/50 dark:group-hover:text-white">
                         {platform.name}
                       </span>
                     </motion.div>
