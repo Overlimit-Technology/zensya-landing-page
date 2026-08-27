@@ -29,7 +29,25 @@
       "Bash(ls -lt \"C:/Users/migue/Pictures/Screenshots/\"*.png)",
       "Bash(ls -lt \"C:/Users/migue/OneDrive/Pictures/Screenshots/\"*.png)",
       "Bash(ls -lt \"C:/Users/migue/Videos/Screenshots/\"*.png)",
-      "Bash(ls -lt \"C:/Users/migue/Desktop/\"*.png)"
+      "Bash(ls -lt \"C:/Users/migue/Desktop/\"*.png)",
+      "Bash(unzip -l \"/c/Users/migue/Downloads/zensya landing page.zip\")",
+      "Bash(unzip:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:3001)",
+      "Bash(node:*)",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(python3:*)",
+      "Bash(python \"C:/Users/migue/Desktop/Zensya/zensya-landing-page/.claude/skills/ui-ux-pro-max/scripts/search.py\" \"fintech dashboard dark animated scroll gsap\" --design-system -p \"Zensya Landing\")",
+      "Bash(npx tsc:*)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"clinical ERP SaaS healthcare doctors Chile landing page professional dark teal\" --design-system -p \"Zensya\" -f markdown)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"theming dark mode tokens CSS variables\" --stack shadcn)",
+      "WebFetch(domain:www.zensya.cl)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"healthcare clinic SaaS management platform professional elegant dark mode\" --design-system -f markdown -p \"Zensya\")",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"animation accessibility performance landing page\" --domain ux -n 12)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"saas healthcare teal navy\" --domain color -n 6)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"layout responsive navbar pricing\" --stack nextjs -n 8)",
+      "mcp__ide__getDiagnostics"
     ]
   }
 }
