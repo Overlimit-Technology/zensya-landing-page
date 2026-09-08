@@ -1,10 +1,10 @@
-﻿.careers-layout { --color-mint: #00bdb5; --color-mint-dark: #009e98; --color-navy: #050819; color: #080c20; }
-.careers-layout header { background: #050819; }
-.careers-layout header > div:first-child { max-width: 1248px; height: 104px; }
-.careers-layout header nav { border: 1px solid #cdd4dc; border-radius: 999px; padding: 9px 6px; background: linear-gradient(110deg, transparent, #ffffff20); }
-.careers-layout header nav a { color: white; background: transparent; }
-.careers-layout header nav a:hover { color: #00bdb5; }
-.careers-layout header button { min-height: 44px; }
+:is(.careers-layout, .contact-layout) { --color-mint: #00bdb5; --color-mint-dark: #009e98; --color-navy: #050819; color: #080c20; }
+:is(.careers-layout, .contact-layout) header { background: #050819; }
+:is(.careers-layout, .contact-layout) header > div:first-child { max-width: 1248px; height: 104px; }
+:is(.careers-layout, .contact-layout) header nav { border: 1px solid #cdd4dc; border-radius: 999px; padding: 9px 6px; background: linear-gradient(110deg, transparent, #ffffff20); }
+:is(.careers-layout, .contact-layout) header nav a { color: white; background: transparent; }
+:is(.careers-layout, .contact-layout) header nav a:hover { color: #00bdb5; }
+:is(.careers-layout, .contact-layout) header button { min-height: 44px; }
 .careers-container { max-width: 1248px; padding-inline: 24px; margin-inline: auto; }
 .careers-hero { padding-top: 136px; padding-bottom: 64px; display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
 .careers-eyebrow { display: inline-block; padding: 9px 18px; border-radius: 999px; color: #008f89; background: #f5ffeb; font-size: 13px; margin-bottom: 20px; }
@@ -52,9 +52,9 @@
 .careers-cta > section > div > div { border-radius: 48px 48px 0 0; padding: 68px 24px; }
 .careers-cta h2 { max-width: 800px; font-size: clamp(26px, 3vw, 36px); font-weight: 500; letter-spacing: -1.3px; }
 .careers-cta input { background: transparent; border: 1px solid #009f99; min-width: 0; }
-.careers-layout footer > div { padding-top: 32px; }
+:is(.careers-layout, .contact-layout) footer > div { padding-top: 32px; }
 @media (max-width: 767px) {
-  .careers-layout header > div:first-child { height: 80px; }
+  :is(.careers-layout, .contact-layout) header > div:first-child { height: 80px; }
   .careers-hero { padding-top: 112px; padding-bottom: 40px; gap: 12px; }
   .careers-hero h1 { letter-spacing: -1px; }
   .careers-spark { width: 60px; height: 60px; margin-top: 42px; }
