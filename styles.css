@@ -1,0 +1,1604 @@
+/* ============================================
+   RESET — no lo borres, sin esto el diseño
+   te queda corrido respecto a Figma
+   ============================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   PEGA ACÁ EL CSS QUE TE DIO EL PLUGIN
+   ============================================ */
+.container--0- {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+}
+.container-0-1-0 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: auto;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+}
+.container-1-2-0 {
+  position: relative;
+  width: auto;
+  height: auto;
+  justify-content: start;
+  align-items: center;
+  gap: 40px;
+  display: flex;
+  padding: 0px 100px 0px 100px;
+}
+.container-2-3-1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 16px;
+  display: flex;
+}
+.container-3-4-0 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.container-4-5-0 {
+  position: relative;
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.container-4-5-1 {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+}
+.hero-visual {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.container-4-5-2 {
+  position: relative;
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.container-5-6-0 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+.container-6-7-0 {
+  position: relative;
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.container-7-8-0 {
+  position: relative;
+  width: 271.15673828125px;
+  height: 31px;
+  justify-content: start;
+  align-items: center;
+  gap: 14.271406173706055px;
+  display: flex;
+}
+.text-7-8-1 {
+  position: relative;
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 9.989985466003418px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.container-7-8-2 {
+  position: relative;
+  width: 271.15673828125px;
+  height: 31px;
+  justify-content: start;
+  align-items: center;
+  gap: 14.271406173706055px;
+  display: flex;
+}
+.container-5-6-1 {
+  position: relative;
+  width: auto;
+  height: auto;
+  justify-content: start;
+  align-items: start;
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.container-3-4-1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 20px;
+  display: flex;
+}
+.text-7-8-0 {
+  position: relative;
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 14.271406173706055px;
+  font-family: Lexend, "SemiBold";
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+.container-6-7-1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 14.271406173706055px;
+  display: flex;
+}
+.container-8-9-0 {
+  position: relative;
+  width: auto;
+  height: auto;
+  justify-content: start;
+  align-items: center;
+  gap: 7.135703086853027px;
+  display: flex;
+}
+.container-7-8-4 .container-8-9-0 {
+  width: 100%;
+  justify-content: space-between;
+  padding: 8px 0px;
+}
+.text-8-9-1 {
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-size: 11.417122840881348px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: right;
+  vertical-align: top;
+}
+.container-8-9-2 {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+.container-9-10-0 {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.container-7-8-5 .container-9-10-0 {
+  position: relative;
+  left: unset;
+  top: unset;
+  width: 100%;
+  max-width: 883.5038452148438px;
+  height: auto;
+  background-color: #ffffff;
+  border-radius: 0.820648193359375px;
+}
+.text-6-7-1 {
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.container-6-7-2 {
+  position: relative;
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+}
+.text-6-7-3 {
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.text-6-7-4 {
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.text-6-7-5 {
+  position: absolute;
+  left: 13.42724609375px;
+  top: 552.1723327636719px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-6 {
+  position: absolute;
+  left: 14.01904296875px;
+  top: 578.1856842041016px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-7 {
+  position: absolute;
+  left: 13.42724609375px;
+  top: 604.1988067626953px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-8 {
+  position: absolute;
+  left: 192.14697265625px;
+  top: 500.14610290527344px;
+  width: 5px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-9 {
+  position: absolute;
+  left: 51.89306640625px;
+  top: 526.1592102050781px;
+  width: 6px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-10 {
+  position: absolute;
+  left: 50.11767578125px;
+  top: 552.1723327636719px;
+  width: 9px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-11 {
+  position: absolute;
+  left: 49.52685546875px;
+  top: 578.1856842041016px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-12 {
+  position: absolute;
+  left: 49.52685546875px;
+  top: 604.1988067626953px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-13 {
+  position: absolute;
+  left: 225.28759765625px;
+  top: 500.14610290527344px;
+  width: 6px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-14 {
+  position: absolute;
+  left: 86.80908203125px;
+  top: 526.1592102050781px;
+  width: 6px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-15 {
+  position: absolute;
+  left: 84.44140625px;
+  top: 552.1723327636719px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-16 {
+  position: absolute;
+  left: 84.44140625px;
+  top: 578.1856842041016px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-17 {
+  position: absolute;
+  left: 84.44140625px;
+  top: 604.1988067626953px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-18 {
+  position: absolute;
+  left: 122.31591796875px;
+  top: 526.1592102050781px;
+  width: 6px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-19 {
+  position: absolute;
+  left: 120.541015625px;
+  top: 552.1723327636719px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-20 {
+  position: absolute;
+  left: 119.357421875px;
+  top: 578.1856842041016px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-21 {
+  position: absolute;
+  left: 119.94873046875px;
+  top: 604.1988067626953px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-22 {
+  position: absolute;
+  left: 158.4150390625px;
+  top: 526.1592102050781px;
+  width: 5px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-23 {
+  position: absolute;
+  left: 156.0478515625px;
+  top: 552.1723327636719px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-24 {
+  position: absolute;
+  left: 156.6396484375px;
+  top: 578.1856842041016px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-25 {
+  position: absolute;
+  left: 155.45654296875px;
+  top: 604.1988067626953px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-26 {
+  position: absolute;
+  left: 191.5556640625px;
+  top: 526.1592102050781px;
+  width: 6px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-27 {
+  position: absolute;
+  left: 189.18798828125px;
+  top: 552.1723327636719px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-28 {
+  position: absolute;
+  left: 188.59619140625px;
+  top: 578.1856842041016px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-29 {
+  position: absolute;
+  left: 188.59619140625px;
+  top: 604.1988067626953px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-30 {
+  position: absolute;
+  left: 225.28759765625px;
+  top: 526.1592102050781px;
+  width: 6px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-31 {
+  position: absolute;
+  left: 222.919921875px;
+  top: 552.1723327636719px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-32 {
+  position: absolute;
+  left: 222.919921875px;
+  top: 578.1856842041016px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-33 {
+  position: absolute;
+  left: 222.328125px;
+  top: 604.1988067626953px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: center;
+}
+.text-6-7-34 {
+  position: absolute;
+  left: 12.83544921875px;
+  top: 474.1339645385742px;
+  width: 12px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: center;
+}
+.text-6-7-35 {
+  position: absolute;
+  left: 47.7509765625px;
+  top: 474.1339645385742px;
+  width: 14px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: center;
+}
+.text-6-7-36 {
+  position: absolute;
+  left: 84.44140625px;
+  top: 474.1339645385742px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: center;
+}
+.text-6-7-37 {
+  position: absolute;
+  left: 118.17333984375px;
+  top: 474.1339645385742px;
+  width: 15px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: center;
+}
+.text-6-7-38 {
+  position: absolute;
+  left: 156.0478515625px;
+  top: 474.1339645385742px;
+  width: 11px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: center;
+}
+.text-6-7-39 {
+  position: absolute;
+  left: 189.77978515625px;
+  top: 474.1339645385742px;
+  width: 10px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: center;
+}
+.text-6-7-40 {
+  position: absolute;
+  left: 222.328125px;
+  top: 474.1339645385742px;
+  width: 12px;
+  height: 14.985333442687988px;
+  color: #ffffff;
+  font-size: 9.468599319458008px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: center;
+}
+.container-6-7-41 {
+  position: relative;
+  width: 20.10110092163086px;
+  height: 20.120773315429688px;
+  background-color: #b7fb5b;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  gap: 5.917874336242676px;
+  display: flex;
+  padding: 11.835748672485352px 11.835748672485352px 11.835748672485352px
+    11.835748672485352px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.container-6-7-42 {
+  position: relative;
+  width: 20.10110092163086px;
+  height: 20.120773315429688px;
+  background-color: #b7fb5b;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  gap: 5.917874336242676px;
+  display: flex;
+  padding: 11.835748672485352px 11.835748672485352px 11.835748672485352px
+    11.835748672485352px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.container-6-7-43 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-44 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-45 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-46 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-47 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-48 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-49 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-50 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-51 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-52 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-53 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-54 {
+  position: relative;
+  width: 7.101449012756348px;
+  height: 2.9560439586639404px;
+  justify-content: start;
+  align-items: start;
+  gap: 1.183574914932251px;
+  display: flex;
+}
+.container-6-7-55 {
+  position: relative;
+  width: 100.60386657714844px;
+  height: 13.00659465789795px;
+  justify-content: start;
+  align-items: start;
+  gap: 2.958937168121338px;
+  display: flex;
+}
+.container-7-8-1 {
+  position: relative;
+  width: 271.15673828125px;
+  height: 31px;
+  justify-content: start;
+  align-items: center;
+  gap: 14.271406173706055px;
+  display: flex;
+}
+.container-3-4-2 {
+  position: relative;
+  width: auto;
+  height: auto;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #3a3b3f;
+  justify-content: start;
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+  padding: 0px 0px 24px 0px;
+}
+.container-0-1-1 {
+  position: relative;
+  width: 1440px;
+  height: 240px;
+  background-color: #080b04;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  display: flex;
+  padding: 80px 100px 80px 100px;
+}
+.container-2-3-0 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #3a3b3f;
+  justify-content: start;
+  align-items: start;
+  gap: 85px;
+  display: flex;
+  padding: 0px 0px 24px 0px;
+}
+.container-1-2-1 {
+  position: relative;
+  width: auto;
+  height: auto;
+  justify-content: start;
+  align-items: start;
+  gap: 64px;
+  display: flex;
+  padding: 0px 100px 0px 100px;
+}
+.container-1-2-2 {
+  position: absolute;
+  left: 1288px;
+  top: 209.51123046875px;
+  width: 47.89629364013672px;
+  height: 47.89629364013672px;
+  justify-content: start;
+  align-items: start;
+}
+.container-1-2-3 {
+  position: absolute;
+  left: 249.92578125px;
+  top: 342.39990234375px;
+  width: 47.89629364013672px;
+  height: 47.89629364013672px;
+  justify-content: start;
+  align-items: start;
+}
+.container-1-2-4 {
+  position: absolute;
+  left: 1069.4073486328125px;
+  top: -180.74073791503906px;
+  width: 47.89629364013672px;
+  height: 47.89629364013672px;
+  justify-content: start;
+  align-items: start;
+}
+.container-0-1-2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+  gap: 64px;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 100px 80px 100px;
+}
+.text-4-5-1 {
+  width: 100%;
+  height: 100%;
+  color: #080b04;
+  font-size: 11.417122840881348px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.text-4-5-2 {
+  width: 100%;
+  height: 100%;
+  color: #080b04;
+  font-size: 11.417122840881348px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.container-0-1-3 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: auto;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+}
+.container-1-2-6 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: center;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.text-4-5-0 {
+  width: 927.64111328125px;
+  height: 26px;
+  color: #ffffff;
+  font-size: 17.125688552856445px;
+  font-family: Lexend, "SemiBold";
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+.text-4-5-3 {
+  width: 100%;
+  height: 100%;
+  color: #080b04;
+  font-size: 11.417122840881348px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.container-4-5-4 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #00000014;
+  justify-content: start;
+  align-items: start;
+  border-radius: 35.061153411865234px;
+  gap: 7.01223087310791px;
+  display: flex;
+  padding: 11.219569206237793px 11.219569206237793px 11.219569206237793px
+    11.219569206237793px;
+  border-top-left-radius: 35.061153411865234px;
+  border-top-right-radius: 35.061153411865234px;
+  border-bottom-left-radius: 35.061153411865234px;
+  border-bottom-right-radius: 35.061153411865234px;
+}
+.text-5-6-0 {
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-size: 18px;
+  font-family: Syne, "Bold";
+  font-weight: 700;
+  text-align: left;
+  vertical-align: top;
+}
+.text-4-5-5 {
+  width: 100%;
+  height: 100%;
+  color: #080b04;
+  font-size: 11.417122840881348px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.text-4-5-6 {
+  width: 100%;
+  height: 100%;
+  color: #080b04;
+  font-size: 11.417122840881348px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.container-3-4-3 {
+  position: relative;
+  width: auto;
+  height: auto;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #3a3b3f;
+  justify-content: start;
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+  padding: 0px 0px 24px 0px;
+}
+.text-5-6-1 {
+  width: 100%;
+  height: 100%;
+  color: #b7fb5b;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: center;
+  vertical-align: top;
+}
+.container-2-3-2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 7.135703086853027px;
+  display: flex;
+  flex-direction: column;
+}
+.container-6-7-4 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 11.417125701904297px;
+  display: flex;
+  flex-direction: column;
+}
+.container-9-10-1 {
+  position: relative;
+  width: auto;
+  height: auto;
+  justify-content: start;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+  flex-direction: row;
+}
+.container-8-9-1 > .container-9-10-1 {
+  width: 100%;
+  padding: 12px 0px;
+  border-bottom: 1px solid rgba(171, 177, 175, 0.2);
+}
+.text-10-11-0 {
+  position: relative;
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 13px;
+  font-family: Lexend, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.text-10-11-1 {
+  position: relative;
+  width: auto;
+  height: auto;
+  color: #a1a1a1;
+  font-size: 12px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.container-8-9-1 {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0px;
+}
+.container-7-8-4 .container-8-9-1 {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0px;
+}
+.container-7-8-3 {
+  position: relative;
+  width: 271.15673828125px;
+  height: 31px;
+  justify-content: start;
+  align-items: center;
+  gap: 14.271406173706055px;
+  display: flex;
+}
+.container-7-8-4 {
+  position: relative;
+  width: 271.15673828125px;
+  height: 31px;
+  justify-content: start;
+  align-items: center;
+  gap: 14.271406173706055px;
+  display: flex;
+}
+.container-4-5-3 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 14.271406173706055px;
+  display: flex;
+}
+.container-0-1-4 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+  gap: 64px;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 100px 80px 100px;
+}
+.container-5-6-2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 12px;
+  display: flex;
+}
+.text-3-4-1 {
+  width: auto;
+  height: auto;
+  color: #080b04;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: center;
+  vertical-align: top;
+}
+.text-3-4-2 {
+  width: auto;
+  height: auto;
+  color: #a1a1a1;
+  font-size: 18px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.container-0-1-5 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+  gap: 64px;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 100px 80px 100px;
+}
+.text-6-7-0 {
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.container-5-6-3 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 12px;
+  display: flex;
+}
+.container-5-6-4 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 12px;
+  display: flex;
+}
+.container-5-6-5 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 12px;
+  display: flex;
+}
+.container-0-1-6 {
+  position: relative;
+  width: 1440px;
+  height: 872px;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+  gap: 64px;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 0px 80px 0px;
+}
+.container-0-1-7 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: auto;
+  justify-content: start;
+  align-items: start;
+  border-top-left-radius: 64px;
+  border-top-right-radius: 64px;
+}
+.text-3-4-0 {
+  width: 1112px;
+  height: 24px;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.container-1-2-7 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #080b04;
+  justify-content: start;
+  align-items: start;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 100px 24px 100px;
+}
+.text-6-7-2 {
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: Syne, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ============================================
+   Clases que faltaban en el export del plugin
+   (tablas, paginación, tarjeta de perfil, galería)
+   ============================================ */
+.container-3-4-4 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+.container-3-4-4 .container-4-5-1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  gap: 2px;
+  display: flex;
+  flex-direction: column;
+}
+.container-7-8-5 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+
+/* Filas de tabla (Doctors / Employees) */
+.container-9-10-2,
+.container-9-10-3,
+.container-9-10-4,
+.container-9-10-5,
+.container-9-10-6,
+.container-9-10-7,
+.container-9-10-8,
+.container-9-10-9,
+.container-9-10-10 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+  padding: 12px 0px 12px 0px;
+  border-bottom: 1px solid rgba(171, 177, 175, 0.2);
+}
+
+/* Celdas dentro de cada fila / encabezado de tabla */
+.container-10-11-0,
+.container-10-11-1,
+.container-10-11-2,
+.container-10-11-3,
+.container-10-11-4,
+.container-10-11-5,
+.container-10-11-6,
+.container-10-11-7 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  justify-content: start;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+
+.text-11-12-0 {
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.text-11-12-1 {
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: Lexend, "Regular";
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Badge de estado (Active / In Active) */
+.container-11-12-0 {
+  position: relative;
+  width: auto;
+  height: auto;
+  background-color: rgba(183, 251, 91, 0.12);
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  display: flex;
+  padding: 4px 10px 4px 10px;
+}
+.text-12-13-0 {
+  width: auto;
+  height: auto;
+  color: #b7fb5b;
+  font-size: 12px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: top;
+}
+
+/* Íconos de acción en cada fila */
+.container-11-12-1,
+.container-11-12-2,
+.container-11-12-3 {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.container-12-13-1,
+.container-12-13-2 {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+/* Pie de tabla: "Showing X to Y" + paginación */
+.container-8-9-2 .text-10-11-0 {
+  position: static;
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 13px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.text-9-10-1 {
+  width: auto;
+  height: auto;
+  color: #a1a1a1;
+  font-size: 13px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: left;
+  vertical-align: top;
+}
+.container-12-13-0 {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  background-color: rgba(183, 251, 91, 0.12);
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  display: flex;
+}
+.text-13-14-0 {
+  width: auto;
+  height: auto;
+  color: #b7fb5b;
+  font-size: 13px;
+  font-family: Lexend, "Light";
+  font-weight: 300;
+  text-align: center;
+  vertical-align: top;
+}
+
+/* Encabezados de sección tipo "Pathology Department" */
+.text-8-9-0 {
+  width: auto;
+  height: auto;
+  color: #ffffff;
+  font-size: 16px;
+  font-family: Syne, "SemiBold";
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}

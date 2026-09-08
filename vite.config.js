@@ -1,7 +1,16 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-})
+  server: {
+    open: true,   // abre el navegador solo al hacer npm run dev
+    port: 5173,
+  },
+  build: {
+    outDir: 'dist',
+  },
+  // Rutas relativas en el build: sirve si después subes la carpeta
+  // dist/ a un subdirectorio (ej: tusitio.com/proyecto/)
+  base: './',
+});

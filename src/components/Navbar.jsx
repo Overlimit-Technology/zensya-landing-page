@@ -1,81 +1,44 @@
-import { useState } from "react";
-
-const LINKS = ["Inicio", "Módulos", "Plataforma", "Recursos", "Contacto"];
-
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-navy">
-      <div className="mx-auto max-w-7xl px-6 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M12 2C12 6 8 6 8 10C8 12.5 9.8 14 12 14C14.2 14 16 12.5 16 10C16 6 12 6 12 2Z"
-              fill="#1FD1A6"
-            />
-            <path
-              d="M12 22C12 18 16 18 16 14C16 11.5 14.2 10 12 10C9.8 10 8 11.5 8 14C8 18 12 18 12 22Z"
-              fill="#1FD1A6"
-              opacity="0.6"
-            />
-          </svg>
-          <span className="text-white font-display font-semibold text-lg">Zensya</span>
-        </div>
-
-        <nav className="hidden lg:flex items-center gap-8">
-          {LINKS.map((link) => (
-            <a
-              key={link}
-              href="#"
-              className="text-sm text-white/70 hover:text-white transition-colors"
-            >
-              {link}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden lg:flex items-center gap-3">
-          <button className="px-5 py-2 text-sm text-white/90 border border-white/25 rounded-full hover:border-white/50 transition-colors">
-            Login
-          </button>
-          <button className="px-5 py-2 text-sm text-navy bg-mint rounded-full font-medium hover:bg-mint-dark transition-colors">
-            Let's Talk
-          </button>
-        </div>
-
-        <button
-          className="lg:hidden text-white"
-          onClick={() => setOpen(!open)}
-          aria-label="Abrir menú"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            {open ? (
-              <path d="M6 6l12 12M6 18L18 6" strokeWidth="2" strokeLinecap="round" />
-            ) : (
-              <path d="M3 6h18M3 12h18M3 18h18" strokeWidth="2" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {open && (
-        <div className="lg:hidden bg-navy-soft px-6 py-6 flex flex-col gap-4">
-          {LINKS.map((link) => (
-            <a key={link} href="#" className="text-white/80 text-sm">
-              {link}
-            </a>
-          ))}
-          <div className="flex gap-3 pt-2">
-            <button className="flex-1 px-4 py-2 text-sm text-white border border-white/25 rounded-full">
-              Login
-            </button>
-            <button className="flex-1 px-4 py-2 text-sm text-navy bg-mint rounded-full font-medium">
-              Let's Talk
-            </button>
+    <div className="container-3-4-0 navbar-bar">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fillRule="evenodd" clipRule="evenodd" d="M23.3908 0H31.8619C31.8619 16.1381 16.1381 31.8624 0 31.8624C0.29724 31.8624 0.594973 31.8549 0.892213 31.8445C21.1234 29.3879 23.3908 11.332 23.3908 0ZM16.1381 48H24.6082C24.6082 36.668 26.8761 18.6121 47.1073 16.1555C47.4041 16.1451 47.7023 16.1381 48 16.1381C31.862 16.1381 16.1381 31.8624 16.1381 48ZM26.3831 48H31.8619V31.8624H48V16.273C28.5838 19.1409 26.3831 36.8348 26.3831 48ZM0 16.1381V31.7265C19.4162 28.8591 21.6168 11.1657 21.6168 0H16.1381V16.1381H0Z" fill="#B7FB5B" />
+      </svg>
+      <div className="container-4-5-1 navbar-links">
+        <div className="container-5-6-0">
+          <div className="text-6-7-0 navbar-link">
+            Home
+          </div>
+          <div className="text-6-7-1 navbar-link">
+            About Us
+          </div>
+          <div className="text-6-7-2 navbar-link">
+            Pricing
+          </div>
+          <div className="text-6-7-3 navbar-link">
+            Blog
+          </div>
+          <div className="text-6-7-4 navbar-link">
+            Contact Us
           </div>
         </div>
-      )}
-    </header>
+      </div>
+      <div className="container-4-5-2 navbar-actions">
+        <div className="container-5-6-0">
+          <div className="container-6-7-0">
+            <div className="text-7-8-1 navbar-login">
+              Login
+            </div>
+          </div>
+        </div>
+        <div className="container-5-6-1">
+          <div className="container-6-7-0 navbar-cta">
+            <div className="text-7-8-1">
+              Let’s Talk
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
