@@ -1,4 +1,4 @@
-export const POSTS = [
+const ARTICLES = [
   {
     slug: "digitalizar-ficha-clinica",
     category: "Gestión Clínica",
@@ -78,3 +78,24 @@ export const POSTS = [
     ],
   },
 ];
+
+const PHOTOS = [
+  'photo-1576091160399-112ba8d25d1d',
+  'photo-1576091160550-2173dba999ef',
+  'photo-1521737711867-e3b97375f902',
+  'photo-1522071820081-009f0129c71c',
+  'photo-1559839734-2b71ea197ec2',
+  'photo-1450101499163-c8848c66ca85',
+];
+
+export const POSTS = ARTICLES.map((post, index) => ({
+  ...post,
+  image: `https://images.unsplash.com/${PHOTOS[index]}?auto=format&fit=crop&w=1400&q=85`,
+  imageAlt: ['Profesional de salud atendiendo a una paciente', 'Equipo médico revisando información clínica', 'Profesionales colaborando en una reunión', 'Equipo trabajando en una oficina', 'Profesional médica en su consulta', 'Equipo revisando documentos'][index],
+  highlights: [
+    'Centraliza la información que necesita tu equipo.',
+    'Simplifica las tareas diarias de tu consultorio.',
+    'Facilita la comunicación entre profesionales.',
+    'Dedica más tiempo a la experiencia de tus pacientes.',
+  ],
+}));
