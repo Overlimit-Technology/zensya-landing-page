@@ -7,7 +7,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
-    <div className={`min-h-screen bg-white flex flex-col ${pathname.startsWith('/blog') ? 'blog-layout' : ''} ${pathname === '/careers' ? 'careers-layout' : ''}`}>
+    <div className={`min-h-screen bg-white flex flex-col ${pathname.startsWith('/blog') ? 'blog-layout' : ''} ${pathname === '/careers' || pathname.startsWith('/careers/') ? 'careers-layout' : ''}`}>
       <Navbar />
       <main className="flex-1">
         <Outlet />
