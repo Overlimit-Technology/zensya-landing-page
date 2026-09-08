@@ -43,21 +43,26 @@ const PLANS = [
   },
 ];
 
-export default function Pricing() {
+export default function Pricing({
+  eyebrow = "Nuestros Planes",
+  title = "Elige el Plan Ideal Para Tu Consultorio",
+  subtitle = "Planes flexibles que se adaptan al tamaño de tu clínica o consultorio, sin contratos forzosos.",
+  hideHeader = false,
+}) {
   return (
     <section className="px-6 py-20 bg-sky/60">
       <div className="mx-auto max-w-6xl">
-        <div className="max-w-xl mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-5">
-            Nuestros Planes
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
-            Elige el Plan Ideal Para Tu Consultorio
-          </h2>
-          <p className="text-ink/55 text-sm">
-            Planes flexibles que se adaptan al tamaño de tu clínica o consultorio, sin contratos forzosos.
-          </p>
-        </div>
+        {!hideHeader && (
+          <div className="max-w-xl mb-12">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-5">
+              {eyebrow}
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
+              {title}
+            </h2>
+            <p className="text-ink/55 text-sm">{subtitle}</p>
+          </div>
+        )}
 
         <div className="grid md:grid-cols-3 gap-5">
           {PLANS.map((plan) => (

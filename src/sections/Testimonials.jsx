@@ -1,4 +1,4 @@
-const TESTIMONIALS = [
+const DEFAULT_TESTIMONIALS = [
   {
     quote: "Zensya transformó por completo la manera en que gestionamos la clínica.",
     desc: "Desde que implementamos Zensya redujimos el tiempo administrativo a la mitad y mejoramos la experiencia de nuestros pacientes.",
@@ -25,21 +25,24 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function Testimonials() {
+export default function Testimonials({
+  eyebrow = "Testimonios",
+  title = "La Experiencia de Quienes Ya Confían en Zensya",
+  subtitle = "Clínicas y consultorios de toda Latinoamérica ya gestionan su día a día con Zensya.",
+  items = DEFAULT_TESTIMONIALS,
+}) {
   return (
     <section className="px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <div className="flex items-start justify-between mb-12">
           <div className="max-w-xl">
             <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-5">
-              Testimonios
+              {eyebrow}
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
-              La Experiencia de Quienes Ya Confían en Zensya
+              {title}
             </h2>
-            <p className="text-ink/55 text-sm">
-              Clínicas y consultorios de toda Latinoamérica ya gestionan su día a día con Zensya.
-            </p>
+            <p className="text-ink/55 text-sm">{subtitle}</p>
           </div>
           <svg width="56" height="56" viewBox="0 0 24 24" className="hidden sm:block shrink-0">
             <path d="M12 2C12 6 8 6 8 10C8 12.5 9.8 14 12 14C14.2 14 16 12.5 16 10C16 6 12 6 12 2Z" fill="#1FD1A6" />
@@ -50,7 +53,7 @@ export default function Testimonials() {
         </div>
 
         <div className="grid sm:grid-cols-2 gap-5">
-          {TESTIMONIALS.map((t) => (
+          {items.map((t) => (
             <div key={t.name} className="bg-sky rounded-2xl p-6">
               <div className="flex gap-0.5 text-mint mb-3 text-sm">{"★★★★★"}</div>
               <p className="font-display font-semibold text-navy text-base mb-2 leading-snug">
