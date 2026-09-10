@@ -1,37 +1,36 @@
+import Reveal from './Reveal';
+import RevealText from './RevealText';
+
 export default function Testimonials() {
   return (
     <div className="container-0-1-4">
       <div className="container-1-2-0 section-header-row">
         <div className="container-2-3-0 section-header-col">
-          <div className="container-3-4-0 section-badge">
+          <Reveal as="div" className="container-3-4-0 section-badge">
             <div className="container-4-5-0">
               <div className="text-5-6-1">
-                Testimonials
+                Testimonios
               </div>
             </div>
-          </div>
-          <div className="text-3-4-1 section-heading">
-            Customer Experience
-            <br />
-            And Feedback
-          </div>
-          <div className="text-3-4-2 section-subtext">
-            It is a long established fact that a reader will be distracted by the
-          readable content.
-          </div>
+          </Reveal>
+          <RevealText
+            as="div"
+            className="text-3-4-1 section-heading"
+            text="La Experiencia de Quienes Ya Confían en Zensya"
+            startDelay={100}
+            step={35}
+          />
+          <RevealText
+            as="div"
+            className="text-3-4-2 section-subtext"
+            text="Clínicas y consultorios de toda Latinoamérica ya gestionan su día a día con Zensya."
+            startDelay={300}
+            step={15}
+          />
         </div>
-        <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g clipPath="url(#clip0_614_22404)">
-            <path fillRule="evenodd" clipRule="evenodd" d="M80.3096 73.4826C76.9932 32.348 42.56 0 0.571432 0C0.571432 41.7939 32.6203 76.1025 73.4826 79.6902C32.348 83.0064 1.83538e-06 117.44 0 159.429C41.7939 159.429 76.1025 127.38 79.6902 86.5176C83.0064 127.652 117.44 160 159.429 160C159.429 118.206 127.38 83.8976 86.5176 80.3096C127.652 76.9933 160 42.56 160 0.571429C118.206 0.571426 83.8976 32.6202 80.3096 73.4826ZM79.998 80.0016L80.0016 80.0024L80.0024 79.998C80.0008 79.998 79.998 79.998 79.998 79.998V80.0016Z" fill="#B7FB5B" />
-          </g>
-          <defs>
-            <clipPath id="clip0_614_22404">
-              <rect width="160" height="160" fill="white" />
-            </clipPath>
-          </defs>
-        </svg>
+        <img className="section-header-mark" src="/assets/zensya/zensya-isologo.png" alt="" width={160} height={160} />
       </div>
-      <div className="container-1-2-1 testimonials-grid">
+      <Reveal as="div" className="container-1-2-1 testimonials-grid">
         <div className="container-2-3-0">
           <div className="container-3-4-0">
             <svg width="136" height="24" viewBox="0 0 136 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -44,20 +43,21 @@ export default function Testimonials() {
             <div className="container-4-5-1">
               <div className="container-5-6-0">
                 <div className="text-6-7-0">
-                  “Phenomenal Work... I Am Truly Impressed.”
+                  “Zensya transformó por completo la manera en que gestionamos la clínica.”
                 </div>
                 <div className="text-6-7-1">
-                  It is a long established fact that a reader will be distracted
-                by the readable content of a page when looking at its layout.
+                  Desde que implementamos Zensya redujimos el tiempo administrativo a la
+                mitad y mejoramos la experiencia de nuestros pacientes.
                 </div>
               </div>
               <div className="container-5-6-1">
+                <img className="testimonial-avatar" src="/assets/figma/testimonials/avatar-329.png" alt="" />
                 <div className="container-6-7-1">
                   <div className="text-7-8-0">
-                    Emily Mate
+                    Dra. Emilia Torres
                   </div>
                   <div className="text-7-8-1">
-                    Owner & Founder
+                    Directora Médica, Clínica San Rafael
                   </div>
                 </div>
               </div>
@@ -74,20 +74,21 @@ export default function Testimonials() {
             <div className="container-4-5-1">
               <div className="container-5-6-0">
                 <div className="text-6-7-0">
-                  “This Is The Best Platform To Manage Healthcare.”
+                  “La mejor plataforma para gestionar la salud de nuestros pacientes.”
                 </div>
                 <div className="text-6-7-1">
-                  It is a long established fact that a reader will be distracted
-                by the readable content of a page when looking at its layout.
+                  La agenda y la ficha clínica digital nos permiten atender más
+                pacientes sin perder calidad de atención.
                 </div>
               </div>
               <div className="container-5-6-1">
+                <img className="testimonial-avatar" src="/assets/figma/testimonials/avatar-328.png" alt="" />
                 <div className="container-6-7-1">
                   <div className="text-7-8-0">
-                    Steve Smith
+                    Dr. Esteban Ramírez
                   </div>
                   <div className="text-7-8-1">
-                    President of Sales
+                    Director Médico
                   </div>
                 </div>
               </div>
@@ -106,22 +107,21 @@ export default function Testimonials() {
             <div className="container-4-5-1">
               <div className="container-5-6-0">
                 <div className="text-6-7-0">
-                  “Great Work Done By The Team...
-                  <br />
-                  I Like It.”
+                  “Excelente trabajo del equipo… nos encanta la plataforma.”
                 </div>
                 <div className="text-6-7-1">
-                  It is a long established fact that a reader will be distracted
-                by the readable content of a page when looking at its layout.
+                  El soporte técnico es rápido y la plataforma es muy intuitiva
+                para todo el personal de la clínica.
                 </div>
               </div>
               <div className="container-5-6-1">
+                <img className="testimonial-avatar" src="/assets/figma/testimonials/avatar-330.png" alt="" />
                 <div className="container-6-7-1">
                   <div className="text-7-8-0">
-                    Jacob Jones
+                    Enf. Jacobo Jiménez
                   </div>
                   <div className="text-7-8-1">
-                    Marketing Coordinator
+                    Coordinador de Enfermería
                   </div>
                 </div>
               </div>
@@ -138,27 +138,28 @@ export default function Testimonials() {
             <div className="container-4-5-1">
               <div className="container-5-6-0">
                 <div className="text-6-7-0">
-                  “I Can’t Have Words To Explain How Useful This Platform .”
+                  “No tengo palabras para explicar lo útil que es esta plataforma.”
                 </div>
                 <div className="text-6-7-1">
-                  It is a long established fact that a reader will be distracted
-                by the readable content of a page when looking at its layout.
+                  Zensya nos ayudó a digitalizar procesos que antes hacíamos en
+                papel, ahorrando horas cada semana.
                 </div>
               </div>
               <div className="container-5-6-1">
+                <img className="testimonial-avatar" src="/assets/figma/testimonials/avatar-331.png" alt="" />
                 <div className="container-6-7-1">
                   <div className="text-7-8-0">
-                    Jerome Bell
+                    Dr. Jerónimo Beltrán
                   </div>
                   <div className="text-7-8-1">
-                    Medical Assistant
+                    Asistente Médico
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }
