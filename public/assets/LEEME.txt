@@ -1,0 +1,1 @@
+Guarda acá las imágenes exportadas de Figma. Se referencian como /assets/nombre.png
