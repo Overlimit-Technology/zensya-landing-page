@@ -2375,21 +2375,13 @@ svg {
    a smaller scale rather than re-authoring them.
    ============================================================ */
 
-.logo-strip-scroll {
-  width: 100%;
-}
 
 @media (max-width: 1199px) {
   .container--0- > * {
     min-width: 0;
   }
-  .logo-strip-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .logo-strip-scroll svg {
-    max-width: none;
-  }
+
+
   .integrations-section {
     padding: 80px 40px;
   }
@@ -2844,13 +2836,7 @@ svg {
     transform-origin: top left;
   }
 
-  /* --- Company logo strip: wider than the viewport in the real
-     design too (it's a scrolling marquee there); make it swipeable
-     instead of forcing every logo to shrink. --- */
-  .logo-strip-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+
   .integrations-section {
     padding: 56px 24px;
     gap: 40px;
@@ -2859,9 +2845,7 @@ svg {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
-  .logo-strip-scroll svg {
-    max-width: none;
-  }
+
 
   /* --- Shared section header (badge + heading + subtext): the
      base rule sets flex-direction/align-items/justify-content with
