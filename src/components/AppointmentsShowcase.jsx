@@ -20,7 +20,7 @@ const EVENT_MARKS = [
 
 export default function AppointmentsShowcase() {
   return (
-    <Reveal as="div" className="kf-card">
+    <Reveal as="div" className="kf-card" delay={120}>
       <div className="kf-intro">
         <div className="kf-intro-text">
           <p className="kf-intro-title">Gestiona Tus Citas y Recordatorios</p>

@@ -18,7 +18,7 @@ export default function RevealText({
   const words = text.split(' ');
 
   useEffect(() => {
-    if (eager) {
+    if (eager || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const t = setTimeout(() => setVisible(true), 20);
       return () => clearTimeout(t);
     }
@@ -31,7 +31,9 @@ export default function RevealText({
           io.disconnect();
         }
       },
-      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
+      // Trigger near the viewport edge, even for sections taller than the screen.
+      // Disconnect after entry so scrolling back never restarts the animation.
+      { threshold: 0, rootMargin: '0px 0px -48px 0px' }
     );
     io.observe(el);
     return () => io.disconnect();

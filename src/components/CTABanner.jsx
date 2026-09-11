@@ -10,7 +10,7 @@ export default function CTABanner({
           <span className="absolute bottom-10 right-14 text-navy/50 text-lg">✦</span>
           <div className="absolute inset-0 border-2 border-navy/10 rounded-[2.5rem] scale-110 pointer-events-none" />
 
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy mb-3 max-w-xl mx-auto">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading mb-3 max-w-xl mx-auto">
             {title}
           </h2>
           <p className="text-navy/60 text-sm mb-8 max-w-md mx-auto">{subtitle}</p>

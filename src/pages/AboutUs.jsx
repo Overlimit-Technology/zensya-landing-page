@@ -60,7 +60,7 @@ export default function AboutUs() {
             <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-6">
               Sobre Nosotros
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy mb-6">
+            <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-heading mb-6">
               Dile Adiós al Papeleo, Conoce a Zensya
             </h1>
             <p className="text-ink/60 text-base leading-relaxed max-w-md mb-8">
@@ -69,7 +69,7 @@ export default function AboutUs() {
               clínicas de toda Latinoamérica a centralizar su operación
               clínica y administrativa en un solo lugar.
             </p>
-            <button className="px-6 py-3 rounded-full bg-mint text-navy font-medium text-sm hover:bg-mint-dark transition-colors">
+            <button className="px-6 py-3 rounded-full bg-mint text-heading font-medium text-sm hover:bg-mint-dark transition-colors">
               Solicitar Demo
             </button>
           </div>
@@ -85,7 +85,7 @@ export default function AboutUs() {
           <div className="rounded-2xl bg-mint p-5 sm:p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
               <div className="flex items-center gap-4 text-[11px] text-navy/60">
-                <span className="font-medium text-navy bg-white/60 px-3 py-1.5 rounded-full">
+                <span className="font-medium text-heading bg-white/60 px-3 py-1.5 rounded-full">
                   Overview
                 </span>
                 <span className="hidden sm:inline">Patients</span>
@@ -93,13 +93,13 @@ export default function AboutUs() {
                 <span className="hidden sm:inline">Doctors</span>
                 <span className="hidden md:inline">Departments</span>
               </div>
-              <div className="flex items-center gap-2 text-navy text-xs font-medium">
+              <div className="flex items-center gap-2 text-heading text-xs font-medium">
                 <span className="w-7 h-7 rounded-full bg-white/60" />
                 Johnson Deo
               </div>
             </div>
 
-            <p className="text-navy font-display font-semibold text-lg mb-1">Hello Johnson 👋</p>
+            <p className="text-heading font-display font-semibold text-lg mb-1">Hello Johnson 👋</p>
             <p className="text-navy/50 text-xs mb-5">Good Morning</p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
@@ -135,7 +135,7 @@ export default function AboutUs() {
                     <span
                       key={i}
                       className={`text-[7px] w-3.5 h-3.5 flex items-center justify-center rounded-full ${
-                        i === 15 ? "bg-mint text-navy" : "text-white/30"
+                        i === 15 ? "bg-mint text-heading" : "text-white/30"
                       }`}
                     >
                       {i + 1}

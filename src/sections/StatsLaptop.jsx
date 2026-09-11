@@ -31,8 +31,8 @@ export default function StatsLaptop() {
         <div className="space-y-10">
           {STATS.map((s) => (
             <div key={s.label}>
-              <p className="font-display text-4xl font-bold text-navy mb-1">{s.value}</p>
-              <p className="font-display font-medium text-navy text-base mb-1">{s.label}</p>
+              <p className="font-display text-4xl font-bold text-heading mb-1">{s.value}</p>
+              <p className="font-display font-medium text-heading text-base mb-1">{s.label}</p>
               <p className="text-ink/50 text-sm leading-relaxed max-w-sm">{s.desc}</p>
             </div>
           ))}

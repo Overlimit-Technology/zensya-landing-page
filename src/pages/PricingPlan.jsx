@@ -1,38 +1,54 @@
-import Pricing from "../sections/Pricing";
-import CTABanner from "../components/CTABanner";
+﻿import { PLANS } from '../sections/Pricing';
+import Reveal from '../components/Reveal';
+import RevealText from '../components/RevealText';
+import CTABanner from '../components/CTABanner';
+import './PricingPlan.css';
 
 export default function PricingPlan() {
   return (
-    <>
-      <section className="pt-36 pb-16 px-6">
-        <div className="mx-auto max-w-7xl flex items-start justify-between gap-10">
-          <div className="max-w-xl">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-6">
-              Nuestro Plan de Precios
-            </span>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy mb-5">
-              Explora Nuestras Soluciones de Precios
-            </h1>
-            <p className="text-ink/55 text-base leading-relaxed max-w-md mb-8">
-              Planes flexibles que se adaptan al tamaño de tu clínica o
-              consultorio, sin contratos forzosos ni costos ocultos.
-            </p>
-            <button className="px-6 py-3 rounded-full bg-mint text-navy font-medium text-sm hover:bg-mint-dark transition-colors">
-              Explorar Todos los Planes
-            </button>
-          </div>
-          <svg width="90" height="90" viewBox="0 0 24 24" className="hidden lg:block shrink-0">
-            <path d="M12 2C12 6 8 6 8 10C8 12.5 9.8 14 12 14C14.2 14 16 12.5 16 10C16 6 12 6 12 2Z" fill="#1FD1A6" />
-            <path d="M12 22C12 18 16 18 16 14C16 11.5 14.2 10 12 10C9.8 10 8 11.5 8 14C8 18 12 18 12 22Z" fill="#1FD1A6" />
-            <path d="M2 12C6 12 6 8 10 8C12.5 8 14 9.8 14 12C14 14.2 12.5 16 10 16C6 16 6 12 2 12Z" fill="#1FD1A6" />
-            <path d="M22 12C18 12 18 8 14 8C11.5 8 10 9.8 10 12C10 14.2 11.5 16 14 16C18 16 18 12 22 12Z" fill="#1FD1A6" />
-          </svg>
+    <div className="platform-pricing">
+      <section className="platform-pricing-intro">
+        <div>
+          <Reveal eager className="platform-pricing-badge">Nuestro Plan de Precios</Reveal>
+          <RevealText as="h1" eager text="Explora Nuestras Soluciones de Precios" step={30} />
+          <Reveal eager delay={120} as="p">
+            Planes flexibles que se adaptan al tamaño de tu clínica o consultorio,
+            sin contratos forzosos ni costos ocultos.
+          </Reveal>
+          <Reveal eager delay={220}>
+            <a className="platform-pricing-button" href="#planes">Explorar Todos los Planes</a>
+          </Reveal>
         </div>
+        <svg className="platform-pricing-flower" viewBox="0 0 160 160" aria-hidden="true">
+          {[0, 90, 180, 270].map((angle) => (
+            <path key={angle} d="M80 80C36 80 0 44 0 0C44 0 80 36 80 80Z" fill="currentColor" transform={`rotate(${angle} 80 80)`} />
+          ))}
+        </svg>
       </section>
-
-      <Pricing hideHeader />
-
-      <CTABanner />
-    </>
+      <section id="planes" aria-label="Planes disponibles" className="platform-pricing-grid">
+        {PLANS.map((plan, index) => (
+          <Reveal as="article" key={plan.name} delay={index * 100} className="platform-pricing-card">
+            <h2>{plan.name}</h2>
+            <p className="platform-pricing-description">{plan.desc}</p>
+            <p className="platform-pricing-price">
+              <strong>{plan.price}</strong>{plan.period && <span>{plan.period}</span>}
+            </p>
+            <ul>
+              {plan.features.map((feature) => (
+                <li key={feature}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m8 12 3 3 5-6" />
+                  </svg>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <a className="platform-pricing-button" href="/contact-us">Unirme Ahora</a>
+          </Reveal>
+        ))}
+      </section>
+      <div className="platform-pricing-cta"><CTABanner /></div>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-const PLANS = [
+export const PLANS = [
   {
     name: "Freemium Plan",
     desc: "Ideal para consultorios pequeños que están empezando a digitalizar su gestión.",
@@ -57,7 +57,7 @@ export default function Pricing({
             <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-5">
               {eyebrow}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-heading leading-tight mb-4">
               {title}
             </h2>
             <p className="text-ink/55 text-sm">{subtitle}</p>
@@ -69,12 +69,12 @@ export default function Pricing({
             <div
               key={plan.name}
               className={`rounded-2xl p-7 flex flex-col ${
-                plan.highlight ? "bg-navy" : "bg-white"
+                plan.highlight ? "bg-navy" : "bg-page"
               }`}
             >
               <h3
                 className={`font-display font-semibold text-lg mb-2 ${
-                  plan.highlight ? "text-white" : "text-navy"
+                  plan.highlight ? "text-white" : "text-heading"
                 }`}
               >
                 {plan.name}
@@ -85,7 +85,7 @@ export default function Pricing({
               <p className="mb-6">
                 <span
                   className={`font-display text-3xl font-bold ${
-                    plan.highlight ? "text-mint" : "text-navy"
+                    plan.highlight ? "text-mint" : "text-heading"
                   }`}
                 >
                   {plan.price}
@@ -102,7 +102,7 @@ export default function Pricing({
                       plan.highlight ? "text-white/80" : "text-ink/70"
                     }`}
                   >
-                    <span className="w-4 h-4 rounded-full bg-mint text-navy flex items-center justify-center text-[9px] shrink-0">
+                    <span className="w-4 h-4 rounded-full bg-mint text-heading flex items-center justify-center text-[9px] shrink-0">
                       ✓
                     </span>
                     {f}
@@ -112,7 +112,7 @@ export default function Pricing({
               <button
                 className={`w-full py-3 rounded-full font-medium text-sm transition-colors ${
                   plan.highlight
-                    ? "bg-mint text-navy hover:bg-mint-dark"
+                    ? "bg-mint text-heading hover:bg-mint-dark"
                     : "bg-navy text-white hover:bg-navy-soft"
                 }`}
               >

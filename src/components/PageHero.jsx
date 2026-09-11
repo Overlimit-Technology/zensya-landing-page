@@ -5,7 +5,7 @@ export default function PageHero({ eyebrow, title, subtitle, cta }) {
         <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-6">
           {eyebrow}
         </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-navy mb-5">
+        <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.1] text-heading mb-5">
           {title}
         </h1>
         {subtitle && (
@@ -14,7 +14,7 @@ export default function PageHero({ eyebrow, title, subtitle, cta }) {
           </p>
         )}
         {cta && (
-          <button className="px-6 py-3 rounded-full bg-mint text-navy font-medium text-sm hover:bg-mint-dark transition-colors">
+          <button className="px-6 py-3 rounded-full bg-mint text-heading font-medium text-sm hover:bg-mint-dark transition-colors">
             {cta}
           </button>
         )}

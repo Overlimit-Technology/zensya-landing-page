@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
   useEffect(() => {
-    let saved = 'light';
-    try {
-      saved = localStorage.getItem('zensya-theme') || 'light';
-    } catch {}
-    setTheme(saved);
-    document.documentElement.setAttribute('data-theme', saved);
+    const syncTheme = (event) => {
+      if (event.key !== 'zensya-theme' && event.key !== null) return;
+      const next = event.newValue === 'dark' ? 'dark' : 'light';
+      setTheme(next);
+      document.documentElement.dataset.theme = next;
+    };
+    window.addEventListener('storage', syncTheme);
+    return () => window.removeEventListener('storage', syncTheme);
   }, []);
 
   const toggle = () => {
@@ -22,7 +24,7 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button type="button" className="theme-toggle" onClick={toggle} aria-label="Cambiar tema">
+    <button type="button" className="theme-toggle" onClick={toggle} aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'} aria-pressed={theme === 'dark'}>
       {theme === 'light' ? (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

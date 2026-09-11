@@ -1,0 +1,54 @@
+.platform-route {
+  --platform-accent: #00bbb3;
+  --platform-ink: var(--text-primary);
+  font-family: "Syne", sans-serif;
+  color: var(--platform-ink);
+}
+.platform-pricing { width: 100%; max-width: 1200px; margin-inline: auto; padding-top: 88px; }
+.platform-pricing-intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding: 64px 80px 72px; }
+.platform-pricing-intro > div { flex: 1; min-width: 0; }
+.platform-pricing-badge { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--accent-soft); color: var(--platform-accent); font-size: 14px; margin-bottom: 24px; }
+.platform-pricing-intro h1 { max-width: 720px; font-family: "Syne", sans-serif; font-size: clamp(32px, 3.7vw, 48px); font-weight: 700; line-height: 1.22; letter-spacing: -1.2px; margin-bottom: 24px; }
+.platform-pricing-intro p { font-size: 16px; line-height: 1.65; margin-bottom: 32px; }
+.platform-pricing-flower { flex-shrink: 0; width: 160px; height: 160px; margin-top: 30px; color: var(--platform-accent); }
+.platform-pricing-button { display: inline-flex; justify-content: center; align-items: center; min-height: 56px; padding: 14px 26px; border-radius: 999px; background: var(--platform-accent); color: #050819; font-size: 15px; text-decoration: none; transition: background-color 150ms ease; }
+.platform-pricing-button:hover { background: #00a59e; }
+.platform-pricing-button:focus-visible { outline: 2px solid var(--platform-ink); outline-offset: 4px; }
+.platform-pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 0 80px 88px; scroll-margin-top: 112px; }
+.platform-pricing-card { display: flex; flex-direction: column; padding: 26px 24px; min-width: 0; background: var(--plan-surface); border: 1px solid var(--surface-border); border-radius: 24px; }
+.platform-pricing-card h2 { font: 700 25px/1.25 "Syne", sans-serif; margin-bottom: 14px; letter-spacing: -.5px; }
+.platform-pricing-description { font-size: 16px; line-height: 1.55; min-height: 100px; }
+.platform-pricing-price { display: flex; align-items: baseline; gap: 4px; margin: 28px 0; font-size: 16px; }
+.platform-pricing-price strong { font-size: 26px; font-weight: 700; }
+.platform-pricing-card ul { list-style: none; padding: 26px 0; margin: 0; border-top: 1px solid var(--surface-border); flex: 1; }
+.platform-pricing-card li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.5; margin-bottom: 22px; }
+.platform-pricing-card li svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; fill: none; stroke: var(--platform-accent); stroke-width: 1.5; }
+.platform-pricing-card > .platform-pricing-button { width: 100%; }
+.platform-pricing-cta > section { padding: 0; }
+.platform-pricing-cta > section > div { max-width: none; }
+.platform-pricing-cta .bg-mint { padding: 80px 64px; background: var(--platform-accent); border-radius: 64px 64px 0 0; }
+.platform-pricing-cta h2 { font: 700 clamp(28px, 3.3vw, 44px)/1.25 "Syne", sans-serif; max-width: 960px; margin-bottom: 24px; }
+.platform-pricing-cta p { max-width: 760px; color: var(--platform-ink); margin-bottom: 32px; }
+.platform-pricing-cta form { max-width: 560px; }
+.platform-pricing-cta input { min-width: 0; background: transparent; border: 1px solid var(--platform-ink); color: var(--platform-ink); }
+.platform-pricing-cta input::placeholder { color: var(--platform-ink); }
+.platform-pricing-cta button { background: var(--platform-ink); color: white; }
+.platform-route > footer { max-width: 1200px; width: 100%; margin-inline: auto; padding: 40px 80px; }
+.platform-route > footer .font-display { font-family: "Syne", sans-serif; }
+@media (max-width: 900px) {
+  .platform-pricing-intro { padding: 48px 24px; gap: 24px; }
+  .platform-pricing-flower { width: 96px; height: 96px; }
+  .platform-pricing-grid { padding: 0 24px 56px; gap: 16px; }
+  .platform-pricing-card { padding: 24px 18px; }
+  .platform-pricing-card h2 { font-size: 22px; }
+  .platform-route > footer { padding: 32px 24px; }
+}
+@media (max-width: 640px) {
+  .platform-pricing { padding-top: 72px; }
+  .platform-pricing-grid { grid-template-columns: 1fr; }
+  .platform-pricing-flower { display: none; }
+  .platform-pricing-description { min-height: 0; }
+  .platform-pricing-cta .bg-mint { padding: 48px 24px; border-radius: 32px 32px 0 0; }
+}
+
+.platform-pricing-cta { --platform-ink: #050819; color: #050819; }

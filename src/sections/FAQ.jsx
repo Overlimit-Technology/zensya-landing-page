@@ -35,7 +35,7 @@ export default function FAQ({
             <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-5">
               {eyebrow}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-heading leading-tight mb-4">
               {title}
             </h2>
             <p className="text-ink/55 text-sm">{subtitle}</p>
@@ -56,13 +56,13 @@ export default function FAQ({
               className="w-full flex items-start justify-between gap-6 py-6 text-left"
             >
               <div>
-                <p className="font-display font-medium text-navy text-base mb-1">{item.q}</p>
+                <p className="font-display font-medium text-heading text-base mb-1">{item.q}</p>
                 {openIndex === i && (
                   <p className="text-ink/50 text-sm leading-relaxed max-w-lg mt-2">{item.a}</p>
                 )}
               </div>
               <span
-                className={`w-9 h-9 rounded-full border border-navy/15 flex items-center justify-center shrink-0 text-navy transition-transform ${
+                className={`w-9 h-9 rounded-full border border-navy/15 flex items-center justify-center shrink-0 text-heading transition-transform ${
                   openIndex === i ? "rotate-45" : ""
                 }`}
               >

@@ -19,7 +19,7 @@ const DEPARTMENTS = [
 
 export default function DepartmentsPreview() {
   return (
-    <Reveal as="div" className="kf-card">
+    <Reveal as="div" className="kf-card" delay={120}>
       <div className="kf-intro">
         <div className="kf-intro-text">
           <p className="kf-intro-title">Ficha Clínica Centralizada por Departamento</p>

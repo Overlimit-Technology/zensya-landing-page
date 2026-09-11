@@ -30,12 +30,12 @@ export default function FeatureStrip() {
               key={f.title}
               className="bg-sky rounded-2xl p-6 flex flex-col gap-3"
             >
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-page flex items-center justify-center">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D1B2A">
                   {f.icon}
                 </svg>
               </div>
-              <h3 className="font-display font-semibold text-navy text-base">
+              <h3 className="font-display font-semibold text-heading text-base">
                 {f.title}
               </h3>
               <p className="text-ink/50 text-sm leading-relaxed">{f.desc}</p>

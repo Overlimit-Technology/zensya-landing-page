@@ -19,9 +19,7 @@ import './Home.css';
 export default function Home() {
   return (
       <div className="container--0- landing-page">
-        <header className="landing-header">
-          <Navbar />
-        </header>
+        <Navbar />
         <div className="container-0-1-0">
           <div className="container-1-2-0">
             <div className="container-2-3-1 home-stack">

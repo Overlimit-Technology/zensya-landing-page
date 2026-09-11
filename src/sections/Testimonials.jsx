@@ -39,7 +39,7 @@ export default function Testimonials({
             <span className="inline-block px-4 py-1.5 rounded-full bg-mint-light text-mint-dark text-xs font-medium mb-5">
               {eyebrow}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-heading leading-tight mb-4">
               {title}
             </h2>
             <p className="text-ink/55 text-sm">{subtitle}</p>
@@ -56,14 +56,14 @@ export default function Testimonials({
           {items.map((t) => (
             <div key={t.name} className="bg-sky rounded-2xl p-6">
               <div className="flex gap-0.5 text-mint mb-3 text-sm">{"★★★★★"}</div>
-              <p className="font-display font-semibold text-navy text-base mb-2 leading-snug">
+              <p className="font-display font-semibold text-heading text-base mb-2 leading-snug">
                 "{t.quote}"
               </p>
               <p className="text-ink/50 text-sm leading-relaxed mb-5">{t.desc}</p>
               <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-full bg-white" />
+                <span className="w-9 h-9 rounded-full bg-page" />
                 <div>
-                  <p className="text-sm font-medium text-navy">{t.name}</p>
+                  <p className="text-sm font-medium text-heading">{t.name}</p>
                   <p className="text-[11px] text-ink/40">{t.role}</p>
                 </div>
               </div>

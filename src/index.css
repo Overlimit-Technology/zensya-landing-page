@@ -1,6 +1,9 @@
+@layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
+@import "../styles.css" layer(legacy);
+@import "./fixes.css" layer(legacy);
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
-@source "./components/LogoMarquee.jsx";
+@source "./";
 
 @theme {
   --font-display: "Sora", sans-serif;
@@ -14,12 +17,40 @@
   --color-sky: #EAF3F5;
   --color-card: #E8F1F6;
   --color-ink: #10161C;
+  --color-page: var(--bg);
+  --color-heading: var(--text-primary);
+}
+
+:root {
+  color-scheme: light;
+  --color-mint: #00bfb3;
+  --color-mint-dark: #009e98;
+  --color-mint-light: var(--accent-soft);
+  --color-ink: var(--text-primary);
+  --accent-text: #007f79;
+  --plan-surface: #dfebf6;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-sky: #111c2b;
+  --color-card: #182536;
+  --surface-solid: #152131;
+  --surface-border: #344256;
+  --text-secondary: #c4cedb;
+  --text-secondary-soft: #a4b2c5;
+  --accent-text: #36d8cc;
+  --plan-surface: #182536;
+}
+
+.bg-mint, .bg-mint .text-heading, .bg-mint.text-heading {
+  color: #050819;
 }
 
 body {
   font-family: var(--font-body);
   color: var(--color-ink);
-  background: #ffffff;
+  background: var(--bg);
 }
 
 h1, h2, h3, .font-display {

@@ -15,7 +15,7 @@ export default function Footer() {
                 <path d="M12 2C12 6 8 6 8 10C8 12.5 9.8 14 12 14C14.2 14 16 12.5 16 10C16 6 12 6 12 2Z" fill="#1FD1A6" />
                 <path d="M12 22C12 18 16 18 16 14C16 11.5 14.2 10 12 10C9.8 10 8 11.5 8 14C8 18 12 18 12 22Z" fill="#1FD1A6" opacity="0.6" />
               </svg>
-              <span className="font-display font-semibold text-navy">Zensya</span>
+              <span className="font-display font-semibold text-heading">Zensya</span>
             </div>
             <p className="text-ink/50 text-sm mb-1">+56 9 0000 0000</p>
             <p className="text-ink/50 text-sm mb-1">hola@zensya.com</p>
@@ -24,11 +24,11 @@ export default function Footer() {
 
           {FOOTER_COLS.map((col) => (
             <div key={col.title}>
-              <p className="font-display font-medium text-navy text-sm mb-4">{col.title}</p>
+              <p className="font-display font-medium text-heading text-sm mb-4">{col.title}</p>
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.to} className="text-ink/50 text-sm hover:text-navy transition-colors">
+                    <a href={l.to} className="text-ink/50 text-sm hover:text-heading transition-colors">
                       {l.label}
                     </a>
                   </li>
