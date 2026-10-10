@@ -1,32 +1,48 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import { Toaster } from '@/components/ui/toaster';
+import { HeroThemeProvider } from '@/lib/hero-theme';
+import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+});
 
 export const metadata: Metadata = {
-  title: 'Zensya',
-  description: 'Software medico disenado para optimizar la gestión de tu clínica.',
+  title: 'Zensya — Software médico para clínicas',
+  description: 'Software médico diseñado por médicos para optimizar la gestión clínica y administrativa de tu clínica. Potenciado con inteligencia artificial.',
   icons: {
-    icon: '/images/Mesa%20de%20trabajo%204.png',
-    shortcut: '/images/Mesa%20de%20trabajo%204.png',
-    apple: '/images/Mesa%20de%20trabajo%204.png',
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
+    title: 'Zensya — Software médico para clínicas',
+    description: 'Software médico diseñado por médicos para optimizar la gestión clínica y administrativa de tu clínica.',
     images: [
       {
-        url: 'https://bolt.new/static/og_default.png',
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Zensya — Software médico',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [
-      {
-        url: 'https://bolt.new/static/og_default.png',
-      },
-    ],
+    title: 'Zensya — Software médico para clínicas',
+    description: 'Software médico diseñado por médicos para optimizar la gestión clínica y administrativa de tu clínica.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -36,9 +52,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        {children}
+    <html lang="es" className={cn("font-sans", inter.variable)}>
+      <body className={`${inter.className} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
+        <HeroThemeProvider>
+          {children}
+        </HeroThemeProvider>
         <Toaster />
       </body>
     </html>

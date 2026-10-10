@@ -8,49 +8,58 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 
-export default function FAQ() {
-  const faqs = [
-    {
-      question: 'Cuanto tiempo toma implementar Zensya?',
-      answer:
-        'La implementacion basica toma entre 24 y 48 horas. Nuestro equipo te guiara en todo el proceso de configuracion y migracion de datos.',
-    },
-    {
-      question: 'Mis datos estan seguros?',
-      answer:
-        'Absolutamente. Utilizamos cifrado de extremo a extremo, cumplimos con las regulaciones de privacidad medica y realizamos backups automaticos diarios.',
-    },
-    {
-      question: 'Puedo cambiar de plan mas adelante?',
-      answer:
-        'Si, puedes cambiar de plan en cualquier momento. Los cambios se aplican inmediatamente y solo pagas la diferencia prorrateada.',
-    },
-    {
-      question: 'Ofrecen capacitacion para mi equipo?',
-      answer:
-        'Si, todos nuestros planes incluyen capacitacion inicial. Los planes Pro y Enterprise incluyen sesiones de capacitacion continua y soporte dedicado.',
-    },
-  ];
+const faqs = [
+  {
+    question: '¿Cuánto tiempo toma implementar Zensya?',
+    answer:
+      'La implementación básica toma entre 24 y 48 horas. Nuestro equipo te guiará en todo el proceso de configuración y migración de datos.',
+  },
+  {
+    question: '¿Mis datos están seguros?',
+    answer:
+      'Absolutamente. Utilizamos cifrado de extremo a extremo, cumplimos con las regulaciones de privacidad médica y realizamos backups automáticos diarios.',
+  },
+  {
+    question: '¿Puedo cambiar de plan más adelante?',
+    answer:
+      'Sí, puedes cambiar de plan en cualquier momento. Los cambios se aplican inmediatamente y solo pagas la diferencia prorrateada.',
+  },
+  {
+    question: '¿Ofrecen capacitación para mi equipo?',
+    answer:
+      'Sí, todos nuestros planes incluyen capacitación inicial. Los planes Pro y Enterprise incluyen sesiones de capacitación continua y soporte dedicado.',
+  },
+];
 
+export default function FAQ() {
   return (
-    <section className="section-gradient-soft py-24">
-      <div className="container mx-auto px-6">
+    <section className="relative overflow-hidden py-24">
+      {/* Soft teal glow top */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(84,197,197,0.07),transparent)]" />
+
+      <div className="container relative z-10 mx-auto px-6">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-14 text-center"
+          className="sec-head mb-14"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
-            FAQ
-          </span>
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
+          <div className="eyebrow">
+            <span className="dot" />
             Preguntas frecuentes
+          </div>
+          <h2 className="sec-title">
+            Todo lo que necesitas{' '}
+            <em className="serif-italic">saber</em>
           </h2>
-          <p className="text-lg text-[#4A6572]">Todo lo que necesitas saber sobre Zensya</p>
+          <p className="sec-intro mx-auto max-w-xl">
+            Resolvemos las dudas más comunes sobre Zensya para que tomes la mejor decisión.
+          </p>
         </motion.div>
 
+        {/* Accordion */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -58,20 +67,27 @@ export default function FAQ() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mx-auto max-w-3xl"
         >
-          <Accordion type="single" collapsible className="space-y-4">
+          <Accordion className="space-y-3">
             {faqs.map((faq, index) => (
-              <AccordionItem
+              <motion.div
                 key={index}
-                value={`item-${index}`}
-                className="card-3d !border-b-0 px-6 data-[state=open]:!border-[rgba(0,191,179,0.35)]"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.06 * index }}
               >
-                <AccordionTrigger className="py-6 text-left text-[#0A1F2E] hover:no-underline [&[data-state=open]>svg]:text-[#00BFB3]">
-                  <span className="text-lg font-semibold">{faq.question}</span>
-                </AccordionTrigger>
-                <AccordionContent className="pb-6 leading-relaxed text-[#4A6572]">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
+                <AccordionItem
+                  value={`item-${index}`}
+                  className="!border-b-0 rounded-2xl border border-border bg-card px-6 transition-colors duration-200 hover:border-primary/25 data-[state=open]:border-primary/40 data-[state=open]:bg-card"
+                >
+                  <AccordionTrigger className="py-5 text-left text-card-foreground hover:no-underline [&[data-state=open]>svg]:text-primary">
+                    <span className="text-base font-semibold">{faq.question}</span>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              </motion.div>
             ))}
           </Accordion>
         </motion.div>

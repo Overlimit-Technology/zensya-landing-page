@@ -1,248 +1,235 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import {
-  ChartSpline,
-  CalendarClock,
-  UsersRound,
-  HeartHandshake,
-  SlidersHorizontal,
-  Receipt,
-  Brain,
-  ShieldCheck,
-  Plug,
-  Zap,
-} from 'lucide-react';
-import ImagePlaceholder from '@/components/ui/image-placeholder';
+import Reveal from './Reveal';
+import ScrollReveal from './ScrollReveal';
 
-const features = [
-  {
-    id: 'stats',
-    icon: ChartSpline,
-    title: 'Estadísticas en tiempo real',
-    description:
-      'Supervise el rendimiento de los resultados con información en tiempo real y métricas clave.',
-    image: 'https://i.imgur.com/DL4nxX9.png',
-    color: '#00BFB3',
-    bgColor: 'rgba(0, 191, 179, 0.12)',
-  },
-  {
-    id: 'appointments',
-    icon: CalendarClock,
-    title: 'Vista general de citas',
-    description:
-      'Planifica y programa el contenido en todas tus citas de manera eficiente.',
-    image: 'https://i.imgur.com/rWumw6L.png',
-    color: '#3B82F6',
-    bgColor: 'rgba(59, 130, 246, 0.12)',
-  },
-  {
-    id: 'team',
-    icon: UsersRound,
-    title: 'Colaboración de equipo',
-    description:
-      'Gestiona y mejora la comunicación de tu equipo de manera eficiente.',
-    image: 'https://i.imgur.com/3YPF810.png',
-    color: '#8B5CF6',
-    bgColor: 'rgba(139, 92, 246, 0.12)',
-  },
-  {
-    id: 'patients',
-    icon: HeartHandshake,
-    title: 'Comunicación con pacientes',
-    description:
-      'Gestiona las conversaciones para una coordinación fluida con tus pacientes.',
-    image: 'https://i.imgur.com/aYr03Mv.png',
-    color: '#F59E0B',
-    bgColor: 'rgba(245, 158, 11, 0.12)',
-  },
-  {
-    id: 'dashboards',
-    icon: SlidersHorizontal,
-    title: 'Paneles personalizables',
-    description:
-      'Adapta tu espacio de trabajo para destacar las cosas que más te importen.',
-    image: 'https://i.imgur.com/E8V4o1p.png',
-    color: '#EC4899',
-    bgColor: 'rgba(236, 72, 153, 0.12)',
-  },
-];
-
-const extras = [
-  {
-    id: 'integration',
-    icon: Plug,
-    title: 'Integracion sin esfuerzo',
-    description:
-      'Conecta con tus herramientas favoritas en minutos sin necesidad de codigo.',
-    color: '#00BFB3',
-    bgColor: 'rgba(0, 191, 179, 0.1)',
-  },
-  {
-    id: 'reports',
-    icon: null,
-    title: 'Reportes inteligentes',
-    description:
-      'Genera informes detallados automaticamente con analisis impulsados por IA.',
-    color: '#3B82F6',
-    bgColor: 'rgba(59, 130, 246, 0.1)',
-    imageIcon: '/images/Mesa%20de%20trabajo%204.png',
-  },
-  {
-    id: 'billing',
-    icon: Receipt,
-    title: 'Boletas y cotizaciones',
-    description:
-      'Sistema de facturacion integrado que simplifica tus finanzas clinicas.',
-    color: '#8B5CF6',
-    bgColor: 'rgba(139, 92, 246, 0.1)',
-  },
-  {
-    id: 'automation',
-    icon: Zap,
-    title: 'Automatiza tu flujo',
-    description:
-      'Automatiza tareas repetitivas y enfocate en lo que realmente importa.',
-    color: '#F59E0B',
-    bgColor: 'rgba(245, 158, 11, 0.1)',
-  },
-  {
-    id: 'ai',
-    icon: Brain,
-    title: 'IA que simplifica',
-    description:
-      'Inteligencia artificial que te ayuda con diagnosticos y decisiones clinicas.',
-    color: '#EC4899',
-    bgColor: 'rgba(236, 72, 153, 0.1)',
-  },
-  {
-    id: 'security',
-    icon: ShieldCheck,
-    title: 'Seguridad avanzada',
-    description:
-      'Cifrado de extremo a extremo y cumplimiento con regulaciones medicas.',
-    color: '#10B981',
-    bgColor: 'rgba(16, 185, 129, 0.1)',
-  },
-];
+function CheckIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12l4 4 10-10" />
+    </svg>
+  );
+}
 
 export default function Features() {
   return (
-    <section className="relative" id="caracteristicas">
-      <div className="py-24">
-        <div className="container mx-auto px-6">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="mb-14 text-center"
-          >
-            <span className="mb-4 inline-block rounded-full border border-[#E5E7EB] bg-white px-4 py-1.5 text-[13px] font-medium text-[#4B5563]">
+    <section className="sec" id="caracteristicas">
+      <div className="container mx-auto px-6">
+        {/* Header */}
+        <div className="sec-head">
+          <ScrollReveal>
+            <div className="eyebrow">
+              <span className="dot" />
               Software 100% personalizable
-            </span>
-            <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#111827] md:text-5xl">
-              Todo en una solución
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.08}>
+            <h2 className="sec-title">
+              Todo en una <em className="serif-italic">solución</em>.
             </h2>
-            <p className="mx-auto max-w-2xl text-lg text-[#6B7280]">
+          </ScrollReveal>
+          <ScrollReveal delay={0.16}>
+            <p className="sec-intro mx-auto max-w-xl">
               Cada módulo de Zensya está diseñado para integrarse perfectamente con los demás. Sin fricciones, sin datos perdidos.
             </p>
-          </motion.div>
+          </ScrollReveal>
+        </div>
 
-          {/* Bento grid */}
-          <div className="grid auto-rows-auto gap-5 md:grid-cols-2">
-            {/* Row 1: two large cards */}
-            {features.slice(0, 2).map((f, i) => (
-              <motion.div
-                key={f.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.1, ease: 'easeOut' }}
-                className="card-3d group flex flex-col overflow-hidden"
-              >
-                <div className="p-5 pb-4 text-center md:p-7 md:pb-4">
-                  <div
-                    className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
-                    style={{ backgroundColor: f.bgColor }}
-                  >
-                    <f.icon className="h-5 w-5" style={{ color: f.color }} strokeWidth={1.8} />
-                  </div>
-                  <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
-                </div>
-                <div className="mt-auto px-4 pb-4">
-                  <ImagePlaceholder src={f.image} label={f.title} size="lg" />
-                </div>
-              </motion.div>
-            ))}
+        {/* Bento grid */}
+        <div className="bento">
 
-            {/* Row 2: three cards with images */}
-            <div className="grid gap-5 md:col-span-2 md:grid-cols-3">
-              {features.slice(2).map((f, i) => (
-                <motion.div
-                  key={f.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: (i + 2) * 0.1, ease: 'easeOut' }}
-                  className="card-3d group flex flex-col overflow-hidden"
-                >
-                  <div className="p-5 pb-4 text-center md:p-7 md:pb-4">
-                    <div
-                      className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
-                      style={{ backgroundColor: f.bgColor }}
-                    >
-                      <f.icon className="h-5 w-5" style={{ color: f.color }} />
-                    </div>
-                    <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
-                    <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
-                  </div>
-                  <div className="mt-auto px-4 pb-4">
-                    <ImagePlaceholder src={f.image} label={f.title} size="sm" />
-                  </div>
-                </motion.div>
-              ))}
+          {/* 1. Estadísticas — large */}
+          <Reveal className="b b-stats">
+            <div className="b-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M6 17V9M11 17V5M16 17v-7M21 17v-4"/></svg>
+              Estadísticas en tiempo real
             </div>
-
-            {/* Row 3: six extra feature cards (merged from UniqueFeatures) */}
-            <div className="grid gap-5 md:col-span-2 md:grid-cols-3">
-              {extras.map((f, i) => (
-                <motion.div
-                  key={f.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: (i + 5) * 0.08, ease: 'easeOut' }}
-                  className="card-3d group flex flex-col overflow-hidden"
-                >
-                  <div className="p-6 text-center md:p-8">
-                    <div
-                      className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                      style={{ backgroundColor: f.bgColor }}
-                    >
-                      {f.imageIcon ? (
-                        <div className="relative h-7 w-7">
-                          <Image
-                            src={f.imageIcon}
-                            alt={f.title}
-                            fill
-                            className="object-contain"
-                          />
-                        </div>
-                      ) : (
-                        f.icon && <f.icon className="h-6 w-6" style={{ color: f.color }} />
-                      )}
-                    </div>
-                    <h3 className="mb-2 text-lg font-semibold text-[#111827]">{f.title}</h3>
-                    <p className="text-sm leading-relaxed text-[#6B7280]">{f.description}</p>
-                  </div>
-                </motion.div>
-              ))}
+            <div className="b-title">Visibilidad clínica <span className="serif-italic">al minuto</span>.</div>
+            <div className="b-body">Supervisa el rendimiento con métricas clave de tu clínica.</div>
+            <div className="b-viz">
+              <div className="b-kpi-row">
+                <div className="kpi-b">
+                  <div className="kpi-l-b">Ingresos · Mayo</div>
+                  <div className="kpi-n-b">$18.055.940</div>
+                  <div className="kpi-d-b">↑ 15.03%</div>
+                </div>
+                <div className="kpi-b kpi-mini-b">
+                  <div className="kpi-l-b">Citas</div>
+                  <div className="kpi-n-b">248</div>
+                  <div className="kpi-d-b">↑ 12%</div>
+                </div>
+              </div>
+              <svg className="b-line" viewBox="0 0 320 160" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="bento-lg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#54C5C5" stopOpacity="0.25" />
+                    <stop offset="1" stopColor="#54C5C5" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path className="line-path" d="M0 130 C20 125 40 108 60 88 C80 68 88 100 108 82 C128 64 140 48 158 30 C172 16 184 38 200 22 C214 10 228 28 248 14 C262 6 284 18 320 8 L320 160 L0 160 Z" fill="url(#bento-lg)" />
+                <path className="line-stroke" d="M0 130 C20 125 40 108 60 88 C80 68 88 100 108 82 C128 64 140 48 158 30 C172 16 184 38 200 22 C214 10 228 28 248 14 C262 6 284 18 320 8" stroke="#54C5C5" strokeWidth="2.5" fill="none" />
+                {([[60,88],[108,82],[158,30],[200,22],[248,14],[320,8]] as [number,number][]).map(([x, y], i) => (
+                  <circle key={i} cx={x} cy={y} r="4" fill="#fff" stroke="#54C5C5" strokeWidth="2" />
+                ))}
+              </svg>
             </div>
-          </div>
+          </Reveal>
+
+          {/* 2. Calendario */}
+          <Reveal delay={80} className="b b-cal">
+            <div className="b-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+              Vista general de citas
+            </div>
+            <div className="b-title">Planifica con un vistazo.</div>
+            <div className="b-body">Programa el contenido en todas tus citas de manera eficiente.</div>
+            <div className="b-viz">
+              <div className="cal-wk" style={{ fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)' }}>
+                <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+              <div className="cal-grid">
+                {Array.from({ length: 35 }).map((_, i) => {
+                  const states: Record<number, string> = { 4: 'f', 5: 'f', 11: 'f', 12: 'now', 18: 'f', 19: 'f', 25: 'f', 26: 'f' };
+                  return <div key={i} className={`cell ${states[i] === 'now' ? 'is-now' : states[i] === 'f' ? 'is-filled' : ''}`} />;
+                })}
+              </div>
+              <div className="cal-event">
+                <span className="ev-dot" />
+                <div className="ev-info">
+                  <div className="ev-time" style={{ fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)' }}>11:15 · Hoy</div>
+                  <div className="ev-name">Camila Soto · Primera visita</div>
+                </div>
+                <span className="ev-pill">Hoy</span>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 3. Comunicación — wide */}
+          <Reveal delay={120} className="b b-chat">
+            <div className="b-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>
+              Comunicación con pacientes
+            </div>
+            <div className="b-title">Una bandeja, <span className="serif-italic">todos los canales</span>.</div>
+            <div className="b-body">Gestiona las conversaciones para una coordinación fluida con tus pacientes.</div>
+            <div className="b-viz">
+              <div className="chat-channels">
+                {([['WhatsApp', '#25D366'], ['Instagram', '#E1306C'], ['Messenger', '#0084FF'], ['Email', '#94A3B8']] as [string, string][]).map(([n, c]) => (
+                  <span key={n} className="chan-pill">
+                    <i style={{ background: c, boxShadow: `0 0 12px ${c}80` }} />
+                    {n}
+                  </span>
+                ))}
+              </div>
+              <div className="chat-thread">
+                <div className="msg msg-in">
+                  <span className="msg-ava">CS</span>
+                  <div className="msg-bubble">Hola doctora, ¿puedo cambiar mi hora a las 16:00?</div>
+                </div>
+                <div className="msg msg-out">
+                  <div className="msg-bubble">Sí, te confirmo el cambio. ¡Nos vemos!</div>
+                </div>
+                <div className="msg-typing"><span /><span /><span /></div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 4. Colaboración */}
+          <Reveal delay={160} className="b b-team">
+            <div className="b-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+              Colaboración de equipo
+            </div>
+            <div className="b-title">Tu equipo, sincronizado.</div>
+            <div className="b-body">Mejora la comunicación de tu equipo de manera eficiente.</div>
+            <div className="b-viz b-team-viz">
+              <div className="team-stack-lg">
+                {([['AM', '#FB923C'], ['RS', '#54C5C5'], ['JR', '#A7F3D0'], ['LP', '#93C5FD'], ['+8', null]] as [string, string | null][]).map(([a, c], i) => (
+                  <span key={i} className={`tav-lg ${!c ? 'tav-more' : ''}`} style={{ '--i': i, background: c ?? undefined } as React.CSSProperties}>{a}</span>
+                ))}
+              </div>
+              <div className="team-status">
+                <span className="now-pulse" />
+                <div>
+                  <div className="ts-h">11 profesionales activos</div>
+                  <div className="ts-s" style={{ fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)' }}>Última actividad · ahora</div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 5. Paneles */}
+          <Reveal delay={200} className="b b-panels">
+            <div className="b-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg>
+              Paneles personalizables
+            </div>
+            <div className="b-title">Tu espacio a tu medida.</div>
+            <div className="b-body">Adapta tu trabajo para destacar lo que más importa.</div>
+            <div className="b-viz b-panels-viz">
+              <span className="widget w-1">
+                <span className="w-bar" style={{ height: '60%' }} />
+                <span className="w-bar" style={{ height: '85%' }} />
+                <span className="w-bar" style={{ height: '40%' }} />
+                <span className="w-bar" style={{ height: '70%' }} />
+              </span>
+              <span className="widget w-2"><span className="w-circle" /></span>
+              <span className="widget w-3">
+                <span className="w-line" />
+                <span className="w-line w-line-2" />
+                <span className="w-line w-line-3" />
+              </span>
+              <span className="widget w-4">
+                <span className="w-num">98</span>
+                <span className="w-pct">%</span>
+              </span>
+              <span className="widget-cursor" />
+            </div>
+          </Reveal>
+
+          {/* 6. Seguridad — full width horizontal */}
+          <Reveal delay={240} className="b b-security">
+            <div className="b-sec-wide">
+              {/* Left: header + body */}
+              <div className="b-sec-left">
+                <div className="b-head">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                  Seguridad avanzada
+                </div>
+                <div className="b-title">Cifrado de <span className="serif-italic">extremo a extremo</span>.</div>
+                <div className="b-body" style={{ maxWidth: 280 }}>Cumplimiento con regulaciones médicas y protección total de datos de tus pacientes.</div>
+              </div>
+              {/* Center: shield visual */}
+              <div className="b-sec-shield-col">
+                <div className="sec-shield sec-shield-lg">
+                  <svg viewBox="0 0 100 100" fill="none">
+                    <path d="M50 8L82 20v28c0 20-14 34-32 38-18-4-32-18-32-38V20L50 8z" stroke="#54C5C5" strokeWidth="1.5" fill="rgba(84,197,197,0.06)" />
+                    <path d="M38 50l10 10 18-18" stroke="#54C5C5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span className="sec-ring" />
+                  <span className="sec-ring sec-ring-2" />
+                </div>
+              </div>
+              {/* Right: checks grid */}
+              <div className="b-sec-checks-grid">
+                {[
+                  { label: 'AES-256 end-to-end', desc: 'Cifrado militar en todos los datos' },
+                  { label: 'Ley 19.628 chilena', desc: 'Cumplimiento normativo nacional' },
+                  { label: 'Backups diarios', desc: 'Recuperación garantizada 24/7' },
+                  { label: 'Auditoría completa', desc: 'Log de todas las acciones del sistema' },
+                ].map((item) => (
+                  <div key={item.label} className="sec-check-card">
+                    <span className="sec-check-icon"><CheckIcon /></span>
+                    <div>
+                      <div className="sec-check-label">{item.label}</div>
+                      <div className="sec-check-desc">{item.desc}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
         </div>
       </div>
     </section>

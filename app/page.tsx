@@ -3,15 +3,15 @@
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/sections/Navbar';
 import Hero from '@/components/sections/Hero';
+import GSAPScrollEffects from '@/components/sections/GSAPScrollEffects';
 import LogoMarquee from '@/components/sections/LogoMarquee';
-import Features from '@/components/sections/Features';
 import SectionDivider from '@/components/sections/SectionDivider';
-
 // Lazy-load below-the-fold sections
+const FeatureNodes = dynamic(() => import('@/components/sections/FeatureNodes'));
+const StorySection = dynamic(() => import('@/components/sections/StorySection'));
 const Benefits = dynamic(() => import('@/components/sections/Benefits'));
-//const VideoMarquee = dynamic(() => import('@/components/sections/VideoMarquee'));
 const Stats = dynamic(() => import('@/components/sections/Stats'));
-const HowToUse = dynamic(() => import('@/components/sections/HowToUse'));
+const ZensyaHelix = dynamic(() => import('@/components/sections/ZensyaHelix'));
 const ModuleTabs = dynamic(() => import('@/components/sections/ModuleTabs'));
 const PlatformIntegrations = dynamic(() => import('@/components/sections/PlatformIntegrations'));
 const Pricing = dynamic(() => import('@/components/sections/Pricing'));
@@ -24,16 +24,19 @@ const Footer = dynamic(() => import('@/components/sections/Footer'));
 export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-transparent text-slate-950">
+      <GSAPScrollEffects />
       <Navbar />
       <Hero />
+      {/* Wrapper that slides over the pinned hero */}
+      <div className="relative z-10 bg-background">
       <SectionDivider />
-      <LogoMarquee />
-      <Features />
+      <FeatureNodes />
+      <StorySection />
       <SectionDivider />
       <Benefits />
-      {/*<VideoMarquee />*/}
       <Stats />
-      <HowToUse />
+      <LogoMarquee />
+      <ZensyaHelix />
       <ModuleTabs />
       <PlatformIntegrations />
       <SectionDivider />
@@ -43,6 +46,7 @@ export default function Home() {
       <FAQ />
       <CTABanner />
       <Footer />
+      </div>
     </main>
   );
 }

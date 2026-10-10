@@ -1,165 +1,293 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Star, Quote } from 'lucide-react';
+import { useEffect, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import ScrollReveal from './ScrollReveal';
+import { useHeroTheme } from '@/lib/hero-theme';
 
-const mainTestimonial = {
-  name: 'Dr. Carlos Mendoza',
-  role: 'Director Clinica San Rafael',
-  content:
-    'Zensya ha transformado completamente la forma en que gestionamos nuestra clínica. La eficiencia ha aumentado un 300% y nuestros pacientes estan mas satisfechos que nunca.',
-  rating: 5,
-  image: 'https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg',
-};
-
-const testimonials = [
-  {
-    name: 'Dra. Maria Gonzalez',
-    role: 'Pediatra',
-    content: 'La mejor inversion que hemos hecho. Super intuitivo y potente.',
-    rating: 5,
-  },
-  {
-    name: 'Dr. Roberto Silva',
-    role: 'Cirujano',
-    content: 'El soporte tecnico es excepcional. Responden en minutos.',
-    rating: 5,
-  },
-  {
-    name: 'Dra. Ana Martinez',
-    role: 'Dermatologa',
-    content: 'Ahorramos 10 horas semanales en tareas administrativas.',
-    rating: 5,
-  },
-  {
-    name: 'Dr. Felipe Hernandez',
-    role: 'Odontologo',
-    content: 'Increible como ha mejorado la eficiencia de nuestra clínica.',
-    rating: 5,
-  },
-  {
-    name: 'Dra. Patricia Morales',
-    role: 'Neurocirujana',
-    content: 'Definitivamente la mejor solucion para clinicas modernas.',
-    rating: 5,
-  },
-  {
-    name: 'Dr. Juan Romero',
-    role: 'Cardiologo',
-    content: 'La implementacion fue rapida y sin complicaciones. Excelente!',
-    rating: 5,
-  },
-];
-
-function TestimonialCard({ testimonial }: { testimonial: typeof testimonials[number] }) {
+function StarIcon() {
   return (
-    <div className="w-80 flex-shrink-0 rounded-2xl border border-[#E8F0F4] bg-white p-6">
-      <div className="mb-3 flex gap-1">
-        {[...Array(testimonial.rating)].map((_, i) => (
-          <Star key={i} className="h-4 w-4 fill-[#00BFB3] text-[#00BFB3]" />
-        ))}
-      </div>
-      <p className="mb-4 text-sm leading-relaxed text-[#0A1F2E]/80">
-        &ldquo;{testimonial.content}&rdquo;
-      </p>
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#00BFB3] to-[#0A1F2E] text-xs font-bold text-white">
-          {testimonial.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
-        </div>
-        <div>
-          <div className="text-sm font-semibold text-[#0A1F2E]">{testimonial.name}</div>
-          <div className="text-xs text-[#4A6572]">{testimonial.role}</div>
-        </div>
-      </div>
-    </div>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.5">
+      <path d="M12 2l3 7 7 .6-5.3 4.6L18 21l-6-3.6L6 21l1.3-6.8L2 9.6 9 9z" />
+    </svg>
   );
 }
 
+const testimonials = [
+  {
+    id: 0,
+    initials: 'CM',
+    name: 'Dr. Carlos Mendoza',
+    role: 'Director, Clínica San Rafael',
+    stars: 5,
+    quote: 'Zensya cambió la forma en que operamos. La eficiencia subió 300% y los pacientes están más satisfechos que nunca. La mejor inversión tecnológica que hemos hecho.',
+    color: '#54C5C5',
+  },
+  {
+    id: 1,
+    initials: 'IL',
+    name: 'Dra. Isabel Lagos',
+    role: 'Directora, Centro Médico Norte',
+    stars: 5,
+    quote: 'Desde que implementamos Zensya, redujimos los tiempos de espera a la mitad. El equipo lo adoptó sin fricción desde el primer día.',
+    color: '#7FD8D8',
+  },
+  {
+    id: 2,
+    initials: 'RF',
+    name: 'Roberto Fuentes',
+    role: 'CEO, MedGroup Chile',
+    stars: 5,
+    quote: 'La IA de Zensya detectó patrones que nunca hubiéramos visto manualmente. Aumentamos la ocupación de agenda en un 40% en el primer mes.',
+    color: '#54C5C5',
+  },
+  {
+    id: 3,
+    initials: 'HW',
+    name: 'Henry Williams',
+    role: 'Ops Manager, MediCenter',
+    stars: 5,
+    quote: 'Las funciones son potentes y fáciles de usar. Crecimos más rápido con esta solución de lo que esperábamos.',
+    color: '#7FD8D8',
+  },
+  {
+    id: 4,
+    initials: 'GJ',
+    name: 'Grace Johnson',
+    role: 'VP Operations, Vectra Health',
+    stars: 5,
+    quote: 'Su enfoque innovador agilizó nuestros procesos y aumentó la eficiencia operativa de forma notable. Súper recomendado.',
+    color: '#54C5C5',
+  },
+  {
+    id: 5,
+    initials: 'JT',
+    name: 'James Thompson',
+    role: 'Director, Realty Health',
+    stars: 5,
+    quote: 'Servicio impecable de principio a fin. Entregaron exactamente lo que necesitábamos y el soporte post-implementación es excelente.',
+    color: '#7FD8D8',
+  },
+];
+
 export default function Testimonials() {
-  const row1 = [...testimonials, ...testimonials];
-  const row2 = [...testimonials.slice(3), ...testimonials.slice(0, 3), ...testimonials.slice(3), ...testimonials.slice(0, 3)];
+  const { heroTheme } = useHeroTheme();
+  const dark = heroTheme === 'dark';
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  const next = useCallback(() => {
+    setActiveIdx((i) => (i + 1) % testimonials.length);
+  }, []);
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const id = setInterval(next, 9000);
+    return () => clearInterval(id);
+  }, [autoplay, next]);
+
+  const featured = testimonials[activeIdx];
+
+  // Right panel bg
+  const rightBg = dark ? '#0B2030' : '#F7FBFD';
+  const cardBg = (isActive: boolean) =>
+    dark
+      ? isActive ? 'rgba(84,197,197,0.10)' : 'rgba(255,255,255,0.04)'
+      : isActive ? 'white' : 'rgba(255,255,255,0.7)';
+  const cardBorder = (isActive: boolean) =>
+    isActive ? 'rgba(84,197,197,0.50)' : dark ? 'rgba(255,255,255,0.09)' : 'rgba(203,216,222,0.6)';
+  const cardNameColor = dark ? '#E8F4FB' : '#0A1F2E';
+  const cardRoleColor = dark ? 'rgba(255,255,255,0.35)' : '#8DA4B0';
+  const cardQuoteColor = dark ? 'rgba(255,255,255,0.50)' : '#4A6572';
 
   return (
-    <section className="section-gradient-soft py-24">
+    <section
+      className="sec"
+      id="testimonios"
+      style={{ overflow: 'hidden' }}
+      onMouseEnter={() => setAutoplay(false)}
+      onMouseLeave={() => setAutoplay(true)}
+    >
       <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-14 text-center"
-        >
-          <span className="mb-4 inline-block rounded-full border border-[#CBD8DE]/60 bg-white/80 px-4 py-1.5 text-sm font-medium text-[#4A6572]">
-            Testimonios
-          </span>
-          <h2 className="mb-4 text-4xl font-bold tracking-tight text-[#0A1F2E] md:text-5xl">
-            Lo que dicen nuestros clientes
-          </h2>
-          <p className="text-lg text-[#4A6572]">Mas de 1,000 clinicas confian en Zensya</p>
-        </motion.div>
-
-        {/* Main testimonial */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mx-auto mb-16 max-w-3xl"
-        >
-          <div className="card-3d group">
-            <div className="p-8 md:p-10">
-              <div className="mb-6 flex items-center justify-between">
-                <div className="flex gap-1">
-                  {[...Array(mainTestimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-[#00BFB3] text-[#00BFB3]" />
-                  ))}
-                </div>
-                <Quote className="h-8 w-8 text-[#00BFB3]/20" />
-              </div>
-              <p className="mb-8 text-xl leading-relaxed text-[#0A1F2E]/80 md:text-2xl">
-                &ldquo;{mainTestimonial.content}&rdquo;
-              </p>
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-14 overflow-hidden rounded-full bg-gradient-to-br from-[#00BFB3] to-[#0A1F2E] p-[2px]">
-                  <img
-                    src={mainTestimonial.image}
-                    alt={mainTestimonial.name}
-                    className="h-full w-full rounded-full object-cover"
-                  />
-                </div>
-                <div>
-                  <div className="text-base font-semibold text-[#0A1F2E]">{mainTestimonial.name}</div>
-                  <div className="text-sm text-[#4A6572]">{mainTestimonial.role}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Double marquee rows */}
-        <div className="space-y-6">
-          {/* Row 1: left to right */}
-          <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F5FAFD] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#F5FAFD] to-transparent" />
-            <div className="testimonial-row testimonial-row-ltr">
-              {row1.map((t, i) => (
-                <TestimonialCard key={`r1-${i}`} testimonial={t} />
-              ))}
-            </div>
-          </div>
-
-          {/* Row 2: right to left */}
-          <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#F5FAFD] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#F5FAFD] to-transparent" />
-            <div className="testimonial-row testimonial-row-rtl">
-              {row2.map((t, i) => (
-                <TestimonialCard key={`r2-${i}`} testimonial={t} />
-              ))}
-            </div>
-          </div>
+        {/* Header */}
+        <div className="sec-head">
+          <ScrollReveal>
+            <div className="eyebrow"><span className="dot" />Testimonios</div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.08}>
+            <h2 className="sec-title">
+              Lo que dicen <em className="serif-italic">nuestros clientes</em>.
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.16}>
+            <p className="sec-intro">Más de 1.200 clínicas en LATAM confían en Zensya cada día.</p>
+          </ScrollReveal>
         </div>
+
+        {/* ── Featured panel (shared between mobile + desktop) ── */}
+        {(() => {
+          const featuredPanel = (isFullRound: boolean) => (
+            <div
+              style={{
+                background: 'linear-gradient(140deg, #0A1F2E 0%, #071B2E 100%)',
+                padding: isMobile ? '36px 28px' : '52px 48px',
+                borderRadius: isMobile ? (isFullRound ? 20 : '20px 20px 0 0') : 0,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                position: 'relative',
+                minHeight: isMobile ? 320 : undefined,
+                ...(isMobile ? {} : {
+                  position: 'absolute' as const,
+                  inset: '0 0 0 0',
+                  clipPath: 'polygon(0 0, 52% 0, 65% 100%, 0 100%)',
+                  zIndex: 1,
+                }),
+              }}
+            >
+              {/* Teal glow */}
+              <div style={{ position: 'absolute', top: -60, left: -60, width: 240, height: 240, background: 'radial-gradient(circle, rgba(84,197,197,0.12) 0%, transparent 65%)', pointerEvents: 'none' }} />
+
+              {/* Stars */}
+              <div style={{ display: 'flex', gap: 4, color: '#54C5C5', marginBottom: 24 }}>
+                {Array.from({ length: featured.stars }).map((_, i) => <StarIcon key={i} />)}
+              </div>
+
+              {/* Quote */}
+              <AnimatePresence mode="wait">
+                <motion.blockquote
+                  key={featured.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.45, ease: 'easeOut' }}
+                  style={{ flex: 1, fontSize: isMobile ? 17 : 20, fontWeight: 500, color: '#E8F4FB', lineHeight: 1.62, letterSpacing: '-0.01em', marginBottom: 36, quotes: 'none', fontStyle: 'normal' }}
+                >
+                  &ldquo;{featured.quote}&rdquo;
+                </motion.blockquote>
+              </AnimatePresence>
+
+              {/* Author */}
+              <AnimatePresence mode="wait">
+                <motion.div key={`author-${featured.id}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <div style={{ width: 44, height: 44, borderRadius: '50%', background: `${featured.color}22`, border: `2px solid ${featured.color}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: featured.color, flexShrink: 0 }}>
+                    {featured.initials}
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: '#E8F4FB' }}>{featured.name}</div>
+                    <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.45)', marginTop: 2 }}>{featured.role}</div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Progress dots */}
+              <div style={{ display: 'flex', gap: 8, marginTop: 28 }}>
+                {testimonials.map((_, i) => (
+                  <button key={i} onClick={() => { setActiveIdx(i); setAutoplay(false); }} style={{ width: i === activeIdx ? 24 : 6, height: 6, borderRadius: 999, background: i === activeIdx ? '#54C5C5' : 'rgba(255,255,255,0.2)', border: 'none', cursor: 'pointer', transition: 'width 0.3s ease, background 0.3s ease', padding: 0 }} />
+                ))}
+              </div>
+            </div>
+          );
+
+          const tickerPanel = (
+            <div
+              className="testimonials-ticker-wrap"
+              style={{
+                overflow: 'hidden',
+                background: rightBg,
+                padding: isMobile ? '16px' : undefined,
+                ...(isMobile ? { borderRadius: '0 0 20px 20px', maxHeight: 220 } : {
+                  position: 'absolute' as const,
+                  top: 0,
+                  right: 0,
+                  bottom: 0,
+                  width: '50%',
+                  padding: '20px 20px 20px 8px',
+                }),
+              }}
+            >
+              <div
+                className="testimonial-ticker"
+                style={{
+                  display: 'flex',
+                  flexDirection: isMobile ? 'row' : 'column',
+                  gap: 12,
+                  animation: isMobile
+                    ? 'testimonial-scroll 28s linear infinite'
+                    : 'testimonials-scroll-up 26s linear infinite',
+                  width: isMobile ? 'max-content' : undefined,
+                }}
+              >
+                {[...testimonials, ...testimonials].map((t, i) => {
+                  const idx = i % testimonials.length;
+                  const isActive = idx === activeIdx;
+                  return (
+                    <button
+                      key={i}
+                      onClick={() => { setActiveIdx(idx); setAutoplay(false); }}
+                      style={{
+                        background: cardBg(isActive),
+                        border: `1.5px solid ${cardBorder(isActive)}`,
+                        borderRadius: 14,
+                        padding: '14px 16px',
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        transition: 'all 0.2s ease',
+                        boxShadow: isActive ? '0 4px 20px rgba(84,197,197,0.12)' : dark ? 'none' : '0 1px 4px rgba(10,31,46,0.04)',
+                        transform: isActive ? 'translateY(-1px)' : 'none',
+                        flexShrink: 0,
+                        ...(isMobile ? { width: 200 } : {}),
+                      }}
+                    >
+                      <div style={{ display: 'flex', gap: 2, color: '#54C5C5', marginBottom: 8 }}>
+                        {Array.from({ length: 5 }).map((_, j) => <StarIcon key={j} />)}
+                      </div>
+                      <p style={{ fontSize: 11.5, color: cardQuoteColor, lineHeight: 1.55, marginBottom: 10, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                        {t.quote}
+                      </p>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <div style={{ width: 26, height: 26, borderRadius: '50%', background: `${t.color}18`, border: `1.5px solid ${t.color}44`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 700, color: t.color, flexShrink: 0 }}>
+                          {t.initials}
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: cardNameColor }}>{t.name}</div>
+                          <div style={{ fontSize: 10, color: cardRoleColor }}>{t.role.split(',')[0]}</div>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+
+          if (isMobile) {
+            return (
+              <div style={{ borderRadius: 20, overflow: 'hidden', boxShadow: dark ? '0 24px 72px rgba(0,0,0,0.40)' : '0 24px 72px rgba(10,31,46,0.08)' }}>
+                {featuredPanel(false)}
+                {tickerPanel}
+              </div>
+            );
+          }
+
+          return (
+            <div style={{ position: 'relative', minHeight: 480, borderRadius: 28, overflow: 'hidden', boxShadow: dark ? '0 24px 72px rgba(0,0,0,0.40)' : '0 24px 72px rgba(10,31,46,0.08)' }}>
+              {/* Light background base */}
+              <div style={{ position: 'absolute', inset: 0, background: rightBg }} />
+              {tickerPanel}
+              {featuredPanel(false)}
+            </div>
+          );
+        })()}
       </div>
     </section>
   );
