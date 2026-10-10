@@ -923,6 +923,14 @@ html {
 }
 
 /* ── Testimonial Marquee rows ── */
+.testimonial-diagonal-row {
+  padding-block: 0.25rem;
+}
+
+.testimonial-diagonal-row-offset {
+  transform: translateX(-5rem);
+}
+
 .testimonial-row {
   display: flex;
   gap: 1.5rem;
@@ -939,6 +947,37 @@ html {
 
 .testimonial-row:hover {
   animation-play-state: paused;
+}
+
+@media (min-width: 1024px) {
+  .testimonials-split-layout {
+    position: relative;
+  }
+
+  .testimonials-split-layout::before {
+    content: '';
+    position: absolute;
+    left: calc(46% + 0.35rem);
+    top: 5%;
+    bottom: 5%;
+    z-index: 5;
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0.96) 18%,
+      rgba(0, 191, 179, 0.42) 50%,
+      rgba(255, 255, 255, 0.96) 82%,
+      rgba(255, 255, 255, 0)
+    );
+    box-shadow:
+      0 0 22px rgba(255, 255, 255, 0.8),
+      0 0 28px rgba(0, 191, 179, 0.16);
+    transform: rotate(8deg);
+    transform-origin: center;
+    pointer-events: none;
+  }
 }
 
 @keyframes testimonial-scroll {
