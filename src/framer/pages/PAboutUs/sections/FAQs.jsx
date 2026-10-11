@@ -1,0 +1,182 @@
+// PAboutUs · sección 7: FAQs (generado desde el HTML de Framer)
+export default function FAQs() {
+  return (
+    <section className={"framer-1f7npkg"} data-framer-name={"FAQs"}>
+      <div className={"framer-117lrmp"} data-framer-name={"Details"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0},\"approx\":true}"}>
+        <div className={"framer-1vjgthg"}>
+          <div className={"framer-6dogc8"}>
+            <div className={"framer-1e00yyo"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}} data-fx-inview={"{\"text\":true,\"trigger\":\"inview\",\"initial\":{\"opacity\":0,\"y\":10,\"blur\":5},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":1,\"delay\":0.2},\"stagger\":0.1}"}>
+              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}}>
+                <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
+                  {"Preguntas"}
+                </span>
+                {" "}
+                <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
+                  {"frecuentes"}
+                </span>
+              </h5>
+            </div>
+          </div>
+          <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
+            <div className={"framer-g06ur9"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+              <h2 className={"framer-text framer-styles-preset-8oj8ud"} data-styles-preset={"RpoCE1n0w"} style={{"--framer-text-alignment":"left"}}>
+                <span style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
+                  {"Las preguntas que"}
+                  {" "}
+                  <br className={"framer-text"} />
+                  {"más nos hacen"}
+                </span>
+              </h2>
+            </div>
+          </div>
+          <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
+            <div className={"framer-g06ur9"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+              <h2 style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"32px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"120%","--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
+                {"Las preguntas que"}
+                {" "}
+                <br className={"framer-text"} />
+                {"más nos hacen"}
+              </h2>
+            </div>
+          </div>
+          <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
+            <div className={"framer-g06ur9"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+              <h2 style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"36px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"126%","--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
+                {"Las preguntas que"}
+                {" "}
+                <br className={"framer-text"} />
+                {"más nos hacen"}
+              </h2>
+            </div>
+          </div>
+          <div className={"framer-tc8r6u"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+            <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
+              {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+            </h4>
+          </div>
+        </div>
+        <div data-framer-component-type={"SVG"} data-framer-name={"Frame"} parentsize={"0"} _constraints={"[object Object]"} rotation={"0"} shadows className={"framer-l9dhdb"} aria-hidden={"true"} style={{"imageRendering":"pixelated","flexShrink":"0"}}>
+          <div className={"svgContainer"} style={{"width":"100%","height":"100%","aspectRatio":"inherit"}}>
+            <svg style={{"width":"100%","height":"100%"}}>
+              <use href={"#svg9759184591"} />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div className={"framer-1709lfk"} data-framer-name={"All FAQs"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0},\"approx\":true}"}>
+        <div className={"ssr-variant"}>
+          <div className={"framer-1d9uy7d-container"} data-framer-name={"1"} name={"1"}>
+            <div name={"1"} className={"framer-KaEZM framer-0hgPJ framer-jZ0Z2 framer-19vgngx framer-v-19vgngx"} data-border={"true"} data-framer-name={"Desktop"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"0px","--border-right-width":"0px","--border-style":"solid","--border-top-width":"0px","width":"100%"}}>
+              <div className={"framer-1dg8vik"}>
+                <div className={"framer-1m3dned"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-a0htzi":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
+                  <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-a0htzi, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
+                    {"¿Puedo gestionar la agenda y los recordatorios de citas?"}
+                  </h3>
+                </div>
+                <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
+                  <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
+                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  </h5>
+                </div>
+              </div>
+              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                <div className={"framer-1crpi32-container"}>
+                  <div style={{"display":"contents"}}>
+                    <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                      <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
+                      <polyline points={"7 7 17 7 17 17"} />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={"ssr-variant"}>
+          <div className={"framer-1d1gcqi-container"} data-framer-name={"2"} name={"2"}>
+            <div name={"2"} className={"framer-KaEZM framer-0hgPJ framer-jZ0Z2 framer-19vgngx framer-v-19vgngx"} data-border={"true"} data-framer-name={"Desktop"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"0px","--border-right-width":"0px","--border-style":"solid","--border-top-width":"0px","width":"100%"}}>
+              <div className={"framer-1dg8vik"}>
+                <div className={"framer-1m3dned"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-a0htzi":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
+                  <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-a0htzi, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
+                    {"¿En qué se diferencia esta plataforma de otras?"}
+                  </h3>
+                </div>
+                <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
+                  <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
+                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  </h5>
+                </div>
+              </div>
+              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                <div className={"framer-1crpi32-container"}>
+                  <div style={{"display":"contents"}}>
+                    <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                      <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
+                      <polyline points={"7 7 17 7 17 17"} />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={"ssr-variant"}>
+          <div className={"framer-iidpw6-container"} data-framer-name={"3"} name={"3"}>
+            <div name={"3"} className={"framer-KaEZM framer-0hgPJ framer-jZ0Z2 framer-19vgngx framer-v-19vgngx"} data-border={"true"} data-framer-name={"Desktop"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"0px","--border-right-width":"0px","--border-style":"solid","--border-top-width":"0px","width":"100%"}}>
+              <div className={"framer-1dg8vik"}>
+                <div className={"framer-1m3dned"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-a0htzi":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
+                  <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-a0htzi, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
+                    {"¿Qué tipo de soporte y mantenimiento ofrecen?"}
+                  </h3>
+                </div>
+                <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
+                  <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
+                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  </h5>
+                </div>
+              </div>
+              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                <div className={"framer-1crpi32-container"}>
+                  <div style={{"display":"contents"}}>
+                    <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                      <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
+                      <polyline points={"7 7 17 7 17 17"} />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={"ssr-variant"}>
+          <div className={"framer-ng6whm-container"} data-framer-name={"4"} name={"4"}>
+            <div name={"4"} className={"framer-KaEZM framer-0hgPJ framer-jZ0Z2 framer-19vgngx framer-v-19vgngx"} data-border={"true"} data-framer-name={"Desktop"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"0px","--border-right-width":"0px","--border-style":"solid","--border-top-width":"0px","width":"100%"}}>
+              <div className={"framer-1dg8vik"}>
+                <div className={"framer-1m3dned"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-a0htzi":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
+                  <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-a0htzi, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
+                    {"¿Están seguros los datos de mis pacientes en una plataforma médica?"}
+                  </h3>
+                </div>
+                <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
+                  <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
+                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  </h5>
+                </div>
+              </div>
+              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                <div className={"framer-1crpi32-container"}>
+                  <div style={{"display":"contents"}}>
+                    <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                      <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
+                      <polyline points={"7 7 17 7 17 17"} />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

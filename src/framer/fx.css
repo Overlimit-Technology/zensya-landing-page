@@ -1,0 +1,352 @@
+/* Interacciones medidas en el sitio publicado de Framer.
+   --fx-roll: spring stiffness 280 · damping 58 · mass 0.5 (ajustada a la curva real del hover). */
+.fx-root {
+  --fx-roll-ease: linear(0.0000, 0.0989, 0.2182, 0.3244, 0.4148, 0.4944, 0.5621, 0.6216, 0.6722, 0.7168, 0.7547, 0.7881, 0.8164, 0.8414, 0.8626, 0.8813, 0.8972, 0.9112, 0.9230, 0.9335, 0.9424, 0.9502, 0.9569, 0.9628, 0.9677, 0.9721, 0.9759, 0.9791, 0.9819, 0.9843, 0.9865, 0.9883, 0.9899, 0.9912, 0.9924, 0.9934, 0.9943, 0.9951, 0.9958, 0.9963, 0.9968, 0.9972, 0.9976, 0.9979, 0.9982, 0.9985, 0.9987, 0.9988, 1);
+  --fx-roll-dur: 1.379s;
+  --fx-accent: #00bfb3;
+  --fx-accent-hover-dark: rgb(7, 33, 25); /* fondo oscuro teñido del acento (12% acento sobre #080B04) */
+  background: var(--fx-bg);
+}
+
+/* Botones: "text roll". El stack de 24px con gap 10px pasa a justify-content:flex-end en hover → sube 34px. */
+.fx-root .framer-kW5Rt .framer-9c8jcg > * {
+  transition: transform var(--fx-roll-dur) var(--fx-roll-ease);
+}
+.fx-root .framer-kW5Rt:hover .framer-9c8jcg > * {
+  transform: translateY(-34px);
+}
+
+/* Tarjetas de planes (framer-0nCcl): en hover el fondo pasa a acento sólido, títulos #080B04,
+   textos rgb(36,37,40). El token "Primary" se vuelve #080B04 dentro de la tarjeta, así que
+   los checks y el botón Join Now pasan a oscuro; el texto del botón queda en #FCFCFC. */
+.fx-root .framer-0nCcl.framer-1tecbwk {
+  transition: background-color var(--fx-roll-dur) var(--fx-roll-ease);
+}
+.fx-root .framer-0nCcl.framer-1tecbwk .framer-text,
+.fx-root .framer-0nCcl.framer-1tecbwk .framer-kW5Rt {
+  transition: color var(--fx-roll-dur) var(--fx-roll-ease), background-color var(--fx-roll-dur) var(--fx-roll-ease);
+}
+.fx-root .framer-0nCcl.framer-1tecbwk:hover {
+  --token-318c3ccc-c249-43ba-8829-509ddde7fe2a: rgb(8, 11, 4);
+  background-color: var(--fx-accent) !important;
+  background-image: none !important;
+}
+.fx-root .framer-0nCcl.framer-1tecbwk:hover .framer-text { --framer-text-color: rgb(8, 11, 4) !important; }
+.fx-root .framer-0nCcl.framer-1tecbwk:hover h5.framer-text,
+.fx-root .framer-0nCcl.framer-1tecbwk:hover h4.framer-text { --framer-text-color: rgb(36, 37, 40) !important; }
+.fx-root .framer-0nCcl.framer-1tecbwk:hover .framer-kW5Rt .framer-text { --framer-text-color: rgb(252, 252, 252) !important; }
+.fx-root .framer-0nCcl.framer-1tecbwk .framer-kW5Rt:hover .framer-9c8jcg > * { transform: none; }
+
+/* FAQs: al pasar sobre la fila, el botón circular se rellena de acento y la flecha pasa a #080B04. */
+.fx-root .framer-KaEZM .framer-17kq2bv {
+  transition: background-color var(--fx-roll-dur) var(--fx-roll-ease);
+}
+.fx-root .framer-KaEZM .framer-17kq2bv svg {
+  transition: stroke var(--fx-roll-dur) var(--fx-roll-ease);
+}
+.fx-root .framer-KaEZM:hover .framer-17kq2bv { background-color: var(--fx-accent) !important; }
+.fx-root .framer-KaEZM:hover .framer-17kq2bv svg { stroke: rgb(8, 11, 4); }
+
+/* El link de Framer queda fuera. */
+.fx-root .__framer-badge { display: none !important; }
+
+/* ---- Ajustes pedidos ---- */
+
+/* Botones circulares con flecha (Icon-Button): borde y flecha en acento; en hover se rellenan de acento
+   y la flecha pasa a #080B04. El text roll del componente cambia la flecha 1 por la 2 al pasar el mouse. */
+.fx-root .framer-kW5Rt:has(.framer-1f3xa2b-container) {
+  background-color: transparent !important;
+  --border-color: var(--fx-accent) !important;
+  --border-top-width: 1px !important; --border-right-width: 1px !important;
+  --border-bottom-width: 1px !important; --border-left-width: 1px !important;
+  --border-style: solid !important;
+  box-shadow: inset 0 0 0 1px var(--fx-accent) !important; /* borde visible en todas las variantes */
+  border-radius: 999px;
+  transition: background-color var(--fx-roll-dur) var(--fx-roll-ease);
+}
+.fx-root .framer-kW5Rt:has(.framer-1f3xa2b-container) svg {
+  stroke: var(--fx-accent) !important;
+  transition: stroke var(--fx-roll-dur) var(--fx-roll-ease);
+}
+.fx-root .framer-kW5Rt:has(.framer-1f3xa2b-container):hover { background-color: var(--fx-accent) !important; }
+.fx-root .framer-kW5Rt:has(.framer-1f3xa2b-container):hover svg { stroke: rgb(8, 11, 4) !important; }
+
+/* Flechas de las FAQ y de las tarjetas de empleo: en acento por defecto. */
+.fx-root .framer-1crpi32-container svg,
+.fx-root .framer-10wl82f-container svg { stroke: var(--fx-accent) !important; }
+.fx-root .framer-KaEZM .framer-17kq2bv { --border-color: var(--fx-accent) !important; }
+.fx-root .framer-KaEZM:hover .framer-17kq2bv svg { stroke: rgb(8, 11, 4) !important; }
+
+/* Tabla de los mockups (Doctors / Employees): la dirección se corta con "…" en vez de pisar el estado. */
+.fx-root .framer-wvgoi9, .fx-root .framer-feeber, .fx-root .framer-16x9zhn, .fx-root .framer-3r3w1m {
+  max-width: 86% !important; overflow: hidden !important;
+}
+.fx-root .framer-wvgoi9 .framer-text, .fx-root .framer-feeber .framer-text,
+.fx-root .framer-16x9zhn .framer-text, .fx-root .framer-3r3w1m .framer-text {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important;
+}
+
+/* Mockups de Key Features: el contenido (ej. el calendario) queda dentro de su caja. */
+.fx-root .framer-17keqha, .fx-root .framer-16a7i84, .fx-root .framer-1a06x6w, .fx-root .framer-krkt56 {
+  overflow: hidden !important;
+}
+
+/* ======================= TEMAS =======================
+   Claro por defecto; oscuro cuando <html data-theme="dark">. El diseño de Framer usa 6 tokens:
+   a0b3 fondo/tinta · 6bcf texto · 0c0c texto secundario · ddeb bordes · 0794/8dcc superficie · 318c acento. */
+html[data-theme="dark"] { background: rgb(8, 11, 4); }
+html:not([data-theme="dark"]) { background: #f4f7f9; }
+.fx-root {
+  --fx-bg: rgb(8, 11, 4); --fx-text: #ffffff; --fx-muted: #c8c8c8; --fx-line: #3a3b3f;
+  --fx-glass: 54, 54, 54; --fx-glass-a: 1; --fx-ink-rgb: 255, 255, 255; --fx-bg-rgb: 8, 11, 4;
+}
+html:not([data-theme="dark"]) .fx-root.fx-root {
+  --fx-bg: #f4f7f9; --fx-text: #0d1b2a; --fx-muted: #4a5c6d; --fx-line: #dce3e8;
+  --fx-glass: 255, 255, 255; --fx-glass-a: 1; --fx-ink-rgb: 13, 27, 42; --fx-bg-rgb: 255, 255, 255;
+  --token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b: #f4f7f9;
+  --token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9: #0d1b2a;
+  --token-0c0c9bfa-a5d4-4782-a622-f7af259939fe: #4a5c6d;
+  --token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2: #dce3e8;
+  --token-0794d590-7937-4cbd-8cb2-4a9c338c1858: #e8edf1;
+  --token-8dccd74e-b3c6-4202-b0f4-4eb52c17a5b8: #e8edf1;
+}
+/* Tinta sobre el acento: en claro los botones celestes llevan texto azul marino, los botones oscuros
+   pasan a azul marino con texto blanco, y el bloque CTA (fondo celeste) usa tinta azul marino. */
+html:not([data-theme="dark"]) .fx-root .framer-kW5Rt {
+  --token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b: #0d1b2a;
+  --token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9: #ffffff;
+  --fx-ink-rgb: 255, 255, 255;
+}
+html:not([data-theme="dark"]) .fx-root .framer-bbppvm {
+  --token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b: #0d1b2a;
+}
+/* Tarjetas glass en claro: blancas con sombra suave para separarlas del fondo. */
+html:not([data-theme="dark"]) .fx-root [style*="--fx-glass"]:not(.framer-kW5Rt) {
+  box-shadow: 0 1px 2px rgba(13, 27, 42, 0.04), 0 10px 30px rgba(13, 27, 42, 0.06);
+}
+/* El acento oscuro sobre fondo claro necesita más contraste en textos pequeños. */
+html:not([data-theme="dark"]) .fx-root { --fx-accent-text: #007f79; }
+
+/* Botón de tema en la navbar */
+.fx-theme-toggle {
+  width: 56px; height: 56px; flex: none; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, #fff);
+  border: 1px solid var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, #3a3b3f);
+  transition: border-color 0.2s cubic-bezier(0.27, 0, 0.51, 1), color 0.2s cubic-bezier(0.27, 0, 0.51, 1);
+}
+.fx-theme-toggle:hover { border-color: var(--fx-accent); color: var(--fx-accent); }
+.fx-theme-toggle.is-floating { position: absolute; z-index: 2; }
+
+/* ======================= INTEGRACIONES ======================= */
+.fx-root .fx-int {
+  order: 0; position: relative; width: 100%; display: flex; flex-direction: column; align-items: center;
+  gap: 64px; padding: 80px 100px; overflow: hidden; box-sizing: border-box;
+}
+.fx-int-head { width: 100%; display: flex; align-items: center; gap: 48px; }
+.fx-int-head-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.fx-int-tag {
+  display: inline-flex; padding: 6px 12px; border-radius: 40px;
+  background-color: rgba(0, 191, 179, 0.1);
+  background-image: linear-gradient(90deg, rgba(0, 191, 179, 0.30) 0%, rgba(0, 191, 179, 0.08) 100%);
+}
+.fx-int-tag p { margin: 0; font-family: "Syne", sans-serif; font-size: 16px; line-height: 24px; color: var(--fx-accent); }
+.fx-int-title { margin: 0; font-family: "Syne", sans-serif; font-weight: 700; font-size: 48px; line-height: 60.48px; letter-spacing: -2px; color: var(--fx-text); }
+.fx-int-sub { margin: 0; font-family: "Syne", sans-serif; font-weight: 500; font-size: 18px; line-height: 27.9px; color: var(--fx-muted); }
+.fx-int-spark { flex: none; }
+.fx-int-grid { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.fx-int-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  min-height: 168px; padding: 32px 16px; border-radius: 24px; text-decoration: none; box-sizing: border-box;
+  border: 1px solid var(--fx-line);
+  background-image: linear-gradient(135deg, rgba(var(--fx-glass), 0) 0%, rgba(var(--fx-glass), 0.45) 100%);
+  backdrop-filter: blur(20px);
+  transition: transform var(--fx-roll-dur) var(--fx-roll-ease), border-color 0.2s cubic-bezier(0.27, 0, 0.51, 1);
+}
+html:not([data-theme="dark"]) .fx-int-card { background-color: #fff; box-shadow: 0 1px 2px rgba(13, 27, 42, 0.04), 0 10px 30px rgba(13, 27, 42, 0.06); }
+.fx-int-card:hover { transform: translateY(-4px); border-color: var(--fx-accent); }
+.fx-int-icon { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; color: var(--fx-text); transition: color 0.2s cubic-bezier(0.27, 0, 0.51, 1); }
+.fx-int-icon svg { width: 44px; height: 44px; }
+.fx-int-card:hover .fx-int-icon { color: var(--fx-accent); }
+.fx-int-card.is-tile .fx-int-icon { border-radius: 12px; background: var(--fx-accent); color: #080b04; }
+.fx-int-card.is-tile .fx-int-icon svg { width: 26px; height: 26px; }
+.fx-int-card.is-tile:hover .fx-int-icon { color: #080b04; }
+.fx-int-label { font-family: "Syne", sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--fx-muted); }
+.fx-int-card.is-more { cursor: pointer; }
+.fx-int-card.is-more .fx-int-label { font-weight: 700; color: var(--fx-text); }
+.fx-int-cta { font-family: "Syne", sans-serif; font-weight: 600; font-size: 18px; line-height: 27.9px; color: var(--fx-accent-text, var(--fx-accent)); text-decoration: none; }
+html[data-theme="dark"] .fx-int-cta { color: var(--fx-accent); }
+.fx-int-cta span { display: inline-block; transition: transform 0.2s cubic-bezier(0.27, 0, 0.51, 1); }
+.fx-int-cta:hover span { transform: translateX(4px); }
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .fx-root .fx-int { padding: 80px 64px; order: 6; }
+  .fx-int-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 809.98px) {
+  .fx-root .fx-int { padding: 32px 16px; gap: 32px; order: 6; }
+  .fx-int-head { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .fx-int-spark { display: none; }
+  .fx-int-title { font-size: 32px; line-height: 40px; letter-spacing: -1px; }
+  .fx-int-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fx-int-card { min-height: 140px; }
+  .fx-int-cta { font-size: 16px; text-align: center; }
+}
+
+.fx-root .fx-int-tag { position: relative !important; }
+/* En móvil los títulos traducidos ajustan solos (los saltos de línea están pensados para desktop). */
+@media (max-width: 809.98px) {
+  .fx-root h1 > br.framer-text, .fx-root h2 > br.framer-text, .fx-root h3 > br.framer-text { display: none; }
+  .fx-int-title br { display: none; }
+}
+/* El widget de calendario del hero es translúcido: en claro se le da base blanca para que se lea sobre la captura. */
+html:not([data-theme="dark"]) .fx-root .framer-vg3zuq [style*="--fx-glass"] { background-color: rgba(255, 255, 255, 0.92) !important; }
+
+/* MacBook del hero en claro: el marco pasa a plateado (inversión) y la pantalla conserva su imagen. */
+/* Botón propio del bloque CTA (fondo azul marino en claro): texto blanco. */
+html:not([data-theme="dark"]) .fx-root .framer-bbppvm [data-framer-name="Button"] {
+  --token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9: #ffffff; --fx-ink-rgb: 255, 255, 255;
+}
+/* Etiquetas de los mockups reemplazadas por texto: pueden ser algo más anchas que el trazo original. */
+.fx-root .svgContainer > svg { overflow: visible; }
+
+/* Rectángulo decorativo del footer: no debe tapar el botón de suscripción */
+.fx-root .framer-8eafdu, .fx-root .framer-grf60o { pointer-events: none; }
+/* Tema claro: el texto de hover (2nd Stage) del botón navy también en blanco */
+html:not([data-theme="dark"]) .fx-root .framer-bbppvm [data-framer-name="Button"] .framer-text { color: #ffffff !important; }
+
+/* Integraciones: logos reales, en gris por defecto y a color al pasar el cursor */
+.fx-int-card.is-logo .fx-int-icon img { width: 44px; height: 44px; object-fit: contain; display: block;
+  filter: grayscale(1); opacity: 0.55; transition: filter 0.3s cubic-bezier(0.27, 0, 0.51, 1), opacity 0.3s cubic-bezier(0.27, 0, 0.51, 1), transform 0.3s cubic-bezier(0.27, 0, 0.51, 1); }
+html:not([data-theme="dark"]) .fx-int-card.is-logo .fx-int-icon img { filter: grayscale(1) brightness(0.8) contrast(1.15); opacity: 0.6; }
+html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon img { opacity: 0.7; }
+html .fx-int-card.is-logo:hover .fx-int-icon img, html .fx-int-card.is-logo:focus-visible .fx-int-icon img { filter: none; opacity: 1; transform: scale(1.06); }
+.fx-int-card.is-logo .fx-int-icon.is-wide { width: auto; }
+.fx-int-card.is-logo .fx-int-icon.is-wide img { width: 88px; }
+.fx-int-card.is-logo .fx-int-icon img.is-dark { display: none; }
+html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon img.is-light { display: none; }
+html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon img.is-dark { display: block; }
+
+/* Tema oscuro: logos en blanco (versión monocromática); al pasar el cursor, el logo a color */
+.fx-int-card.is-logo .fx-int-icon { position: relative; }
+.fx-int-card.is-logo .fx-int-icon img.is-mono { display: none; }
+html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon img.is-mono { display: block; position: absolute; inset: 0; margin: auto; filter: none; opacity: 0.9; transform: none; }
+html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon img:not(.is-mono) { filter: none; opacity: 0; }
+html[data-theme="dark"] .fx-int-card.is-logo:hover .fx-int-icon img:not(.is-mono),
+html[data-theme="dark"] .fx-int-card.is-logo:focus-visible .fx-int-icon img:not(.is-mono) { opacity: 1; transform: scale(1.06); }
+html[data-theme="dark"] .fx-int-card.is-logo:hover .fx-int-icon img.is-mono,
+html[data-theme="dark"] .fx-int-card.is-logo:focus-visible .fx-int-icon img.is-mono { opacity: 0; }
+html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon img.is-mono { transition: opacity 0.3s cubic-bezier(0.27, 0, 0.51, 1); }
+/* los logos cuadrados de línea (simple-icons) se ven más grandes: se ajustan al peso visual */
+html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon:not(.is-wide) img.is-mono { width: 38px; height: 38px; }
+
+/* ======================= PÁGINA /integraciones ======================= */
+.fx-ip .fx-int-head { width: 100%; }
+.fx-ip .fx-int-title { font-size: 56px; line-height: 64px; }
+.fx-ip-body { width: 100%; display: flex; flex-direction: column; gap: 24px; }
+.fx-ip-tools { display: flex; flex-direction: column; gap: 16px; }
+.fx-ip-search { display: flex; align-items: center; gap: 12px; max-width: 420px; height: 52px; padding: 0 18px; border-radius: 40px;
+  border: 1px solid var(--fx-line); color: var(--fx-muted); box-sizing: border-box;
+  background-image: linear-gradient(135deg, rgba(var(--fx-glass), 0) 0%, rgba(var(--fx-glass), 0.45) 100%);
+  transition: border-color 0.2s cubic-bezier(0.27, 0, 0.51, 1); }
+html:not([data-theme="dark"]) .fx-ip-search { background-color: #fff; }
+.fx-ip-search:focus-within { border-color: var(--fx-accent); }
+.fx-ip-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--fx-text);
+  font-family: "Lexend", sans-serif; font-size: 16px; }
+.fx-ip-search input::placeholder { color: var(--fx-muted); opacity: 0.8; }
+.fx-ip-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx-ip-chip { height: 40px; padding: 0 16px; border-radius: 40px; border: 1px solid var(--fx-line); background: transparent; cursor: pointer;
+  font-family: "Syne", sans-serif; font-weight: 600; font-size: 14px; color: var(--fx-muted);
+  transition: background-color 0.2s cubic-bezier(0.27, 0, 0.51, 1), color 0.2s cubic-bezier(0.27, 0, 0.51, 1), border-color 0.2s cubic-bezier(0.27, 0, 0.51, 1); }
+.fx-ip-chip:hover { border-color: var(--fx-accent); color: var(--fx-text); }
+.fx-ip-chip.is-on { background: var(--fx-accent); border-color: var(--fx-accent); color: #080b04; }
+.fx-ip-count { margin: 8px 0 0; font-family: "Lexend", sans-serif; font-size: 14px; color: var(--fx-muted); }
+.fx-ip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.fx-int-card.fx-ip-card { align-items: flex-start; justify-content: flex-start; text-align: left; gap: 20px; min-height: 0; padding: 28px 24px 24px; outline: none; }
+.fx-int-card.fx-ip-card:focus-visible { border-color: var(--fx-accent); }
+.fx-ip-card .fx-int-icon { width: 44px; height: 44px; justify-content: flex-start; }
+.fx-ip-card .fx-int-icon.is-wide { width: auto; height: 44px; }
+.fx-int-card.is-logo.fx-ip-card .fx-int-icon.is-wide img { width: auto; height: 30px; max-width: 140px; }
+html[data-theme="dark"] .fx-int-card.is-logo.fx-ip-card .fx-int-icon img.is-mono { margin: auto 0; inset: 0 auto 0 0; }
+html[data-theme="dark"] .fx-int-card.is-logo.fx-ip-card .fx-int-icon.is-wide img.is-mono { width: auto; height: 30px; max-width: 140px; }
+.fx-ip-text { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.fx-ip-name { margin: 0; font-family: "Syne", sans-serif; font-weight: 700; font-size: 20px; line-height: 28px; color: var(--fx-text); }
+.fx-ip-desc { margin: 0; font-family: "Lexend", sans-serif; font-size: 14px; line-height: 21px; color: var(--fx-muted); }
+.fx-ip-cat { display: inline-flex; padding: 4px 10px; border-radius: 40px; font-family: "Syne", sans-serif; font-size: 12px; line-height: 18px; color: var(--fx-accent-text, var(--fx-accent));
+  background-color: rgba(0, 191, 179, 0.1); background-image: linear-gradient(90deg, rgba(0, 191, 179, 0.30) 0%, rgba(0, 191, 179, 0.08) 100%); }
+html[data-theme="dark"] .fx-ip-cat { color: var(--fx-accent); }
+.fx-ip-empty { margin: 24px 0; font-family: "Lexend", sans-serif; font-size: 16px; color: var(--fx-muted); }
+.fx-ip-cta { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 40px; border-radius: 24px;
+  border: 1px solid var(--fx-line); background-image: linear-gradient(135deg, rgba(0, 191, 179, 0.14) 0%, rgba(0, 191, 179, 0.02) 100%); }
+.fx-ip-cta > div { display: flex; flex-direction: column; gap: 8px; }
+.fx-ip-cta-title { margin: 0; font-family: "Syne", sans-serif; font-weight: 700; font-size: 32px; line-height: 40px; letter-spacing: -1px; color: var(--fx-text); }
+.fx-ip-cta-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 28px; border-radius: 40px; background: var(--fx-accent); color: #080b04;
+  font-family: "Lexend", sans-serif; font-weight: 500; font-size: 16px; text-decoration: none; }
+.fx-ip-cta-btn span { display: inline-block; transition: transform 0.2s cubic-bezier(0.27, 0, 0.51, 1); }
+.fx-ip-cta-btn:hover span { transform: translateX(4px); }
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .fx-ip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-ip .fx-int-title { font-size: 44px; line-height: 52px; }
+}
+@media (max-width: 809.98px) {
+  .fx-ip .fx-int-head { flex-direction: column; align-items: flex-start; }
+  .fx-ip .fx-int-spark { display: none; }
+  .fx-ip .fx-int-title { font-size: 34px; line-height: 42px; letter-spacing: -1px; }
+  .fx-ip .fx-int-title br { display: none; }
+  .fx-ip-search { max-width: none; }
+  .fx-ip-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .fx-ip-chips::-webkit-scrollbar { display: none; }
+  .fx-ip-chip { flex: none; }
+  .fx-ip-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .fx-ip-cta { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  .fx-ip-cta-title { font-size: 26px; line-height: 34px; }
+  .fx-ip-cta-btn { width: 100%; justify-content: center; }
+}
+
+/* Tema claro: las barras y círculos "esqueleto" de los mockups usan el mismo degradado glass
+   que las tarjetas (blanco). Solo los elementos vacíos (las figuras) pasan a gris azulado. */
+html:not([data-theme="dark"]) .fx-root div:empty { --fx-glass: 100, 116, 139; }
+
+/* ======================= BARRA DE NAVEGACIÓN ======================= */
+/* Escritorio angosto (1200–1439): se reserva espacio para el botón de tema y el menú no choca */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .fx-root .framer-wr2q21 { padding: 0 72px 0 48px !important; }
+}
+@media (min-width: 1440px) { .fx-root .framer-wr2q21 { padding-right: 72px !important; } }
+/* Teléfono: solo el ícono de menú (Ingresar y Hablemos quedan dentro del menú) */
+@media (max-width: 809.98px) {
+  .fx-root [data-framer-name="Quick Action"] > .framer-ojnru8-container,
+  .fx-root [data-framer-name="Quick Action"] > .framer-74t8uh-container { display: none !important; }
+}
+/* La barra fija que aparece al bajar lleva fondo, para que no se transparente el contenido */
+.fx-sticky-nav nav { background: rgba(244, 247, 249, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--fx-line); }
+html[data-theme="dark"] .fx-sticky-nav nav { background: rgba(8, 11, 4, 0.86); }
+
+/* ======================= TELÉFONO: MÁS CONCISO ======================= */
+@media (max-width: 809.98px) {
+  /* adornos grandes junto a los títulos (flores y destellos) */
+  .fx-root .framer-1hc2spa, .fx-root .framer-199ps3a, .fx-root .framer-vi8aoq, .fx-root .framer-1v7mgka, .fx-root .framer-1t23txl,
+  .fx-root .framer-l9dhdb, .fx-root .framer-uqaqzy, .fx-root .framer-lpbhxf, .fx-root .framer-yri5t5, .fx-root .framer-efw6sm,
+  .fx-root .framer-18sv7a7, .fx-root .framer-cub5lq, .fx-root .framer-1sha71v, .fx-root .framer-1q0zrr { display: none !important; }
+  /* preguntas frecuentes: pregunta arriba y respuesta abajo, a todo el ancho */
+  .fx-root .framer-KaEZM .framer-1dg8vik { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
+  .fx-root .framer-KaEZM .framer-1m3dned, .fx-root .framer-KaEZM .framer-1sbe9xr { width: 100% !important; flex: none !important; }
+  /* testimonios, planes y funciones clave: carrusel horizontal */
+  .fx-root [data-framer-name="All Testimonials"], .fx-root [data-framer-name="All Plans"], .fx-root [data-framer-name="All Key Feature"] {
+    flex-direction: row !important; flex-wrap: nowrap !important; justify-content: flex-start !important; align-items: stretch !important;
+    overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; scrollbar-width: none;
+    width: calc(100% + 32px) !important; margin: 0 -16px !important; padding: 4px 16px 14px !important; gap: 12px !important; height: auto !important;
+  }
+  .fx-root [data-framer-name="All Testimonials"]::-webkit-scrollbar, .fx-root [data-framer-name="All Plans"]::-webkit-scrollbar, .fx-root [data-framer-name="All Key Feature"]::-webkit-scrollbar { display: none; }
+  .fx-root [data-framer-name="All Testimonials"] > [data-framer-name^="Row"], .fx-root [data-framer-name="All Key Feature"] > [data-framer-name^="Row"] { display: contents !important; }
+  .fx-root [data-framer-name="All Testimonials"] > * > *, .fx-root [data-framer-name="All Key Feature"] > * > *,
+  .fx-root [data-framer-name="All Plans"] > [class*="-container"], .fx-root [data-framer-name="All Plans"] > .ssr-variant > [class*="-container"] {
+    flex: 0 0 86% !important; width: 86% !important; max-width: 340px; scroll-snap-align: center;
+  }
+  /* integraciones de la Home: 3 columnas compactas */
+  .fx-int-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .fx-int-card { min-height: 0 !important; padding: 16px 6px !important; gap: 8px !important; border-radius: 18px !important; }
+  .fx-int-card .fx-int-icon, .fx-int-card.is-logo .fx-int-icon img { width: 32px !important; height: 32px !important; }
+  .fx-int-card.is-logo .fx-int-icon.is-wide img { width: 62px !important; height: 32px !important; }
+  html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon:not(.is-wide) img.is-mono { width: 28px !important; height: 28px !important; }
+  .fx-int-label { font-size: 12px !important; line-height: 16px !important; text-align: center; }
+}
