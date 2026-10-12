@@ -55,7 +55,8 @@ html[data-theme="dark"] .dz-pop { background: #1a1d18; }
 .dz-noti b { display: block; font-size: 14px; font-weight: 500; } .dz-noti small { color: var(--fx-muted); font-size: 12px; } .dz-noti em { font-style: normal; font-size: 12px; color: var(--fx-muted); }
 
 /* contenedor de vistas */
-.dz-view { min-height: 660px; animation: dzIn .3s ease-out; }
+.dz-view { min-height: 660px; }
+.dz-view.dz-con-anim { animation: dzIn .3s ease-out; }
 @keyframes dzIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .dz-pane { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
 

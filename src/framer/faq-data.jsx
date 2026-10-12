@@ -1,0 +1,107 @@
+// Preguntas frecuentes de Zensya (página /preguntas-frecuentes).
+// Cada pregunta tiene un id que sirve de ancla: /preguntas-frecuentes#seguridad-datos
+// Las 4 primeras (agenda, diferencias, soporte, seguridad) son las mismas de la Home.
+
+export const FAQ_CATEGORIAS = [
+  {
+    id: 'agenda',
+    titulo: 'Agenda y citas',
+    preguntas: [
+      {
+        id: 'agenda-recordatorios',
+        q: '¿Puedo gestionar la agenda y los recordatorios de citas?',
+        a: <>Sí. Desde Zensya puedes crear, mover y cancelar citas en cualquier dispositivo, con la agenda de cada profesional en una vista diaria o semanal. Los recordatorios se envían solos por correo y WhatsApp antes de cada hora, y el paciente puede confirmar o avisar si no asistirá. Así reduces las inasistencias hasta en un 40%.</>,
+      },
+      {
+        id: 'reserva-online',
+        q: '¿Mis pacientes pueden reservar hora en línea?',
+        a: <>Sí. Cada centro tiene un enlace de reserva que puedes compartir en tu sitio web, Instagram o WhatsApp. El paciente ve solo los horarios disponibles, elige profesional y recibe la confirmación al instante. La cita aparece de inmediato en la agenda y, si lo activas, también en Google Calendar.</>,
+      },
+    ],
+  },
+  {
+    id: 'pagos',
+    titulo: 'Pagos',
+    preguntas: [
+      {
+        id: 'medios-pago',
+        q: '¿Cómo cobro las consultas a mis pacientes?',
+        a: <>Puedes registrar pagos en efectivo o transferencia, y cobrar con tarjeta o enviar links de pago gracias a las integraciones con Klap, Transbank (Webpay) y Mercado Pago. Cada pago queda asociado a la cita y a la ficha del paciente, y los ingresos se reflejan en el resumen y en los reportes del centro.</>,
+      },
+      {
+        id: 'precio-planes',
+        q: '¿Cuánto cuesta Zensya y cómo se cobra?',
+        a: <>Hay tres planes mensuales: Basic (USD 39), Pro (USD 79) y Enterprise (USD 149). Si eliges pago anual obtienes un 20% de descuento. Puedes ver el detalle de cada plan en la sección <a href="/pricing">Precios</a>.</>,
+      },
+    ],
+  },
+  {
+    id: 'seguridad',
+    titulo: 'Seguridad de datos',
+    preguntas: [
+      {
+        id: 'seguridad-datos',
+        q: '¿Están seguros los datos de mis pacientes en una plataforma médica?',
+        a: <>Sí. Toda la información se almacena en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 sobre protección de la vida privada vigente en Chile. Además, hacemos respaldos diarios automáticos para que no pierdas información ante cualquier imprevisto.</>,
+      },
+      {
+        id: 'permisos',
+        q: '¿Quién puede ver las fichas clínicas?',
+        a: <>Solo las personas que tú autorices. Cada usuario tiene su propio acceso y un rol (por ejemplo, médico, recepción o administración) que define qué puede ver y editar. Así, recepción puede gestionar la agenda sin acceder al detalle clínico, y cada profesional ve solo lo que necesita.</>,
+      },
+    ],
+  },
+  {
+    id: 'integraciones',
+    titulo: 'Integraciones',
+    preguntas: [
+      {
+        id: 'integraciones-disponibles',
+        q: '¿Con qué herramientas se integra Zensya?',
+        a: <>Zensya se conecta con las plataformas que ya usa tu centro: WhatsApp e Instagram para la mensajería, Google Calendar, Zoom, Google Meet y Microsoft Teams para la agenda y las teleconsultas, y Klap, Transbank y Mercado Pago para los pagos, entre otras. Revisa la lista completa en <a href="/integraciones">Integraciones</a>.</>,
+      },
+      {
+        id: 'licencias-recetas',
+        q: '¿Puedo emitir licencias médicas y recetas electrónicas?',
+        a: <>Sí, a través de las integraciones con IMED, para licencias médicas electrónicas y bonos Fonasa e Isapre, y con Recemed, para recetas médicas electrónicas que llegan al paciente al instante. Todo queda registrado en la ficha del paciente.</>,
+      },
+    ],
+  },
+  {
+    id: 'soporte',
+    titulo: 'Soporte',
+    preguntas: [
+      {
+        id: 'soporte-mantenimiento',
+        q: '¿Qué tipo de soporte y mantenimiento ofrecen?',
+        a: <>Ofrecemos soporte técnico por chat, correo y teléfono en horario hábil. El plan Pro incluye soporte prioritario 24/7 y el plan Enterprise cuenta con soporte dedicado. Las actualizaciones y el mantenimiento están incluidos en todos los planes, sin costo adicional.</>,
+      },
+      {
+        id: 'implementacion',
+        q: '¿Cuánto cuesta y cuánto demora empezar a usar Zensya?',
+        a: <>No hay costo de instalación: creas tu cuenta y puedes empezar a agendar el mismo día. Nuestro equipo te ayuda a cargar tus profesionales y pacientes, y el plan Enterprise incluye un onboarding personalizado para tu equipo.</>,
+      },
+    ],
+  },
+  {
+    id: 'planes',
+    titulo: 'Planes',
+    preguntas: [
+      {
+        id: 'diferencias',
+        q: '¿En qué se diferencia esta plataforma de otras?',
+        a: <>Zensya está pensado para el sistema de salud chileno: trabaja con Fonasa e Isapres, usa el RUT para identificar a los pacientes y se integra con servicios locales como IMED, Recemed y Transbank. Además, se adapta tanto a consultas pequeñas como a clínicas con varios profesionales.</>,
+      },
+      {
+        id: 'prueba-gratis',
+        q: '¿Puedo probar Zensya antes de pagar?',
+        a: <>Sí. Todos los planes incluyen 14 días de prueba gratuita y no necesitas ingresar una tarjeta de crédito para empezar.</>,
+      },
+      {
+        id: 'cambiar-plan',
+        q: '¿Puedo cambiar de plan o cancelar cuando quiera?',
+        a: <>Sí. No hay contratos largos: puedes subir o bajar de plan a medida que tu centro crece, y cancelar cuando quieras desde tu cuenta.</>,
+      },
+    ],
+  },
+];

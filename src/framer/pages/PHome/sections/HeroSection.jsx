@@ -1,7 +1,10 @@
 // PHome · sección 1: Hero Section (generado desde el HTML de Framer)
+// La captura del hero se elige según el tema desde el primer render (sin parpadeo claro→oscuro).
+const heroSrc = () => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? '/framer-assets/hero-dark.webp' : '/framer-assets/hero-light.webp');
+
 export default function HeroSection() {
   return (
-    <header className={"framer-s3y4xe"} data-framer-name={"Hero Section"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0},\"approx\":true}"}>
+    <header className={"framer-s3y4xe"} data-framer-name={"Hero Section"}>
       <div className={"framer-x5796s"} data-framer-name={"Details"}>
         <div className={"framer-19z3v7q"}>
           <div className={"framer-1owjcqo"}>
@@ -397,7 +400,7 @@ export default function HeroSection() {
         </div>
       </div>
       <div className={"framer-vg3zuq"} data-framer-name={"Image"}>
-        <div className={"framer-14z0khd"} data-framer-name={"MacBook Air M3/Midnight"} style={{"opacity":"0.001","transform":"translateY(300px)"}} data-fx-appear={"{\"default\":{\"initial\":{\"opacity\":0.001,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"x\":0,\"y\":300},\"animate\":{\"opacity\":1,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"transition\":{\"damping\":25,\"delay\":0.3,\"mass\":2,\"stiffness\":70,\"type\":\"spring\"},\"x\":0,\"y\":0}}}"}>
+        <div className={"framer-14z0khd"} data-framer-name={"MacBook Air M3/Midnight"}>
           <div data-framer-component-type={"SVG"} data-framer-name={"Body Part"} parentsize={"0"} _constraints={"[object Object]"} rotation={"0"} shadows className={"framer-fu64sk"} aria-hidden={"true"} style={{"imageRendering":"pixelated","flexShrink":"0","fill":"rgba(0,0,0,1)","color":"rgba(0,0,0,1)"}}>
             <div className={"svgContainer"} style={{"width":"100%","height":"100%","aspectRatio":"inherit"}}>
               <svg style={{"width":"100%","height":"100%"}} viewBox={"0 0 1106 33"}>
@@ -455,7 +458,7 @@ export default function HeroSection() {
                 <div className={"ssr-variant"}>
                   <div className={"framer-1s79wps"} data-framer-name={"image 2078"}>
                     <div style={{"position":"absolute","borderRadius":"inherit","cornerShape":"inherit","top":"0","right":"0","bottom":"0","left":"0"}} data-framer-background-image-wrapper={"true"}>
-                      <img width={"2880"} height={"2048"} src={"/framer-assets/01.png"} alt={""} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"cover"}} />
+                      <img width={"2880"} height={"2048"} src={heroSrc()} loading={"eager"} fetchPriority={"high"} decoding={"sync"} data-fx-light={"/framer-assets/hero-light.webp"} data-fx-dark={"/framer-assets/hero-dark.webp"} alt={"Panel de Zensya"} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"cover"}} />
                     </div>
                   </div>
                 </div>

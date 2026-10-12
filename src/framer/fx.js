@@ -131,6 +131,12 @@ export function initFx(root, bp = {}) {
     cleanups.push(() => window.removeEventListener('scroll', onScroll));
   }
 
+  // 4b) Barra superior fija: al bajar recibe fondo para que el contenido no se transparente
+  const onTop = () => document.documentElement.classList.toggle('fx-scrolled', window.scrollY > 8);
+  onTop();
+  window.addEventListener('scroll', onTop, { passive: true });
+  cleanups.push(() => window.removeEventListener('scroll', onTop));
+
   // 5) Capturas con versión clara/oscura según el tema
   const syncImgs = () => {
     const light = document.documentElement.dataset.theme !== 'dark';

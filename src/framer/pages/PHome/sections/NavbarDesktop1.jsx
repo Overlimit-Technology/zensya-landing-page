@@ -38,6 +38,13 @@ export default function NavbarDesktop1() {
                   </h5>
                 </div>
               </a>
+              <a className={"framer-qdffvl framer-rwlrf"} data-framer-name={"FAQ"} href={"/preguntas-frecuentes"}>
+                <div className={"framer-pp9d69"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                  <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
+                    {"FAQ"}
+                  </h5>
+                </div>
+              </a>
               <a className={"framer-18ohp00 framer-rwlrf"} data-framer-name={"Contact Us"} href={"/contact-us"}>
                 <div className={"framer-1jdy8q5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>

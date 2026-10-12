@@ -96,7 +96,7 @@ export default function Testimonials() {
               </div>
               <div className={"framer-jn27gt"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  {"Zensya transformó la gestión de mi clínica. Ahorro más de dos horas diarias en papeleo y mis pacientes llegan mejor preparados a sus citas."}
                 </h5>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function Testimonials() {
               <div className={"framer-11lhdvg"}>
                 <div className={"framer-fmzshr"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Emily Mate"}
+                    {"Valentina Fuentes"}
                   </h5>
                 </div>
                 <div className={"framer-k6ksim"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -146,7 +146,7 @@ export default function Testimonials() {
               </div>
               <div className={"framer-aoonj0"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  {"Implementamos Zensya en tres sucursales y la diferencia fue inmediata. El equipo lo adoptó sin capacitación especial y los errores de agendamiento bajaron a cero."}
                 </h5>
               </div>
             </div>
@@ -159,7 +159,7 @@ export default function Testimonials() {
               <div className={"framer-1y8374q"}>
                 <div className={"framer-tkkvjd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Steve Smith"}
+                    {"Matías Riquelme"}
                   </h5>
                 </div>
                 <div className={"framer-secsop"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -207,7 +207,7 @@ export default function Testimonials() {
               </div>
               <div className={"framer-zzs0hd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  {"El soporte responde en minutos, no días. Y cada actualización trae funciones que realmente pedimos. Se nota que escuchan a sus clientes de verdad."}
                 </h5>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function Testimonials() {
               <div className={"framer-1umn859"}>
                 <div className={"framer-1gutqzq"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Jacob Jones"}
+                    {"Felipe Araya"}
                   </h5>
                 </div>
                 <div className={"framer-1jk3iua"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -257,7 +257,7 @@ export default function Testimonials() {
               </div>
               <div className={"framer-osl0ba"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  {"Puedo ver el historial completo de cada paciente desde el celular entre consulta y consulta. Eso no tenía precio para mí como asistente."}
                 </h5>
               </div>
             </div>
@@ -270,7 +270,7 @@ export default function Testimonials() {
               <div className={"framer-kk09mh"}>
                 <div className={"framer-x9enrz"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Jerome Bell"}
+                    {"Nicolás Contreras"}
                   </h5>
                 </div>
                 <div className={"framer-7g0jpl"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>

@@ -75,7 +75,7 @@ export default function AllBlogDetails() {
             <div className={"framer-s9rzdd"}>
               <div className={"framer-qbomgz"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                  {"Harward John"}
+                  {"Hernán Jofré"}
                 </h5>
               </div>
               <div className={"framer-u5k4o8"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -175,7 +175,7 @@ export default function AllBlogDetails() {
               <div className={"framer-1fmqp7b"}>
                 <div className={"framer-wxfdpn"} data-framer-component-type={"RichTextContainer"} style={{"opacity":"0.001","transform":"translateY(150px)"}} data-fx-appear={"{\"default\":{\"initial\":{\"opacity\":0.001,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"x\":0,\"y\":150},\"animate\":{\"opacity\":1,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"transition\":{\"damping\":25,\"delay\":0,\"mass\":2,\"stiffness\":70,\"type\":\"spring\"},\"x\":0,\"y\":0}}}"}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Alexa Mate"}
+                    {"Alejandra Mella"}
                   </h5>
                 </div>
                 <div className={"framer-186yj3k"} data-framer-name={"Frame 1000000998"}>
@@ -222,7 +222,7 @@ export default function AllBlogDetails() {
               <div className={"framer-vpl1t6"}>
                 <div className={"framer-114b1c"} data-framer-component-type={"RichTextContainer"} style={{"opacity":"0.001","transform":"translateY(150px)"}} data-fx-appear={"{\"default\":{\"initial\":{\"opacity\":0.001,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"x\":0,\"y\":150},\"animate\":{\"opacity\":1,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"transition\":{\"damping\":25,\"delay\":0,\"mass\":2,\"stiffness\":70,\"type\":\"spring\"},\"x\":0,\"y\":0}}}"}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Johnson Willions"}
+                    {"Rodrigo Villanueva"}
                   </h5>
                 </div>
                 <div className={"framer-1rkyqs3"} data-framer-name={"Frame 1000000998"}>
@@ -275,7 +275,7 @@ export default function AllBlogDetails() {
             <div className={"framer-7brckg"} data-border={"true"}>
               <div className={"framer-1lw1fod"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                  {"Alexa Mate"}
+                  {"Alejandra Mella"}
                 </h5>
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function AllBlogDetails() {
             <div className={"framer-1yhrfd9"} data-border={"true"}>
               <div className={"framer-bcg4d"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                  {"alexa.mate@ejemplo.com"}
+                  {"alejandra.mella@ejemplo.cl"}
                 </h5>
               </div>
             </div>

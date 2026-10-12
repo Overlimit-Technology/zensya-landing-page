@@ -51,7 +51,7 @@ export default function FAQs() {
           </div>
           <div className={"framer-1jnkm27"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
             <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-              {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+              {"Encuentra respuestas a las dudas más frecuentes sobre Zensya."}
             </h4>
           </div>
         </div>
@@ -75,11 +75,11 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                    {"Sí, Zensya te permite crear, editar y cancelar citas desde cualquier dispositivo. Los recordatorios automáticos se envían por correo y WhatsApp, reduciendo las inasistencias hasta un 40%."}
                   </h5>
                 </div>
               </div>
-              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <a className={"framer-17kq2bv"} href={"/preguntas-frecuentes#agenda-recordatorios"} aria-label={"Ver respuesta: ¿Puedo gestionar la agenda y los recordatorios de citas?"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-1crpi32-container"}>
                   <div style={{"display":"contents"}}>
                     <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
@@ -88,7 +88,7 @@ export default function FAQs() {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -103,11 +103,11 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                    {"Zensya está diseñado específicamente para el sistema de salud chileno: compatible con Fonasa e Isapres, soporta RUT chileno y se adapta a los flujos de trabajo de clínicas pequeñas y grandes."}
                   </h5>
                 </div>
               </div>
-              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <a className={"framer-17kq2bv"} href={"/preguntas-frecuentes#diferencias"} aria-label={"Ver respuesta: ¿En qué se diferencia esta plataforma de otras?"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-1crpi32-container"}>
                   <div style={{"display":"contents"}}>
                     <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
@@ -116,7 +116,7 @@ export default function FAQs() {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -131,11 +131,11 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                    {"Ofrecemos soporte técnico por chat, email y teléfono en horario hábil. El plan Pro incluye soporte prioritario 24/7. Actualizaciones automáticas incluidas en todos los planes."}
                   </h5>
                 </div>
               </div>
-              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <a className={"framer-17kq2bv"} href={"/preguntas-frecuentes#soporte-mantenimiento"} aria-label={"Ver respuesta: ¿Qué tipo de soporte y mantenimiento ofrecen?"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-1crpi32-container"}>
                   <div style={{"display":"contents"}}>
                     <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
@@ -144,7 +144,7 @@ export default function FAQs() {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -159,11 +159,11 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                    {"Todos los datos se almacenan en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 de protección de datos personales vigente en Chile. Realizamos respaldos diarios automáticos."}
                   </h5>
                 </div>
               </div>
-              <div className={"framer-17kq2bv"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <a className={"framer-17kq2bv"} href={"/preguntas-frecuentes#seguridad-datos"} aria-label={"Ver respuesta: ¿Están seguros los datos de mis pacientes en una plataforma médica?"} data-border={"true"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-ddebbbdc-7593-4d16-af45-6e13f9aca5f2, rgb(58, 59, 63))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(0, 0, 0, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-1crpi32-container"}>
                   <div style={{"display":"contents"}}>
                     <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
@@ -172,7 +172,7 @@ export default function FAQs() {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>

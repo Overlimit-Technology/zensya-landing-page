@@ -106,7 +106,7 @@ export default function Statistic() {
       <div className={"ssr-variant"}>
         <div className={"framer-1ojsvyd"} data-framer-name={"Group 427319081"}>
           <div style={{"position":"absolute","borderRadius":"inherit","cornerShape":"inherit","top":"0","right":"0","bottom":"0","left":"0"}} data-framer-background-image-wrapper={"true"}>
-            <img width={"3505"} height={"2101"} src={"/framer-assets/40.png"} alt={""} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"contain"}} />
+            <img width={"3505"} height={"2101"} src={"/framer-assets/40-light.png"} data-fx-light={"/framer-assets/40-light.png"} data-fx-dark={"/framer-assets/40.png"} alt={"Agenda de Zensya"} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"contain"}} />
           </div>
         </div>
       </div>

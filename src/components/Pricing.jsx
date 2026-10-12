@@ -1,267 +1,304 @@
-import Reveal from './Reveal';
-import RevealText from './RevealText';
+import { motion, AnimatePresence } from 'motion/react';
+import { useState } from 'react';
+import { Check, ArrowUpRight, Zap, Sparkles, Building2 } from 'lucide-react';
+import { getPlanPrice, plans } from '../lib/plans';
+import { useHeroTheme } from '../lib/hero-theme';
+
+const planMeta = {
+  basic:      { icon: Zap,       label: 'Esencial' },
+  pro:        { icon: Sparkles,  label: 'Recomendado' },
+  enterprise: { icon: Building2, label: 'Escala' },
+};
 
 export default function Pricing() {
+  const [isYearly, setIsYearly] = useState(false);
+  const { heroTheme } = useHeroTheme();
+  const dark = heroTheme === 'dark';
+  const billingCycle = isYearly ? 'yearly' : 'monthly';
+
+  const handleSelectPlan = (planId) => {
+    const selectedPlan = plans.find((p) => p.id === planId);
+    if (!selectedPlan) return;
+    window.dispatchEvent(
+      new CustomEvent('plan:selected', {
+        detail: {
+          id: selectedPlan.id,
+          name: selectedPlan.name,
+          billingCycle,
+          price: getPlanPrice(selectedPlan, billingCycle),
+        },
+      })
+    );
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
-    <div className="container-0-1-5">
-      <div className="container-1-2-0">
-        <div className="container-2-3-0 section-header-col">
-          <Reveal as="div" className="container-3-4-0 section-badge">
-            <div className="container-4-5-0">
-              <div className="text-5-6-1">
-                Nuestros Planes
-              </div>
-            </div>
-          </Reveal>
-          <RevealText
-            as="div"
-            className="text-3-4-1 section-heading"
-            text="Elige el Plan Ideal Para Tu Consultorio"
-            startDelay={100}
-            step={35}
-          />
-          <RevealText
-            as="div"
-            className="text-3-4-2 section-subtext"
-            text="Planes flexibles que se adaptan al tamaño de tu clínica o consultorio, sin contratos forzosos."
-            startDelay={300}
-            step={15}
-          />
+    <section className="relative overflow-hidden py-24" id="precios" style={{ isolation: 'isolate' }}>
+      {/* Ambient teal glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[700px] w-[700px] rounded-full opacity-[0.07]"
+        style={{ background: 'radial-gradient(circle, #54C5C5 0%, transparent 70%)' }}
+      />
+
+      <div className="container relative z-10 mx-auto px-6">
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="mb-14 text-center"
+        >
+          <span className="mb-4 inline-block rounded-full border border-[#54C5C5]/20 bg-[#54C5C5]/5 px-4 py-1.5 text-[13px] font-medium text-[#54C5C5]">
+            Planes y precios
+          </span>
+          <h2
+            className="mb-3 text-4xl font-bold tracking-tight md:text-5xl"
+            style={{ color: dark ? '#ffffff' : '#0A1F2E' }}
+          >
+            Invierte en la gestión de{' '}
+            <em className="font-serif italic text-[#54C5C5]">tu clínica</em>
+          </h2>
+          <p
+            className="mb-10 text-lg"
+            style={{ color: dark ? 'rgba(255,255,255,0.45)' : '#4A6572' }}
+          >
+            Sin contratos largos · Cancela cuando quieras
+          </p>
+
+          {/* Billing toggle */}
+          <div
+            className="inline-flex items-center gap-1 rounded-full p-1"
+            style={{
+              background: dark ? 'rgba(14,45,62,0.7)' : 'rgba(234,247,245,0.8)',
+              border: dark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(84,197,197,0.18)',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setIsYearly(false)}
+              className="relative rounded-full px-5 py-2 text-sm font-medium transition-all duration-300"
+              style={{
+                background: !isYearly ? (dark ? 'rgba(84,197,197,0.15)' : '#ffffff') : 'transparent',
+                color: !isYearly ? (dark ? '#7FD8D8' : '#0A1F2E') : (dark ? 'rgba(255,255,255,0.4)' : '#8DA4B0'),
+                boxShadow: !isYearly ? (dark ? '0 2px 8px rgba(0,0,0,0.3)' : '0 2px 8px rgba(10,31,46,0.08)') : 'none',
+              }}
+            >
+              Mensual
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsYearly(true)}
+              className="relative flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-all duration-300"
+              style={{
+                background: isYearly ? (dark ? 'rgba(84,197,197,0.15)' : '#ffffff') : 'transparent',
+                color: isYearly ? (dark ? '#7FD8D8' : '#0A1F2E') : (dark ? 'rgba(255,255,255,0.4)' : '#8DA4B0'),
+                boxShadow: isYearly ? (dark ? '0 2px 8px rgba(0,0,0,0.3)' : '0 2px 8px rgba(10,31,46,0.08)') : 'none',
+              }}
+            >
+              Anual
+              <span className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ background: 'rgba(84,197,197,0.15)', color: '#54C5C5' }}>
+                −20%
+              </span>
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Cards grid */}
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-5 pt-6 md:grid-cols-3">
+          {plans.map((plan, index) => {
+            const { icon: Icon, label } = planMeta[plan.id];
+            const price = getPlanPrice(plan, billingCycle);
+            const pop = !!plan.popular;
+
+            return (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 36 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: index * 0.1, ease: 'easeOut' }}
+                className={`relative ${pop ? 'z-10' : ''}`}
+              >
+                {pop && (
+                  <div className="absolute -top-4 left-1/2 z-20 -translate-x-1/2">
+                    <span
+                      className="flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] shadow-lg"
+                      style={{ background: 'linear-gradient(90deg, #54C5C5, #7FD8D8)', color: '#071B2E' }}
+                    >
+                      <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                      Más popular
+                    </span>
+                  </div>
+                )}
+
+                <div
+                  className="group relative flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5"
+                  style={pop ? {
+                    borderRadius: '24px',
+                    background: dark
+                      ? 'linear-gradient(160deg, #0F3D4A 0%, #0A2B38 50%, #071B2E 100%)'
+                      : 'linear-gradient(160deg, #0A2030 0%, #071B2E 100%)',
+                    border: '1px solid rgba(84,197,197,0.3)',
+                    boxShadow: '0 0 0 1px rgba(84,197,197,0.12), 0 24px 64px rgba(84,197,197,0.18), 0 8px 32px rgba(0,0,0,0.4)',
+                    padding: '32px 28px 28px',
+                  } : {
+                    borderRadius: '20px',
+                    background: dark
+                      ? 'linear-gradient(145deg, #28292D 0%, #111214 100%)'
+                      : 'linear-gradient(160deg, #F7FDFC 0%, #EDF8F6 100%)',
+                    border: dark ? '1px solid rgba(255,255,255,0.09)' : '1px solid rgba(84,197,197,0.18)',
+                    boxShadow: dark
+                      ? '0 4px 28px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04)'
+                      : '0 8px 32px rgba(10,31,46,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
+                    padding: '28px',
+                  }}
+                >
+                  {pop && (
+                    <>
+                      <div className="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-full opacity-25" style={{ background: 'radial-gradient(circle, #54C5C5 0%, transparent 70%)' }} />
+                      <div className="pointer-events-none absolute -bottom-12 -right-12 h-32 w-32 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, #7FD8D8 0%, transparent 70%)' }} />
+                    </>
+                  )}
+
+                  {!pop && (
+                    <div
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] rounded-t-[20px]"
+                      style={{ background: dark
+                        ? 'linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)'
+                        : 'linear-gradient(90deg, transparent, rgba(84,197,197,0.35), transparent)' }}
+                    />
+                  )}
+
+                  {/* Icon + label */}
+                  <div className="mb-6 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="flex h-10 w-10 items-center justify-center rounded-xl"
+                        style={{
+                          background: pop ? 'rgba(84,197,197,0.18)' : dark ? 'rgba(84,197,197,0.1)' : 'rgba(84,197,197,0.07)',
+                          border: `1px solid ${pop ? 'rgba(84,197,197,0.38)' : dark ? 'rgba(84,197,197,0.18)' : 'rgba(84,197,197,0.15)'}`,
+                        }}
+                      >
+                        <Icon className="h-5 w-5 text-[#54C5C5]" strokeWidth={1.8} />
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#54C5C5]">
+                          {label}
+                        </p>
+                        <h3 className="text-lg font-bold leading-tight" style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E' }}>
+                          {plan.name}
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Price */}
+                  <div className="mb-5">
+                    <div className="flex items-end gap-1">
+                      <span className="mb-1.5 text-sm font-medium" style={{ color: pop ? 'rgba(255,255,255,0.4)' : dark ? 'rgba(255,255,255,0.3)' : '#8DA4B0' }}>
+                        $
+                      </span>
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={`${plan.id}-${price}`}
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                          transition={{ duration: 0.2 }}
+                          className="text-[58px] font-bold leading-none tracking-tight"
+                          style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E' }}
+                        >
+                          {price}
+                        </motion.span>
+                      </AnimatePresence>
+                      <div className="mb-2 flex flex-col">
+                        <span className="text-xs font-medium leading-tight" style={{ color: pop ? 'rgba(255,255,255,0.35)' : dark ? 'rgba(255,255,255,0.25)' : '#8DA4B0' }}>
+                          USD
+                        </span>
+                        <span className="text-xs font-medium leading-tight" style={{ color: pop ? 'rgba(255,255,255,0.35)' : dark ? 'rgba(255,255,255,0.25)' : '#8DA4B0' }}>
+                          /{isYearly ? 'año' : 'mes'}
+                        </span>
+                      </div>
+                    </div>
+                    {isYearly && (
+                      <p className="mt-0.5 text-xs" style={{ color: pop ? 'rgba(255,255,255,0.38)' : dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}>
+                        ${plan.monthlyPrice}/mes sin descuento
+                      </p>
+                    )}
+                  </div>
+
+                  <p className="mb-6 text-sm leading-relaxed" style={{ color: pop ? 'rgba(255,255,255,0.5)' : dark ? 'rgba(255,255,255,0.42)' : '#4A6572' }}>
+                    {plan.description}
+                  </p>
+
+                  <div className="mb-6 h-px w-full" style={{ background: pop ? 'rgba(84,197,197,0.18)' : dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)' }} />
+
+                  {/* Features */}
+                  <ul className="mb-7 flex-1 space-y-2.5">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-center gap-3">
+                        <span
+                          className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
+                          style={{
+                            background: pop ? 'rgba(84,197,197,0.22)' : dark ? 'rgba(84,197,197,0.1)' : 'rgba(84,197,197,0.08)',
+                            border: `1px solid ${pop ? 'rgba(84,197,197,0.45)' : 'rgba(84,197,197,0.22)'}`,
+                          }}
+                        >
+                          <Check className="h-3 w-3 text-[#54C5C5]" strokeWidth={2.5} />
+                        </span>
+                        <span className="text-sm" style={{ color: pop ? 'rgba(255,255,255,0.8)' : dark ? 'rgba(255,255,255,0.55)' : '#4A6572' }}>
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA */}
+                  <button
+                    type="button"
+                    onClick={() => handleSelectPlan(plan.id)}
+                    className="group/btn relative flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5"
+                    style={pop ? {
+                      background: 'linear-gradient(135deg, #54C5C5 0%, #7FD8D8 100%)',
+                      color: '#071B2E',
+                      boxShadow: '0 4px 20px rgba(84,197,197,0.45)',
+                    } : {
+                      background: dark ? 'rgba(84,197,197,0.08)' : 'rgba(84,197,197,0.06)',
+                      border: `1px solid ${dark ? 'rgba(84,197,197,0.22)' : 'rgba(84,197,197,0.18)'}`,
+                      color: '#54C5C5',
+                    }}
+                  >
+                    <span>
+                      {plan.id === 'basic'
+                        ? 'Comenzar ahora'
+                        : plan.id === 'pro'
+                        ? 'Elegir Pro'
+                        : 'Contactar ventas'}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                  </button>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Bottom note */}
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="mt-10 text-center text-sm"
+          style={{ color: dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}
+        >
+          14 días de prueba gratuita incluidos · Sin tarjeta de crédito requerida
+        </motion.p>
       </div>
-      <Reveal as="div" className="container-1-2-1 pricing-grid">
-        <div className="container-2-3-0">
-          <div className="container-3-4-0">
-            <div className="container-4-5-0">
-              <div className="container-5-6-0">
-                <div className="text-6-7-0">
-                  Plan Freemium
-                </div>
-                <div className="text-6-7-1">
-                  Ideal para consultorios pequeños que recién comienzan a
-                digitalizar su gestión.
-                </div>
-              </div>
-              <div className="container-5-6-1">
-                <div className="text-6-7-0">
-                  GRATIS
-                </div>
-              </div>
-            </div>
-            <div className="container-4-5-1">
-              <div className="container-5-6-0">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  1 usuario colaborador
-                </div>
-              </div>
-              <div className="container-5-6-1">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  1 reunión por semana
-                </div>
-              </div>
-              <div className="container-5-6-2">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Soporte al cliente 24/7
-                </div>
-              </div>
-              <div className="container-5-6-3">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Sin actualizaciones disponibles
-                </div>
-              </div>
-              <div className="container-5-6-4">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Sin administrador incluido
-                </div>
-              </div>
-              <div className="container-5-6-5">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  1 usuario colaborador
-                </div>
-              </div>
-            </div>
-            <div className="container-4-5-2">
-              <div className="container-5-6-0">
-                <div className="text-6-7-1">
-                  Comenzar
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="container-2-3-1">
-          <div className="container-3-4-0">
-            <div className="container-4-5-0">
-              <div className="container-5-6-0">
-                <div className="text-6-7-0">
-                  Plan Premium
-                </div>
-                <div className="text-6-7-1">
-                  Para clínicas en crecimiento que necesitan más capacidad y
-                soporte prioritario.
-                </div>
-              </div>
-              <div className="container-5-6-1">
-                <div className="text-6-7-0">
-                  $25/Mes
-                </div>
-              </div>
-            </div>
-            <div className="container-4-5-1">
-              <div className="container-5-6-0">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  5 usuarios colaboradores
-                </div>
-              </div>
-              <div className="container-5-6-1">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  5 reuniones por semana
-                </div>
-              </div>
-              <div className="container-5-6-2">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Soporte al cliente 24/7
-                </div>
-              </div>
-              <div className="container-5-6-3">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  3 actualizaciones disponibles
-                </div>
-              </div>
-              <div className="container-5-6-4">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Administrador incluido
-                </div>
-              </div>
-              <div className="container-5-6-5">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  1 usuario colaborador
-                </div>
-              </div>
-            </div>
-            <div className="container-4-5-2">
-              <div className="container-5-6-0">
-                <div className="text-6-7-1">
-                  Comenzar
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="container-2-3-2">
-          <div className="container-3-4-0">
-            <div className="container-4-5-0">
-              <div className="container-5-6-0">
-                <div className="text-6-7-0">
-                  Plan Organización
-                </div>
-                <div className="text-6-7-1">
-                  Para redes de clínicas y hospitales que necesitan control
-                total sobre múltiples sedes.
-                </div>
-              </div>
-              <div className="container-5-6-1">
-                <div className="text-6-7-0">
-                  $50/Mes
-                </div>
-              </div>
-            </div>
-            <div className="container-4-5-1">
-              <div className="container-5-6-0">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Usuarios colaboradores ilimitados
-                </div>
-              </div>
-              <div className="container-5-6-1">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Reuniones ilimitadas por semana
-                </div>
-              </div>
-              <div className="container-5-6-2">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Soporte al cliente 24/7
-                </div>
-              </div>
-              <div className="container-5-6-3">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Actualizaciones ilimitadas
-                </div>
-              </div>
-              <div className="container-5-6-4">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  Administrador y superadministrador incluidos
-                </div>
-              </div>
-              <div className="container-5-6-5">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 12L10.5347 14.2812C10.9662 14.6696 11.6366 14.6101 11.993 14.1519L16 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="text-6-7-1">
-                  1 usuario colaborador
-                </div>
-              </div>
-            </div>
-            <div className="container-4-5-2">
-              <div className="container-5-6-0">
-                <div className="text-6-7-1">
-                  Comenzar
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-    </div>
+    </section>
   );
 }

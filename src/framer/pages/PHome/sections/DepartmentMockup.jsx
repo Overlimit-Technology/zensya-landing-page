@@ -3,7 +3,7 @@ import ZensyaDemo from '../../../demo/ZensyaDemo';
 export default function DepartmentMockup() {
   return (
     <section className={"framer-u1085q"} data-framer-name={"Department Mockup"}>
-      <div className={"framer-eej3pb"} data-framer-name={"Department Mockup"} style={{"willChange":"transform","opacity":"0","transform":"translateY(300px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":300},\"transition\":{\"type\":\"spring\",\"stiffness\":300,\"damping\":80,\"mass\":2,\"delay\":0}}"}>
+      <div className={"framer-eej3pb"} data-framer-name={"Department Mockup"}>
         <div className={"framer-ju4bga"} data-border={"true"} data-framer-name={"Line"}>
           <div data-framer-component-type={"SVG"} data-framer-name={"Line 2"} parentsize={"0"} _constraints={"[object Object]"} rotation={"0"} shadows className={"framer-137mtz1"} aria-hidden={"true"} style={{"imageRendering":"pixelated","flexShrink":"0","fill":"rgba(0,0,0,1)","color":"rgba(0,0,0,1)"}}>
             <div className={"svgContainer"} style={{"width":"100%","height":"100%","aspectRatio":"inherit"}}>

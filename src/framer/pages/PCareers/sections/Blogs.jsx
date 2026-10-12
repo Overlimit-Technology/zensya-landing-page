@@ -394,7 +394,7 @@ export default function Blogs() {
                       </div>
                       <div className={"framer-1wxsza5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1eung3n":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                         <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1eung3n, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                          {"California"}
+                          {"Santiago"}
                         </h4>
                       </div>
                     </div>
@@ -451,7 +451,7 @@ export default function Blogs() {
                       </div>
                       <div className={"framer-1wxsza5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1eung3n":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                         <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1eung3n, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                          {"California"}
+                          {"Santiago"}
                         </h4>
                       </div>
                     </div>
@@ -508,7 +508,7 @@ export default function Blogs() {
                       </div>
                       <div className={"framer-1wxsza5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1eung3n":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                         <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1eung3n, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                          {"California"}
+                          {"Santiago"}
                         </h4>
                       </div>
                     </div>
@@ -565,7 +565,7 @@ export default function Blogs() {
                       </div>
                       <div className={"framer-1wxsza5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1eung3n":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                         <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1eung3n, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                          {"California"}
+                          {"Santiago"}
                         </h4>
                       </div>
                     </div>
@@ -622,7 +622,7 @@ export default function Blogs() {
                       </div>
                       <div className={"framer-1wxsza5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1eung3n":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                         <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1eung3n, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                          {"California"}
+                          {"Santiago"}
                         </h4>
                       </div>
                     </div>
@@ -679,7 +679,7 @@ export default function Blogs() {
                       </div>
                       <div className={"framer-1wxsza5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1eung3n":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                         <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1eung3n, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                          {"California"}
+                          {"Santiago"}
                         </h4>
                       </div>
                     </div>
@@ -736,7 +736,7 @@ export default function Blogs() {
                       </div>
                       <div className={"framer-1wxsza5"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1eung3n":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                         <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1eung3n, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                          {"California"}
+                          {"Santiago"}
                         </h4>
                       </div>
                     </div>

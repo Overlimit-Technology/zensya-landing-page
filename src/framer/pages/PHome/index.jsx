@@ -9,7 +9,7 @@ import Udemy from './sections/Udemy';
 import KeyFeatures from './sections/KeyFeatures';
 import DepartmentMockup from './sections/DepartmentMockup';
 import Testimonials from './sections/Testimonials';
-import PricingPlan from './sections/PricingPlan';
+import Pricing from '../../../components/Pricing';
 import FAQs from './sections/FAQs';
 import NavbarDesktop1 from './sections/NavbarDesktop1';
 import NavbarDesktop from './sections/NavbarDesktop';
@@ -30,7 +30,7 @@ export default function PHome() {
           <DepartmentMockup />
           <Integraciones />
           <Testimonials />
-          <PricingPlan />
+          <Pricing />
           <FAQs />
           <NavbarDesktop1 />
           <NavbarDesktop />

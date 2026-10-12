@@ -109,7 +109,7 @@ export default function Testimonials() {
               <div className={"framer-1xpleh2"}>
                 <div className={"framer-1vfp0j3"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Emily Mate"}
+                    {"Emilia Morales"}
                   </h5>
                 </div>
                 <div className={"framer-1rg9fme"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -159,7 +159,7 @@ export default function Testimonials() {
               <div className={"framer-mauard"}>
                 <div className={"framer-j64fbn"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Steve Smith"}
+                    {"Esteban Silva"}
                   </h5>
                 </div>
                 <div className={"framer-bogvvm"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -220,7 +220,7 @@ export default function Testimonials() {
               <div className={"framer-ybr1ln"}>
                 <div className={"framer-636fvi"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Jacob Jones"}
+                    {"Joaquín Jara"}
                   </h5>
                 </div>
                 <div className={"framer-1cf47n0"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -270,7 +270,7 @@ export default function Testimonials() {
               <div className={"framer-6k4bn1"}>
                 <div className={"framer-1n98w22"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Jerome Bell"}
+                    {"Jorge Becerra"}
                   </h5>
                 </div>
                 <div className={"framer-wb77tf"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>

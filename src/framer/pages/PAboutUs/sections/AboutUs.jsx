@@ -310,21 +310,21 @@ export default function AboutUs() {
                   <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                     <div className={"framer-taj9ui"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                       <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"600","--framer-line-height":"17.13px","--framer-text-color":"rgb(7, 11, 3)"}} className={"framer-text"}>
-                        {"Johnson Deo"}
+                        {"Rodrigo Soto"}
                       </p>
                     </div>
                   </div>
                   <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                     <div className={"framer-taj9ui"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                       <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"600","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(7, 11, 3)"}} className={"framer-text"}>
-                        {"Johnson Deo"}
+                        {"Rodrigo Soto"}
                       </p>
                     </div>
                   </div>
                   <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                     <div className={"framer-taj9ui"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                       <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"600","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(7, 11, 3)"}} className={"framer-text"}>
-                        {"Johnson Deo"}
+                        {"Rodrigo Soto"}
                       </p>
                     </div>
                   </div>
@@ -366,21 +366,21 @@ export default function AboutUs() {
                 <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                   <div className={"framer-1678acn"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                     <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"28.56px","--framer-font-weight":"600","--framer-text-color":"rgb(7, 11, 3)"}} className={"framer-text"}>
-                      {"Hola Johnson 👋🏻"}
+                      {"Hola Rodrigo 👋🏻"}
                     </p>
                   </div>
                 </div>
                 <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                   <div className={"framer-1678acn"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                     <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"10px","--framer-font-weight":"600","--framer-text-color":"rgb(7, 11, 3)"}} className={"framer-text"}>
-                      {"Hola Johnson 👋🏻"}
+                      {"Hola Rodrigo 👋🏻"}
                     </p>
                   </div>
                 </div>
                 <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                   <div className={"framer-1678acn"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                     <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"17px","--framer-font-weight":"600","--framer-text-color":"rgb(7, 11, 3)"}} className={"framer-text"}>
-                      {"Hola Johnson 👋🏻"}
+                      {"Hola Rodrigo 👋🏻"}
                     </p>
                   </div>
                 </div>
@@ -1254,21 +1254,21 @@ export default function AboutUs() {
                 <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                   <div className={"framer-k628nf"} data-framer-name={"Web"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                     <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"9.99px","--framer-font-weight":"300","--framer-line-height":"15.71px","--framer-text-alignment":"center","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                      {"Web"}
+                      {"Mié"}
                     </p>
                   </div>
                 </div>
                 <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                   <div className={"framer-k628nf"} data-framer-name={"Web"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                     <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"5.654377431906615px","--framer-text-alignment":"center","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                      {"Web"}
+                      {"Mié"}
                     </p>
                   </div>
                 </div>
                 <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                   <div className={"framer-k628nf"} data-framer-name={"Web"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                     <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"6px","--framer-font-weight":"300","--framer-line-height":"9.169260700389106px","--framer-text-alignment":"center","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                      {"Web"}
+                      {"Mié"}
                     </p>
                   </div>
                 </div>
@@ -2674,21 +2674,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-178kd8k"} data-framer-name={"Leasie Watson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Leasie Watson"}
+                          {"Catalina Muñoz"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-178kd8k"} data-framer-name={"Leasie Watson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Leasie Watson"}
+                          {"Catalina Muñoz"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-178kd8k"} data-framer-name={"Leasie Watson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Leasie Watson"}
+                          {"Catalina Muñoz"}
                         </p>
                       </div>
                     </div>
@@ -2864,21 +2864,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-92vn"} data-framer-name={"Cameron Williamson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Cameron Williamson"}
+                          {"Cristóbal Vergara"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-92vn"} data-framer-name={"Cameron Williamson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Cameron Williamson"}
+                          {"Cristóbal Vergara"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-92vn"} data-framer-name={"Cameron Williamson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Cameron Williamson"}
+                          {"Cristóbal Vergara"}
                         </p>
                       </div>
                     </div>
@@ -3054,21 +3054,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-lvjdnh"} data-framer-name={"Wade Warren"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Wade Warren"}
+                          {"Gonzalo Vidal"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-lvjdnh"} data-framer-name={"Wade Warren"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Wade Warren"}
+                          {"Gonzalo Vidal"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-lvjdnh"} data-framer-name={"Wade Warren"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Wade Warren"}
+                          {"Gonzalo Vidal"}
                         </p>
                       </div>
                     </div>
@@ -3269,21 +3269,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-11sfp9w"} data-framer-name={"Jenny Wilson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Jenny Wilson"}
+                          {"Josefa Araya"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-11sfp9w"} data-framer-name={"Jenny Wilson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Jenny Wilson"}
+                          {"Josefa Araya"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-11sfp9w"} data-framer-name={"Jenny Wilson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Jenny Wilson"}
+                          {"Josefa Araya"}
                         </p>
                       </div>
                     </div>
@@ -3482,21 +3482,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-5arqe7"} data-framer-name={"Ronald Richards"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Ronald Richards"}
+                          {"Raúl Ramírez"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-5arqe7"} data-framer-name={"Ronald Richards"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Ronald Richards"}
+                          {"Raúl Ramírez"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-5arqe7"} data-framer-name={"Ronald Richards"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Ronald Richards"}
+                          {"Raúl Ramírez"}
                         </p>
                       </div>
                     </div>
@@ -3695,21 +3695,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-1dm2u9i"} data-framer-name={"Kristin Watson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Kristin Watson"}
+                          {"Camila Fernández"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-1dm2u9i"} data-framer-name={"Kristin Watson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Kristin Watson"}
+                          {"Camila Fernández"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-1dm2u9i"} data-framer-name={"Kristin Watson"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Kristin Watson"}
+                          {"Camila Fernández"}
                         </p>
                       </div>
                     </div>
@@ -3908,21 +3908,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-18zc5a0"} data-framer-name={"Albert Flores"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Albert Flores"}
+                          {"Alberto Flores"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-18zc5a0"} data-framer-name={"Albert Flores"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Albert Flores"}
+                          {"Alberto Flores"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-18zc5a0"} data-framer-name={"Albert Flores"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Albert Flores"}
+                          {"Alberto Flores"}
                         </p>
                       </div>
                     </div>
@@ -4121,21 +4121,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-7kcdsd"} data-framer-name={"Jacob Jones"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Jacob Jones"}
+                          {"Joaquín Jara"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-7kcdsd"} data-framer-name={"Jacob Jones"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Jacob Jones"}
+                          {"Joaquín Jara"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-7kcdsd"} data-framer-name={"Jacob Jones"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Jacob Jones"}
+                          {"Joaquín Jara"}
                         </p>
                       </div>
                     </div>
@@ -4334,21 +4334,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-1qsc937"} data-framer-name={"Ralph Edwards"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Ralph Edwards"}
+                          {"Rafael Espinoza"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-1qsc937"} data-framer-name={"Ralph Edwards"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Ralph Edwards"}
+                          {"Rafael Espinoza"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-1qsc937"} data-framer-name={"Ralph Edwards"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Ralph Edwards"}
+                          {"Rafael Espinoza"}
                         </p>
                       </div>
                     </div>
@@ -4549,21 +4549,21 @@ export default function AboutUs() {
                     <div className={"ssr-variant hidden-1fx0l0z hidden-1075j2l"}>
                       <div className={"framer-enia0m"} data-framer-name={"Devon Lane"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"11.42px","--framer-font-weight":"300","--framer-line-height":"17.13px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Devon Lane"}
+                          {"Diego Lagos"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1075j2l"}>
                       <div className={"framer-enia0m"} data-framer-name={"Devon Lane"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"4px","--framer-font-weight":"300","--framer-line-height":"6.165466926070039px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Devon Lane"}
+                          {"Diego Lagos"}
                         </p>
                       </div>
                     </div>
                     <div className={"ssr-variant hidden-1jxqkxv hidden-1fx0l0z"}>
                       <div className={"framer-enia0m"} data-framer-name={"Devon Lane"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7px","--framer-font-weight":"300","--framer-line-height":"9.998054474708171px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"Devon Lane"}
+                          {"Diego Lagos"}
                         </p>
                       </div>
                     </div>

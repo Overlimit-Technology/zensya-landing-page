@@ -150,7 +150,7 @@ export default function ContactUs() {
                 </div>
                 <div className={"framer-15ifkkd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"3891 Ranchview Dr. Richardson, California 62639"}
+                    {"Av. Providencia 1234, Providencia, Santiago"}
                   </h4>
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function ContactUs() {
                 </div>
                 <div className={"framer-1hzsi2o"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"(308) 555-0121"}
+                    {"+56 9 3080 1213"}
                   </h4>
                 </div>
               </div>
@@ -256,7 +256,7 @@ export default function ContactUs() {
               <div className={"framer-ssy5z5"} data-border={"true"}>
                 <div className={"framer-1f9b5h8"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Alexa Mate"}
+                    {"Alejandra Mella"}
                   </h5>
                 </div>
               </div>
@@ -270,7 +270,7 @@ export default function ContactUs() {
               <div className={"framer-hqo2ob"} data-border={"true"}>
                 <div className={"framer-1rrq4u3"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"alexa.mate@ejemplo.com"}
+                    {"alejandra.mella@ejemplo.cl"}
                   </h5>
                 </div>
               </div>
@@ -284,7 +284,7 @@ export default function ContactUs() {
               <div className={"framer-ztdrao"} data-border={"true"}>
                 <div className={"framer-1cv6seh"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"(308) 555-0121"}
+                    {"+56 9 3080 1213"}
                   </h5>
                 </div>
               </div>

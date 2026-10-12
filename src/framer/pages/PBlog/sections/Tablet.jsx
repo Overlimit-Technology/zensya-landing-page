@@ -103,7 +103,7 @@ export default function Tablet() {
                     </div>
                     <div className={"framer-ss6rnp"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
                       <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                        {"(405) 555-0128"}
+                        {"+56 9 4050 1284"}
                       </h5>
                     </div>
                   </div>
@@ -131,7 +131,7 @@ export default function Tablet() {
                     </div>
                     <div className={"framer-k8z0x6"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
                       <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                        {"3891 Ranchview Dr. Richardson, California 62639"}
+                        {"Av. Providencia 1234, Providencia, Santiago"}
                       </h5>
                     </div>
                   </div>

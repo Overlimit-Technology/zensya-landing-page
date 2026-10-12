@@ -2,18 +2,14 @@
 export default function KeyFeatures() {
   return (
     <section className={"framer-2swzsg"} data-framer-name={"Key Features"}>
-      <div className={"framer-8yt0wr"} data-framer-name={"Details"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0}}"}>
+      <div className={"framer-8yt0wr"} data-framer-name={"Details"}>
         <div className={"framer-1bar36b"}>
           <div className={"framer-wx0h45"}>
-            <div className={"framer-5nyzg8"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}} data-fx-inview={"{\"text\":true,\"trigger\":\"inview\",\"initial\":{\"opacity\":0,\"y\":10,\"blur\":5},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":1,\"delay\":0.2},\"stagger\":0.1}"}>
+            <div className={"framer-5nyzg8"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}}>
-                <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
-                  {"Funciones"}
-                </span>
+                <span>{"Funciones"}</span>
                 {" "}
-                <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
-                  {"clave"}
-                </span>
+                <span>{"clave"}</span>
               </h5>
             </div>
           </div>
@@ -44,11 +40,11 @@ export default function KeyFeatures() {
           <div className={"ssr-variant hidden-1lq1kow hidden-72rtr7"}>
             <div className={"framer-1r0j8wg"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h2 style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"36px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"126%","--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                {"Save Time By Having "}
+                {"Ahorra tiempo con todo "}
                 <span style={{"--framer-text-color":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 12, 4))"}} className={"framer-text"}>
                   <br className={"framer-text"} />
                 </span>
-                {"Everything On One Platform"}
+                {"en una sola plataforma"}
               </h2>
             </div>
           </div>
@@ -70,7 +66,7 @@ export default function KeyFeatures() {
       </div>
       <div className={"framer-qkdl79"} data-framer-name={"All Key Feature"}>
         <div className={"framer-1nvnii0"} data-framer-name={"Row_1"}>
-          <div className={"framer-qafvu1"} data-border={"true"} data-framer-name={"1"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0}}"}>
+          <div className={"framer-qafvu1"} data-border={"true"} data-framer-name={"1"}>
             <div className={"framer-n3p29u"}>
               <div className={"framer-d9e92u"}>
                 <div className={"framer-1hgeffi"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -113,9 +109,9 @@ export default function KeyFeatures() {
                 </div>
               </div>
             </div>
-            <div className={"framer-17keqha"} data-border={"true"} data-framer-name={"1"} style={{"willChange":"transform","opacity":"0","transform":"translateY(300px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":300},\"transition\":{\"type\":\"spring\",\"stiffness\":300,\"damping\":80,\"mass\":2,\"delay\":0}}"}>
+            <div className={"framer-17keqha"} data-border={"true"} data-framer-name={"1"}>
               <div className="framer-1lhr09e" data-framer-name="Médicos" style={{"imageRendering":"pixelated","flexShrink":"0"}}><svg viewBox="0 0 47 11" width="100%" height="100%" preserveAspectRatio="xMinYMid meet" style={{overflow:'visible'}}><text x="1" y="9.42" fontSize="11.38" fontFamily="Lexend, sans-serif" fontWeight="600" fill="var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))">{"Médicos"}</text></svg></div>
-              <div className={"framer-nugja9"} data-framer-name={"Frame 1000001159"} style={{"willChange":"transform","opacity":"0","transform":"translateY(300px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":300},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":2,\"delay\":0.5}}"}>
+              <div className={"framer-nugja9"} data-framer-name={"Frame 1000001159"}>
                 <div className={"framer-1ovicu1"} data-framer-name={"Frame 1000001158"}>
                   <div className={"framer-1cfc994"} data-border={"true"} data-framer-name={"Input"}>
                     <div className={"framer-1iz8mqe"} data-framer-name={"Frame 34"}>
@@ -231,7 +227,7 @@ export default function KeyFeatures() {
                     <div className={"framer-6795n6"} data-framer-name={"Frame 1000000940"}>
                       <div className={"framer-wvgoi9"} data-framer-name={"4517 Washington Ave. Manchester, Hawaii 324456"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7.9px","--framer-font-weight":"300","--framer-line-height":"11.86px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"4517 Washington Ave. Manchester, Hawaii 324456"}
+                          {"Av. Apoquindo 4499, Las Condes, Santiago"}
                         </p>
                       </div>
                     </div>
@@ -286,7 +282,7 @@ export default function KeyFeatures() {
                     <div className={"framer-82r2qp"} data-framer-name={"Frame 1000000940"}>
                       <div className={"framer-feeber"} data-framer-name={"1901 Thornridge Cir. Shiloh, Hawaii 81063"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"7.9px","--framer-font-weight":"300","--framer-line-height":"11.86px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"1901 Thornridge Cir. Shiloh, Hawaii 81063"}
+                          {"Av. Irarrázaval 2821, Ñuñoa, Santiago"}
                         </p>
                       </div>
                     </div>
@@ -614,7 +610,7 @@ export default function KeyFeatures() {
               </div>
             </div>
           </div>
-          <div className={"framer-tynu7c"} data-border={"true"} data-framer-name={"2"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0}}"}>
+          <div className={"framer-tynu7c"} data-border={"true"} data-framer-name={"2"}>
             <div className={"framer-czxta9"}>
               <div className={"framer-za4hkw"}>
                 <div className={"framer-1q5xi9x"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -657,7 +653,7 @@ export default function KeyFeatures() {
                 </div>
               </div>
             </div>
-            <div className={"framer-16a7i84"} data-border={"true"} data-framer-name={"2"} style={{"willChange":"transform","opacity":"0","transform":"translateY(300px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":300},\"transition\":{\"type\":\"spring\",\"stiffness\":300,\"damping\":80,\"mass\":2,\"delay\":0}}"}>
+            <div className={"framer-16a7i84"} data-border={"true"} data-framer-name={"2"}>
               <div className={"framer-y7hni0"} data-framer-name={"Frame 1171275542"}>
                 <div className={"framer-1s1nmzg"} data-framer-name={"Appointments"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"18.55px","--framer-font-weight":"600","--framer-line-height":"27.83px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
@@ -890,7 +886,7 @@ export default function KeyFeatures() {
           </div>
         </div>
         <div className={"framer-d7i7jf"} data-framer-name={"Row_2"}>
-          <div className={"framer-151d49g"} data-border={"true"} data-framer-name={"1"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0}}"}>
+          <div className={"framer-151d49g"} data-border={"true"} data-framer-name={"1"}>
             <div className={"framer-1nnu13i"}>
               <div className={"framer-alerv9"}>
                 <div className={"framer-ra32pc"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -933,9 +929,9 @@ export default function KeyFeatures() {
                 </div>
               </div>
             </div>
-            <div className={"framer-1a06x6w"} data-border={"true"} data-framer-name={"3"} style={{"willChange":"transform","opacity":"0","transform":"translateY(300px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":300},\"transition\":{\"type\":\"spring\",\"stiffness\":300,\"damping\":80,\"mass\":2,\"delay\":0}}"}>
+            <div className={"framer-1a06x6w"} data-border={"true"} data-framer-name={"3"}>
               <div className="framer-1x29msu" data-framer-name="Empleados" style={{"imageRendering":"pixelated","flexShrink":"0"}}><svg viewBox="0 0 64 12" width="100%" height="100%" preserveAspectRatio="xMinYMid meet" style={{overflow:'visible'}}><text x="0" y="9" fontSize="12.16" fontFamily="Lexend, sans-serif" fontWeight="600" fill="var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))">{"Empleados"}</text></svg></div>
-              <div className={"framer-f6zqhk"} data-framer-name={"Frame 1000001159"} style={{"willChange":"transform","opacity":"0","transform":"translateY(300px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":300},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":2,\"delay\":0.5}}"}>
+              <div className={"framer-f6zqhk"} data-framer-name={"Frame 1000001159"}>
                 <div className={"framer-j1flkt"} data-framer-name={"Frame 1000001158"}>
                   <div className={"framer-1emazz2"} data-border={"true"} data-framer-name={"Input"}>
                     <div className={"framer-18uqtly"} data-framer-name={"Frame 34"}>
@@ -1065,7 +1061,7 @@ export default function KeyFeatures() {
                     <div className={"framer-15eq1iq"} data-framer-name={"Frame 1000000941"}>
                       <div className={"framer-16x9zhn"} data-framer-name={"6391 Elgin St. Celina, Delaware 10299"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"8px","--framer-font-weight":"300","--framer-line-height":"12px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"6391 Elgin St. Celina, Delaware 10299"}
+                          {"Los Leones 1035, Providencia, Santiago"}
                         </p>
                       </div>
                     </div>
@@ -1127,7 +1123,7 @@ export default function KeyFeatures() {
                     <div className={"framer-oxl80f"} data-framer-name={"Frame 1000000942"}>
                       <div className={"framer-3r3w1m"} data-framer-name={"4140 Parker Rd. Allentown, New Mexico 31134"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                         <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"8px","--framer-font-weight":"300","--framer-line-height":"12px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                          {"4140 Parker Rd. Allentown, New Mexico 31134"}
+                          {"Av. Vicuña Mackenna 3830, Macul, Santiago"}
                         </p>
                       </div>
                     </div>
@@ -1549,7 +1545,7 @@ export default function KeyFeatures() {
               </div>
             </div>
           </div>
-          <div className={"framer-5bqq4w"} data-border={"true"} data-framer-name={"2"} style={{"willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0}}"}>
+          <div className={"framer-5bqq4w"} data-border={"true"} data-framer-name={"2"}>
             <div className={"framer-5n6774"}>
               <div className={"framer-11ep0pn"}>
                 <div className={"framer-mx41us"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
@@ -1592,7 +1588,7 @@ export default function KeyFeatures() {
                 </div>
               </div>
             </div>
-            <div className={"framer-krkt56"} data-framer-name={"4"} style={{"willChange":"transform","opacity":"0","transform":"translateY(300px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":300},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":2,\"delay\":0.5}}"}>
+            <div className={"framer-krkt56"} data-framer-name={"4"}>
               <div className={"framer-1998gge"} data-border={"true"} data-framer-name={"Frame 1171275528"}>
                 <div className={"framer-1yljyde"} data-framer-name={"Frame 1171275527"}>
                   <div className={"framer-1wyvprw"} data-framer-name={"Frame 1171275526"}>
@@ -1625,14 +1621,14 @@ export default function KeyFeatures() {
                         </div>
                       </div>
                       <div className={"framer-11b9lfx"} data-framer-name={"Frame 1000001088"}>
-                        <div className={"framer-javn7c"} data-framer-name={"Dianne Russell"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-javn7c"} data-framer-name={"Valentina Rojas"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"Dianne Russell"}
+                            {"Valentina Rojas"}
                           </p>
                         </div>
-                        <div className={"framer-sf20db"} data-framer-name={"(405) 555-0128"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-sf20db"} data-framer-name={"+56 9 4521 3847"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"9.64px","--framer-font-weight":"300","--framer-line-height":"14.46px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"(405) 555-0128"}
+                            {"+56 9 4521 3847"}
                           </p>
                         </div>
                       </div>
@@ -1653,14 +1649,14 @@ export default function KeyFeatures() {
                         </div>
                       </div>
                       <div className={"framer-dfzgpb"} data-framer-name={"Frame 1000001088"}>
-                        <div className={"framer-19n1d9i"} data-framer-name={"Kathryn Murphy"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-19n1d9i"} data-framer-name={"Isidora Muñoz"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"Kathryn Murphy"}
+                            {"Isidora Muñoz"}
                           </p>
                         </div>
-                        <div className={"framer-fdhubw"} data-framer-name={"(208) 555-0112"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-fdhubw"} data-framer-name={"+56 9 7823 4156"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"9.64px","--framer-font-weight":"300","--framer-line-height":"14.46px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"(208) 555-0112"}
+                            {"+56 9 7823 4156"}
                           </p>
                         </div>
                       </div>
@@ -1757,14 +1753,14 @@ export default function KeyFeatures() {
                         </div>
                       </div>
                       <div className={"framer-16j306o"} data-framer-name={"Frame 1000001088"}>
-                        <div className={"framer-1ygxzv4"} data-framer-name={"Dianne Russell"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-1ygxzv4"} data-framer-name={"Camila González"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"Dianne Russell"}
+                            {"Camila González"}
                           </p>
                         </div>
-                        <div className={"framer-eer2vg"} data-framer-name={"(205) 555-0100"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-eer2vg"} data-framer-name={"+56 9 6194 2783"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"9.64px","--framer-font-weight":"300","--framer-line-height":"14.46px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"(205) 555-0100"}
+                            {"+56 9 6194 2783"}
                           </p>
                         </div>
                       </div>
@@ -1785,14 +1781,14 @@ export default function KeyFeatures() {
                         </div>
                       </div>
                       <div className={"framer-1u01jdn"} data-framer-name={"Frame 1000001088"}>
-                        <div className={"framer-nezmfg"} data-framer-name={"Arlene McCoy"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-nezmfg"} data-framer-name={"Javiera Torres"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"Arlene McCoy"}
+                            {"Javiera Torres"}
                           </p>
                         </div>
-                        <div className={"framer-1u5rl1r"} data-framer-name={"(907) 555-0101"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
+                        <div className={"framer-1u5rl1r"} data-framer-name={"+56 9 8347 6192"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                           <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"9.64px","--framer-font-weight":"300","--framer-line-height":"14.46px","--framer-text-color":"rgb(var(--fx-ink-rgb))"}} className={"framer-text"}>
-                            {"(907) 555-0101"}
+                            {"+56 9 8347 6192"}
                           </p>
                         </div>
                       </div>

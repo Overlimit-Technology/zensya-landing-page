@@ -350,3 +350,107 @@ html[data-theme="dark"] .fx-sticky-nav nav { background: rgba(8, 11, 4, 0.86); }
   html[data-theme="dark"] .fx-int-card.is-logo .fx-int-icon:not(.is-wide) img.is-mono { width: 28px !important; height: 28px !important; }
   .fx-int-label { font-size: 12px !important; line-height: 16px !important; text-align: center; }
 }
+
+/* ======================= PÁGINA /preguntas-frecuentes ======================= */
+.fx-root .fx-faq { order: 0; position: relative; width: 100%; max-width: 1040px; margin: 0 auto; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 40px; padding: 160px 40px 96px; }
+.fx-faq-head .fx-int-title { font-size: 52px; line-height: 60px; }
+.fx-faq-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx-faq-cat { height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 40px; border: 1px solid var(--fx-line);
+  font-family: "Syne", sans-serif; font-weight: 600; font-size: 14px; color: var(--fx-muted); text-decoration: none;
+  transition: border-color .2s cubic-bezier(.27,0,.51,1), color .2s cubic-bezier(.27,0,.51,1); }
+.fx-faq-cat:hover { border-color: var(--fx-accent); color: var(--fx-text); }
+.fx-faq-groups { display: flex; flex-direction: column; gap: 40px; }
+.fx-faq-group { scroll-margin-top: 120px; }
+.fx-faq-group-title { margin: 0 0 12px; font-family: "Syne", sans-serif; font-weight: 700; font-size: 24px; line-height: 32px; color: var(--fx-text); }
+.fx-faq-list { border-top: 1px solid var(--fx-line); }
+.fx-faq-item { border-bottom: 1px solid var(--fx-line); scroll-margin-top: 120px; }
+.fx-faq-q { margin: 0; }
+.fx-root .fx-faq .fx-faq-q button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font-family: "Syne", sans-serif; font-weight: 600; font-size: 19px; line-height: 27px; color: var(--fx-text); }
+.fx-faq-q button:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 4px; border-radius: 8px; }
+.fx-faq-icon { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--fx-accent); color: var(--fx-accent);
+  transition: background-color .25s cubic-bezier(.27,0,.51,1), color .25s cubic-bezier(.27,0,.51,1), transform .3s cubic-bezier(.27,0,.51,1); }
+html:not([data-theme="dark"]) .fx-faq-icon { color: #00968c; }
+.fx-faq-q button:hover .fx-faq-icon, .fx-faq-item.is-open .fx-faq-icon { background: var(--fx-accent); color: #080b04; }
+.fx-faq-item.is-open .fx-faq-icon { transform: rotate(45deg); }
+.fx-faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.27,0,.51,1); }
+.fx-faq-item.is-open .fx-faq-a { grid-template-rows: 1fr; }
+.fx-faq-a > div { overflow: hidden; }
+.fx-faq-a p { margin: 0; padding: 0 64px 24px 0; font-family: "Lexend", sans-serif; font-size: 16px; line-height: 26px; color: var(--fx-muted); }
+.fx-faq-a a { color: var(--fx-accent-text, #00968c); font-weight: 500; }
+html[data-theme="dark"] .fx-faq-a a { color: var(--fx-accent); }
+.fx-faq-item:target .fx-faq-q button, .fx-faq-item.is-open .fx-faq-q button { color: var(--fx-text); }
+.fx-faq-cta { margin-top: 8px; }
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .fx-root .fx-faq { padding: 150px 64px 80px; }
+  .fx-faq-head .fx-int-title { font-size: 44px; line-height: 52px; }
+}
+@media (max-width: 809.98px) {
+  .fx-root .fx-faq { padding: 112px 16px 48px; gap: 28px; }
+  .fx-faq-head .fx-int-title { font-size: 32px; line-height: 40px; letter-spacing: -1px; }
+  .fx-faq-head .fx-int-title br { display: none; }
+  .fx-faq-cats { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .fx-faq-cats::-webkit-scrollbar { display: none; }
+  .fx-faq-cat { flex: none; }
+  .fx-faq-group-title { font-size: 20px; line-height: 28px; }
+  .fx-root .fx-faq .fx-faq-q button { font-size: 16px; line-height: 23px; padding: 18px 0; gap: 14px; }
+  .fx-faq-icon { width: 38px; height: 38px; }
+  .fx-faq-a p { padding-right: 0; font-size: 15px; line-height: 24px; }
+  .fx-faq-group, .fx-faq-item { scroll-margin-top: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-faq-a, .fx-faq-icon { transition: none; } }
+/* Flechas de la sección de preguntas de la Home: ahora son enlaces */
+.fx-root a.framer-17kq2bv { text-decoration: none; cursor: pointer; }
+
+/* ======================= FUNCIONES CLAVE EN MODO CLARO ======================= */
+/* Bordes suaves en vez de negro y sombra sutil (sin degradado sobre las capturas). */
+html:not([data-theme="dark"]) .fx-root [data-framer-name="All Key Feature"] [data-border="true"] { --border-color: rgba(13, 27, 42, 0.10) !important; }
+html:not([data-theme="dark"]) .fx-root .framer-qafvu1, html:not([data-theme="dark"]) .fx-root .framer-tynu7c,
+html:not([data-theme="dark"]) .fx-root .framer-151d49g, html:not([data-theme="dark"]) .fx-root .framer-5bqq4w {
+  box-shadow: 0 1px 2px rgba(13, 27, 42, 0.04), 0 14px 36px rgba(13, 27, 42, 0.06);
+}
+
+
+/* ======================= CTA FINAL: ESTRELLA INFERIOR COMPLETA ======================= */
+.fx-root .framer-14ywpb8 { translate: 0 -26px; }
+@media (min-width: 810px) and (max-width: 1199.98px) { .fx-root .framer-14ywpb8 { translate: 0 -54px; } }
+
+/* ======================= DEMO INTERACTIVA: ETIQUETA SIN CORTES ======================= */
+.dz-hint { flex-wrap: wrap; justify-content: center; text-align: center; max-width: calc(100% - 32px); height: auto; min-height: 0; line-height: 20px; white-space: normal; overflow: visible; box-sizing: border-box; }
+.dz-chart-card .dz-chart { align-items: flex-start; }
+
+/* Barra superior fija (no la "sticky"): fondo al hacer scroll */
+html.fx-scrolled .fx-root .framer-1em5j8w-container nav { background: rgba(244, 247, 249, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--fx-line); transition: background-color .2s; }
+html.fx-scrolled[data-theme="dark"] .fx-root .framer-1em5j8w-container nav { background: rgba(8, 11, 4, 0.86); }
+
+/* Home en tablet/móvil: la sección de Planes (componente propio) va en el mismo lugar que la original (order 8) */
+@media (max-width: 1199.98px) { .fx-root.fx-home #precios { order: 8; } }
+
+/* ======================= DEMO: ESTRELLAS DE ABAJO A LA IZQUIERDA ======================= */
+/* framer-eej3pb tiene z-index:1 en framer.css, lo que crea un stacking context aislado y
+   deja las estrellas siempre detrás de dz-wrap (z-index:2). Al anularlo con z-index:auto,
+   las estrellas (z-index:3) participan directamente en el contexto padre y quedan encima del panel.
+   overflow:visible en las estrellas evita que los rayos del sparkle queden recortados. */
+.fx-root .framer-eej3pb { z-index: auto !important; }
+.fx-root .framer-1sha71v, .fx-root .framer-1q0zrr { z-index: 3 !important; pointer-events: none; overflow: visible !important; }
+.fx-root .framer-1229079, .fx-root .framer-ow8gc7 { overflow: visible !important; }
+
+/* ======================= FUNCIONES CLAVE: SIN DEGRADADO EN CAPTURAS ======================= */
+/* framer.css aplica background: linear-gradient(...) sobre los contenedores de captura. Lo anulamos. */
+.fx-root .framer-17keqha, .fx-root .framer-16a7i84, .fx-root .framer-1a06x6w { background: none !important; }
+
+/* ======================= DEMO: ESTRELLAS ANCLADAS AL BORDE INFERIOR DEL PANEL ======================= */
+/* El panel cambia de alto según la altura de la pantalla (clamp con vh). Las estrellas tenían un "top" fijo,
+   así que en pantallas bajas quedaban fuera de la sección (overflow hidden) y se cortaban.
+   Ahora se calculan desde el alto real del panel: 135px = inicio del panel; 151px / 76px = distancia original al borde inferior.
+   En horizontal quedan centradas sobre el borde izquierdo del panel para no tapar su contenido. */
+.fx-root .framer-1sha71v { top: calc(135px + clamp(540px, calc(100vh - 150px), 740px) - 151px) !important; bottom: auto !important; }
+.fx-root .framer-1q0zrr { top: calc(135px + clamp(540px, calc(100vh - 150px), 740px) - 76px) !important; bottom: auto !important; }
+.fx-root .framer-1sha71v, .fx-root .framer-1q0zrr { left: clamp(4px, calc((100% - 1180px) / 2 - 30px), 127px) !important; }
+@media (max-width: 1199.98px) { .fx-root .framer-1sha71v, .fx-root .framer-1q0zrr { left: 34px !important; } }
+/* Panel angosto (menos de ~888px de ancho): el alto del panel usa otra fórmula */
+@media (max-width: 887.98px) {
+  .fx-root .framer-1sha71v { top: calc(135px + clamp(480px, calc(100svh - 130px), 700px) - 151px) !important; }
+  .fx-root .framer-1q0zrr { top: calc(135px + clamp(480px, calc(100svh - 130px), 700px) - 76px) !important; }
+}

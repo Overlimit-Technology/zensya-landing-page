@@ -9,7 +9,6 @@ const TABS = [
   ['resumen', 'Resumen'], ['pacientes', 'Pacientes'], ['citas', 'Citas'], ['medicos', 'Médicos'],
   ['departamentos', 'Departamentos'], ['empleados', 'Empleados'], ['farmacia', 'Farmacia'],
 ];
-const SPRING = '{"initial":{"opacity":0,"y":150},"transition":{"type":"spring","stiffness":70,"damping":25,"mass":2,"delay":0}}';
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -70,6 +69,7 @@ export default function ZensyaDemo() {
   const w = useWidth(root);
   const narrow = w < 760;
   const [tab, setTab] = useState('resumen');
+  const primeraVista = useRef(true); // la vista inicial se muestra sin animación de entrada
   const [citas, setCitas] = useState(D.CITAS);
   const [deps, setDeps] = useState(D.DEPARTAMENTOS);
   const [emps, setEmps] = useState(D.EMPLEADOS);
@@ -83,7 +83,7 @@ export default function ZensyaDemo() {
 
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2600); return () => clearTimeout(t); }, [toast]);
   const notify = (msg) => setToast({ msg, k: Date.now() });
-  const go = (t) => { setTab(t); setPaciente(null); setMedico(null); setCitaSel(null); };
+  const go = (t) => { primeraVista.current = false; setTab(t); setPaciente(null); setMedico(null); setCitaSel(null); };
 
   const guardarCita = (c) => {
     const p = D.PACIENTES.find((x) => x.id === c.pacienteId); const m = D.MEDICOS.find((x) => x.id === c.medicoId);
@@ -103,11 +103,11 @@ export default function ZensyaDemo() {
     setPaciente, setMedico, setCitaSel, setNueva, semana, setSemana, cambiarEstado };
 
   return (
-    <div className="dz-wrap" data-fx-inview={SPRING}>
+    <div className="dz-wrap">
       <div className="dz-hint"><span className="dz-hint-dot" />Demo interactiva · haz clic y explora el software</div>
       <div className={`fx-demo${narrow ? ' is-narrow' : ''}`} ref={root}>
         <Topbar tab={tab} go={go} ctx={ctx} />
-        <div className="dz-view" key={tab}>
+        <div className={`dz-view${!(tab === 'resumen' && primeraVista.current) ? ' dz-con-anim' : ''}`} key={tab}>
           {tab === 'resumen' && <Resumen ctx={ctx} />}
           {tab === 'pacientes' && <Pacientes ctx={ctx} />}
           {tab === 'citas' && <Citas ctx={ctx} />}
@@ -216,7 +216,7 @@ function Resumen({ ctx }) {
     <div className="dz-resumen">
       <div className="dz-hero">
         <div>
-          <h2 className="dz-hello">Hola Johnson <span className="dz-wave">👋</span></h2>
+          <h2 className="dz-hello">Hola {D.ME.name.split(' ')[0]} <span className="dz-wave">👋</span></h2>
           <p className="dz-hello-sub">{saludo} · {cap(D.HOY.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
         </div>
         <div className="dz-hero-actions">

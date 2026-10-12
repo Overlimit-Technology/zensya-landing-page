@@ -9,7 +9,7 @@ const int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
 
 export const AV = ['07', '08', '09', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '06', '11']
   .map((n) => `/framer-assets/${n}.png`);
-export const ME = { name: 'Johnson Deo', role: 'Admin', avatar: '/framer-assets/10.png' };
+export const ME = { name: 'Rodrigo Soto', role: 'Admin', avatar: '/framer-assets/10.png' };
 
 const phone = () => `+56 9 ${int(4000, 9999)} ${int(1000, 9999)}`;
 const rut = () => `${int(8, 24)}.${int(100, 999)}.${int(100, 999)}-${pick(['1', '2', '3', '4', '5', '6', '7', '8', '9', 'K'])}`;
