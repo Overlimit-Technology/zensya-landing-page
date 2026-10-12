@@ -52,7 +52,8 @@ export function initFx(root, bp = {}) {
     if (!cfg || !cfg.initial) return;
     const from = pick(cfg.initial);
     const to = pick(cfg.animate);
-    if (skip) return;
+    // sin animación: se muestra directo en su estado final (el HTML trae el estado inicial inline)
+    if (skip) { animate(el, to, { duration: 0 }); return; }
     animate(el, from, { duration: 0 });
     animate(el, to, spring(cfg.animate.transition));
   });

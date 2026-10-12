@@ -200,6 +200,9 @@ html[data-theme="dark"] .fx-int-cta { color: var(--fx-accent); }
 }
 /* El widget de calendario del hero es translúcido: en claro se le da base blanca para que se lea sobre la captura. */
 html:not([data-theme="dark"]) .fx-root .framer-vg3zuq [style*="--fx-glass"] { background-color: rgba(255, 255, 255, 0.92) !important; }
+/* Tarjeta "Citas" del hero: mantiene su fondo difuminado; el borde pasa de negro a uno más suave,
+   pero algo más marcado que el de las demás tarjetas para que se distinga del notebook. */
+.fx-root .framer-1diyx1z { --border-color: rgba(var(--fx-ink-rgb), 0.3) !important; }
 
 /* MacBook del hero en claro: el marco pasa a plateado (inversión) y la pantalla conserva su imagen. */
 /* Botón propio del bloque CTA (fondo azul marino en claro): texto blanco. */
@@ -413,8 +416,9 @@ html:not([data-theme="dark"]) .fx-root .framer-151d49g, html:not([data-theme="da
 
 
 /* ======================= CTA FINAL: ESTRELLA INFERIOR COMPLETA ======================= */
-.fx-root .framer-14ywpb8 { translate: 0 -26px; }
-@media (min-width: 810px) and (max-width: 1199.98px) { .fx-root .framer-14ywpb8 { translate: 0 -54px; } }
+/* El rectángulo (línea) y las otras estrellas suben lo mismo, para que todas sigan centradas sobre la línea */
+.fx-root .framer-14ywpb8, .fx-root .framer-8eafdu, .fx-root .framer-i22fw5, .fx-root .framer-rcl5uv { translate: 0 -26px; }
+@media (min-width: 810px) and (max-width: 1199.98px) { .fx-root .framer-14ywpb8, .fx-root .framer-8eafdu, .fx-root .framer-i22fw5, .fx-root .framer-rcl5uv { translate: 0 -54px; } }
 
 /* ======================= DEMO INTERACTIVA: ETIQUETA SIN CORTES ======================= */
 .dz-hint { flex-wrap: wrap; justify-content: center; text-align: center; max-width: calc(100% - 32px); height: auto; min-height: 0; line-height: 20px; white-space: normal; overflow: visible; box-sizing: border-box; }
@@ -426,6 +430,8 @@ html.fx-scrolled[data-theme="dark"] .fx-root .framer-1em5j8w-container nav { bac
 
 /* Home en tablet/móvil: la sección de Planes (componente propio) va en el mismo lugar que la original (order 8) */
 @media (max-width: 1199.98px) { .fx-root.fx-home #precios { order: 8; } }
+/* Los botones de Planes usan la misma tipografía que el resto de la sección (Lexend) */
+.fx-root #precios button { font-family: inherit; }
 
 /* ======================= DEMO: ESTRELLAS DE ABAJO A LA IZQUIERDA ======================= */
 /* framer-eej3pb tiene z-index:1 en framer.css, lo que crea un stacking context aislado y
@@ -440,17 +446,22 @@ html.fx-scrolled[data-theme="dark"] .fx-root .framer-1em5j8w-container nav { bac
 /* framer.css aplica background: linear-gradient(...) sobre los contenedores de captura. Lo anulamos. */
 .fx-root .framer-17keqha, .fx-root .framer-16a7i84, .fx-root .framer-1a06x6w { background: none !important; }
 
-/* ======================= DEMO: ESTRELLAS ANCLADAS AL BORDE INFERIOR DEL PANEL ======================= */
-/* El panel cambia de alto según la altura de la pantalla (clamp con vh). Las estrellas tenían un "top" fijo,
-   así que en pantallas bajas quedaban fuera de la sección (overflow hidden) y se cortaban.
-   Ahora se calculan desde el alto real del panel: 135px = inicio del panel; 151px / 76px = distancia original al borde inferior.
-   En horizontal quedan centradas sobre el borde izquierdo del panel para no tapar su contenido. */
-.fx-root .framer-1sha71v { top: calc(135px + clamp(540px, calc(100vh - 150px), 740px) - 151px) !important; bottom: auto !important; }
-.fx-root .framer-1q0zrr { top: calc(135px + clamp(540px, calc(100vh - 150px), 740px) - 76px) !important; bottom: auto !important; }
+/* ======================= DEMO: ESTRELLAS Y LÍNEAS DEBAJO DEL PANEL ======================= */
+/* El panel cambia de alto según la altura de la pantalla (clamp con vh), así que estrellas y líneas
+   se calculan desde su borde inferior (--dz-panel-bottom) para quedar siempre fuera del panel:
+   estrella de arriba 25px bajo el panel, la de abajo 75px más abajo (separación original).
+   La línea horizontal pasa por el centro de la estrella de arriba y el borde inferior del
+   rectángulo (680px de alto) por el de la de abajo. */
+.fx-root { --dz-panel-bottom: calc(135px + clamp(540px, calc(100vh - 150px), 740px)); }
+/* Panel angosto (menos de ~888px de ancho): el alto del panel usa otra fórmula */
+@media (max-width: 887.98px) { .fx-root { --dz-panel-bottom: calc(135px + clamp(480px, calc(100svh - 130px), 700px)); } }
+.fx-root .framer-1sha71v { top: calc(var(--dz-panel-bottom) + 25px) !important; bottom: auto !important; }
+.fx-root .framer-1q0zrr { top: calc(var(--dz-panel-bottom) + 100px) !important; bottom: auto !important; }
 .fx-root .framer-1sha71v, .fx-root .framer-1q0zrr { left: clamp(4px, calc((100% - 1180px) / 2 - 30px), 127px) !important; }
 @media (max-width: 1199.98px) { .fx-root .framer-1sha71v, .fx-root .framer-1q0zrr { left: 34px !important; } }
-/* Panel angosto (menos de ~888px de ancho): el alto del panel usa otra fórmula */
-@media (max-width: 887.98px) {
-  .fx-root .framer-1sha71v { top: calc(135px + clamp(480px, calc(100svh - 130px), 700px) - 151px) !important; }
-  .fx-root .framer-1q0zrr { top: calc(135px + clamp(480px, calc(100svh - 130px), 700px) - 76px) !important; }
+@media (min-width: 810px) {
+  .fx-root .framer-C5kXV .framer-ju4bga { top: calc(var(--dz-panel-bottom) + 55px) !important; bottom: auto !important; }
+  .fx-root .framer-C5kXV .framer-r5ih1r { top: calc(var(--dz-panel-bottom) - 549px) !important; }
+  /* espacio extra al final de la sección para que la estrella de abajo no se corte */
+  .fx-root .framer-C5kXV .framer-u1085q { padding-bottom: 200px !important; }
 }

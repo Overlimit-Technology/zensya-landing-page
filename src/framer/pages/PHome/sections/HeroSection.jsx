@@ -399,7 +399,7 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-      <div className={"framer-vg3zuq"} data-framer-name={"Image"}>
+      <div className={"framer-vg3zuq"} data-framer-name={"Image"} style={{"opacity":"0.001","transform":"translateY(150px)"}} data-fx-appear={"{\"initial\":{\"opacity\":0.001,\"x\":0,\"y\":150},\"animate\":{\"opacity\":1,\"x\":0,\"y\":0,\"transition\":{\"damping\":25,\"delay\":0.6,\"mass\":2,\"stiffness\":80,\"type\":\"spring\"}}}"}>
         <div className={"framer-14z0khd"} data-framer-name={"MacBook Air M3/Midnight"}>
           <div data-framer-component-type={"SVG"} data-framer-name={"Body Part"} parentsize={"0"} _constraints={"[object Object]"} rotation={"0"} shadows className={"framer-fu64sk"} aria-hidden={"true"} style={{"imageRendering":"pixelated","flexShrink":"0","fill":"rgba(0,0,0,1)","color":"rgba(0,0,0,1)"}}>
             <div className={"svgContainer"} style={{"width":"100%","height":"100%","aspectRatio":"inherit"}}>
@@ -466,7 +466,7 @@ export default function HeroSection() {
             </div>
           </div>
         </div>
-        <div className={"framer-xcp2ul"} data-framer-name={"Appointment"} style={{"opacity":"0.001","transform":"translateY(250px)"}} data-fx-appear={"{\"default\":{\"initial\":{\"opacity\":0.001,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"x\":0,\"y\":250},\"animate\":{\"opacity\":1,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"transition\":{\"damping\":25,\"delay\":0.9,\"mass\":2,\"stiffness\":70,\"type\":\"spring\"},\"x\":0,\"y\":0}}}"}>
+        <div className={"framer-xcp2ul"} data-framer-name={"Appointment"}>
           <div className={"framer-1diyx1z"} data-border={"true"} data-framer-name={"Rectangle 3463285"} />
           <div className={"ssr-variant hidden-1lq1kow hidden-y1d3ms"}>
             <div className={"framer-hsjnhd"} data-framer-name={"Appointments"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>

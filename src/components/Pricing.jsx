@@ -33,7 +33,7 @@ export default function Pricing() {
   };
 
   return (
-    <section className="relative overflow-hidden py-24" id="precios" style={{ isolation: 'isolate' }}>
+    <section className="relative overflow-hidden py-24" id="precios" style={{ isolation: 'isolate', fontFamily: '"Lexend", sans-serif' }}>
       {/* Ambient teal glow */}
       <div
         aria-hidden
@@ -55,15 +55,15 @@ export default function Pricing() {
             Planes y precios
           </span>
           <h2
-            className="mb-3 text-4xl font-bold tracking-tight md:text-5xl"
-            style={{ color: dark ? '#ffffff' : '#0A1F2E' }}
+            className="mb-3 text-4xl font-bold md:text-5xl"
+            style={{ color: dark ? '#ffffff' : '#0A1F2E', fontFamily: '"Syne", sans-serif', letterSpacing: '-2px', lineHeight: 1.25 }}
           >
             Invierte en la gestión de{' '}
-            <em className="font-serif italic text-[#54C5C5]">tu clínica</em>
+            <span className="text-[#54C5C5]">tu clínica</span>
           </h2>
           <p
             className="mb-10 text-lg"
-            style={{ color: dark ? 'rgba(255,255,255,0.45)' : '#4A6572' }}
+            style={{ color: dark ? 'rgba(255,255,255,0.45)' : '#4A6572', fontFamily: '"Syne", sans-serif', fontWeight: 500 }}
           >
             Sin contratos largos · Cancela cuando quieras
           </p>
@@ -189,7 +189,7 @@ export default function Pricing() {
                         <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#54C5C5]">
                           {label}
                         </p>
-                        <h3 className="text-lg font-bold leading-tight" style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E' }}>
+                        <h3 className="text-lg font-bold leading-tight" style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E', fontFamily: '"Syne", sans-serif' }}>
                           {plan.name}
                         </h3>
                       </div>
@@ -210,7 +210,7 @@ export default function Pricing() {
                           exit={{ opacity: 0, y: 10 }}
                           transition={{ duration: 0.2 }}
                           className="text-[58px] font-bold leading-none tracking-tight"
-                          style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E' }}
+                          style={{ color: pop ? '#ffffff' : dark ? '#E8F4FB' : '#0A1F2E', fontFamily: '"Syne", sans-serif' }}
                         >
                           {price}
                         </motion.span>
@@ -293,8 +293,8 @@ export default function Pricing() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-10 text-center text-sm"
-          style={{ color: dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}
+          className="text-center text-sm"
+          style={{ marginTop: 56, color: dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}
         >
           14 días de prueba gratuita incluidos · Sin tarjeta de crédito requerida
         </motion.p>
