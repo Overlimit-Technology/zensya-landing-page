@@ -9,13 +9,19 @@ import PJobDetails from "./framer/pages/PJobDetails";
 import PContactUs from "./framer/pages/PContactUs";
 import PIntegraciones from "./framer/pages/PIntegraciones";
 import PFAQ from "./framer/pages/PFAQ";
+import PPlanes from "./framer/pages/PPlanes";
 
 // Todas las páginas vienen recreadas desde Framer (src/framer/pages).
 // Las versiones anteriores siguen en src/pages por si las necesitas.
-// /faq queda como alias: redirige a /preguntas-frecuentes conservando el ancla
+// /faq y /about-us quedan como alias: redirigen a la ruta nueva conservando el ancla
 function FaqRedirect() {
   const { hash } = useLocation();
   return <Navigate to={`/preguntas-frecuentes${hash}`} replace />;
+}
+// /about-us y /como-te-ayudamos (nombres anteriores) redirigen a /soluciones
+function AboutRedirect() {
+  const { hash } = useLocation();
+  return <Navigate to={`/soluciones${hash}`} replace />;
 }
 
 export default function App() {
@@ -23,7 +29,10 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<PHome />} />
-        <Route path="/about-us" element={<PAboutUs />} />
+        <Route path="/soluciones" element={<PAboutUs />} />
+        <Route path="/about-us" element={<AboutRedirect />} />
+        <Route path="/como-te-ayudamos" element={<AboutRedirect />} />
+        <Route path="/planes" element={<PPlanes />} />
         <Route path="/pricing" element={<PPricing />} />
         <Route path="/pricing-plan" element={<PPricing />} />
         <Route path="/blog" element={<PBlog />} />

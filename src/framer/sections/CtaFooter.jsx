@@ -197,7 +197,7 @@ export default function CtaFooter() {
                   <div className={"framer-jb9tzv"} style={{"opacity":"1"}}>
                     <div className={"framer-wpncf"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(255, 255, 255))","transform":"none","opacity":"1"}}>
                       <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(255, 255, 255)))"}}>
-                        <a className={"framer-text framer-styles-preset-1hdjwhu"} data-styles-preset={"CYEhOnCaF"} href={"/about-us"}>
+                        <a className={"framer-text framer-styles-preset-1hdjwhu"} data-styles-preset={"CYEhOnCaF"} href={"/soluciones"}>
                           {"About Us"}
                         </a>
                       </h5>

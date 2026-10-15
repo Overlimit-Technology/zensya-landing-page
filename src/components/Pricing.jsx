@@ -298,6 +298,24 @@ export default function Pricing() {
         >
           14 días de prueba gratuita incluidos · Sin tarjeta de crédito requerida
         </motion.p>
+
+        {/* Comparativa completa en /planes */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.45 }}
+          className="mt-6 flex justify-center"
+        >
+          <a
+            href="/planes"
+            className="group/more inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5"
+            style={{ border: '1px solid rgba(84,197,197,0.45)', color: dark ? '#7FD8D8' : '#007f79', background: dark ? 'rgba(84,197,197,0.06)' : 'rgba(84,197,197,0.08)' }}
+          >
+            Más información
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/more:translate-x-0.5 group-hover/more:-translate-y-0.5" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );

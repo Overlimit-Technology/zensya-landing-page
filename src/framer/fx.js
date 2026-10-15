@@ -138,6 +138,84 @@ export function initFx(root, bp = {}) {
   window.addEventListener('scroll', onTop, { passive: true });
   cleanups.push(() => window.removeEventListener('scroll', onTop));
 
+  // 4c) Menú lateral en móvil/tablet. En Framer la hamburguesa es solo un ícono dentro de un link a "/",
+  // así que al tocarla volvía al inicio. Aquí se intercepta y abre un panel con los links del menú de escritorio.
+  const burgers = [...root.querySelectorAll('.framer-tyrklc-container')].map((c) => c.closest('a')).filter(Boolean);
+  if (burgers.length) {
+    const seen = new Set();
+    const links = [...root.querySelectorAll('[data-framer-name="Menu Option"] a')]
+      .map((a) => ({ href: a.getAttribute('href'), label: a.textContent.trim() }))
+      .filter((l) => l.href && l.label && !seen.has(l.href) && seen.add(l.href));
+    const here = window.location.pathname;
+    const drawer = document.createElement('div');
+    drawer.className = 'fx-drawer';
+    drawer.innerHTML = `
+      <div class="fx-drawer-backdrop" data-close></div>
+      <aside class="fx-drawer-panel" role="dialog" aria-modal="true" aria-label="Menú">
+        <div class="fx-drawer-head">
+          <a href="/" class="fx-drawer-logo" aria-label="Inicio"><img src="/framer-assets/zensya-mark.png" alt="" /></a>
+          <button type="button" class="fx-drawer-close" data-close aria-label="Cerrar menú">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <nav class="fx-drawer-links">
+          ${links.map((l, i) => `<a href="${l.href}" style="--i:${i}"${l.href === here ? ' class="is-current" aria-current="page"' : ''}>${l.label}</a>`).join('')}
+        </nav>
+        <div class="fx-drawer-actions" style="--i:${links.length}">
+          <a href="/" class="fx-drawer-btn is-ghost">Ingresar</a>
+          <a href="/contact-us" class="fx-drawer-btn">Hablemos</a>
+        </div>
+      </aside>`;
+    root.appendChild(drawer);
+
+    let lastFocus = null;
+    const setOpen = (open) => {
+      drawer.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('fx-drawer-lock', open);
+      burgers.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+      if (open) { lastFocus = document.activeElement; drawer.querySelector('.fx-drawer-close').focus(); }
+      else lastFocus?.focus?.();
+    };
+    const onBurger = (e) => { e.preventDefault(); setOpen(true); };
+    const onDrawer = (e) => { if (e.target.closest('[data-close]') || e.target.closest('a')) setOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false); };
+    burgers.forEach((b) => {
+      b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'Abrir menú'); b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', onBurger);
+    });
+    drawer.addEventListener('click', onDrawer);
+    window.addEventListener('keydown', onKey);
+    cleanups.push(() => {
+      burgers.forEach((b) => b.removeEventListener('click', onBurger));
+      window.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('fx-drawer-lock');
+      drawer.remove();
+    });
+  }
+
+  // 4d) Links a secciones de la Home ("/#precios"): con scroll suave y descontando la barra fija.
+  // Si ya se está en la Home se desplaza sin recargar; desde otra página se navega a "/" y se baja al llegar (abajo).
+  const irASeccion = (id, suave = true) => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const top = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 810 ? 80 : 100);
+    window.scrollTo({ top, behavior: suave && !skip ? 'smooth' : 'auto' });
+    return true;
+  };
+  const onHashLink = (e) => {
+    const a = e.target.closest?.('a[href^="/#"]');
+    if (!a || window.location.pathname !== '/') return;
+    const id = a.getAttribute('href').slice(2);
+    if (irASeccion(id)) { e.preventDefault(); history.replaceState(null, '', `/#${id}`); }
+  };
+  document.addEventListener('click', onHashLink);
+  cleanups.push(() => document.removeEventListener('click', onHashLink));
+  if (window.location.pathname === '/' && window.location.hash) {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const t = setTimeout(() => irASeccion(id), 450);
+    cleanups.push(() => clearTimeout(t));
+  }
+
   // 5) Capturas con versión clara/oscura según el tema
   const syncImgs = () => {
     const light = document.documentElement.dataset.theme !== 'dark';

@@ -1,0 +1,114 @@
+/* "¿Qué te quita más tiempo hoy?" (np-*): problemas → funcionalidades que los resuelven.
+   La vista de texto + demo reutiliza .ne-view / .ne-copy / .ne-stage de explorador.css. */
+.np { --dz-teal: #00bfb3; --dz-ink: #0d1b2a; --dz-card: #ffffff; --dz-soft: #f1f5f8; --dz-line: #e3e9ee; --dz-hover: #f6f9fb;
+  --dz-shadow: 0 1px 2px rgba(13, 27, 42, .04), 0 8px 24px rgba(13, 27, 42, .06);
+  --np-ease: cubic-bezier(.22, 1, .36, 1); --ne-ease: var(--np-ease);
+  width: 100%; max-width: 1320px; display: flex; flex-direction: column; gap: 64px; scroll-margin-top: 120px; }
+html[data-theme="dark"] .np { --dz-card: #141713; --dz-soft: rgba(255, 255, 255, .05); --dz-line: rgba(255, 255, 255, .09); --dz-hover: rgba(255, 255, 255, .05); --dz-shadow: none; }
+
+/* ---------- aparición al hacer scroll (una sola vez) ----------
+   .nx-reveal recibe .is-in desde useReveal; sus .rv entran con fade + 20px y el desfase de --d */
+.nx-reveal .rv { opacity: 0; transform: translateY(20px); }
+.nx-reveal.is-in .rv { animation: rv-in .8s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+@keyframes rv-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+/* ---------- problemas ---------- */
+.np-problems { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fx-root.fx-home .nx .np-problem { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 18px; border-radius: 20px; border: 1px solid var(--fx-line); cursor: pointer; text-align: left;
+  font: 500 16px/22px "Lexend", sans-serif; color: var(--fx-text);
+  background-color: rgba(var(--fx-bg-rgb), .6); background-image: linear-gradient(135deg, rgba(var(--fx-glass), 0) 0%, rgba(var(--fx-glass), .45) 100%);
+  transition: border-color .5s var(--np-ease), background-color .5s var(--np-ease), box-shadow .5s var(--np-ease), transform .5s var(--np-ease); }
+.fx-root.fx-home .nx .np-problem:hover { border-color: rgba(0, 191, 179, .6); box-shadow: 0 14px 30px rgba(13, 27, 42, .07); }
+.fx-root.fx-home .nx .nx-reveal.is-in .np-problem:hover { transform: translateY(-3px); }
+.fx-root.fx-home .nx .np-problem.is-on { border-color: var(--fx-accent); background-color: rgba(0, 191, 179, .1); background-image: none; box-shadow: 0 14px 34px rgba(0, 191, 179, .16); }
+.np-problem-ico { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(0, 191, 179, .12); color: var(--nx-teal-text);
+  transition: background-color .5s var(--np-ease), color .5s var(--np-ease), transform .6s var(--np-ease); }
+.np-problem.is-on .np-problem-ico { background: var(--fx-accent); color: #080b04; transform: rotate(-6deg); }
+.np button:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 3px; }
+
+/* ---------- respuesta ---------- */
+.np-answer { display: flex; flex-direction: column; gap: 40px; transition: opacity .3s var(--np-ease), transform .3s var(--np-ease); }
+.np-answer.is-leaving { opacity: 0; transform: translateY(-6px); }
+
+/* "Zensya lo resuelve con" arriba, centrado; los pasos centrados debajo */
+.np-answer-head { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 28px; border-bottom: 1px solid var(--fx-line); }
+.np-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 500 15px/22px "Lexend", sans-serif; color: var(--nx-teal-text); animation: np-in 1s var(--np-ease) both; }
+.np-steps { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.np-row { max-width: 100%; display: flex; align-items: center; justify-content: center; }
+
+.fx-root.fx-home .nx .np-step { position: relative; flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 18px 6px 8px; border-radius: 40px;
+  border: 1px solid var(--fx-line); background: rgba(var(--fx-bg-rgb), .6); cursor: pointer; overflow: hidden; text-align: left;
+  font: 500 14px/19px "Lexend", sans-serif; color: var(--fx-muted);
+  animation: np-in 1s var(--np-ease) var(--d) both;
+  transition: color .45s var(--np-ease), border-color .45s var(--np-ease), background-color .45s var(--np-ease); }
+.fx-root.fx-home .nx .np-step:hover { color: var(--fx-text); border-color: rgba(0, 191, 179, .6); }
+.fx-root.fx-home .nx .np-step.is-on { color: var(--fx-text); border-color: var(--fx-accent); background: rgba(0, 191, 179, .08); }
+.np-step-t { white-space: normal; }
+.np-step-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px; background: var(--dz-soft); color: var(--fx-muted);
+  transition: background-color .45s var(--np-ease), color .45s var(--np-ease); }
+.np-step.is-on .np-step-n { background: var(--fx-accent); color: #080b04; }
+.np-step-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--fx-accent); transform-origin: left; animation: np-bar linear both; }
+
+/* línea teal que une un paso con el siguiente: se dibuja de izquierda a derecha cuando aparece el paso */
+.np-link { flex: 0 0 auto; width: clamp(16px, 2.4vw, 36px); height: 2px; background: var(--fx-accent); opacity: .55; transform-origin: left;
+  animation: np-draw 1s var(--np-ease) var(--d) both; }
+
+.np-result { margin: 6px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 40px; font: 600 15px/22px "Syne", sans-serif; color: var(--nx-teal-text);
+  background-image: linear-gradient(90deg, rgba(0, 191, 179, .2), rgba(0, 191, 179, .04)); }
+
+@keyframes np-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes np-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes np-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1199.98px) {
+  .np-problems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* las filas de pasos se parten en más líneas si no caben, siempre centradas y sin scroll */
+  .np-row { flex-wrap: wrap; row-gap: 12px; }
+}
+
+/* ---------- móvil: pasos en una columna vertical centrada ---------- */
+@media (max-width: 809.98px) {
+  .np { gap: 40px; }
+  .np-problems { display: flex; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .np-problems::-webkit-scrollbar { display: none; }
+  .fx-root.fx-home .nx .np-problem { flex: none; width: 230px; scroll-snap-align: start; font-size: 15px; }
+  .np-answer { gap: 28px; }
+  .np-steps { gap: 0; }
+  .np-row { width: 100%; max-width: 340px; flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+  .np-row + .np-row::before { content: ""; align-self: center; width: 2px; height: 14px; background: var(--fx-accent); opacity: .55; }
+  .fx-root.fx-home .nx .np-step { width: 100%; justify-content: flex-start; }
+  .np-link { align-self: center; width: 2px; height: 14px; transform-origin: top; animation-name: np-draw-v; }
+  @keyframes np-draw-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+
+/* ---------- texto palabra por palabra (como la Home: fade + 10px + desenfoque, escalonado) ---------- */
+.tw { display: inline-block; animation: tw-in 1.1s cubic-bezier(.22, 1, .36, 1) var(--tw-d, 0s) both; }
+.nx-reveal:not(.is-in) .nx-h2 .tw { opacity: 0; animation: none; }
+.np .ne-name { animation: none; }
+@keyframes tw-in { from { opacity: 0; transform: translateY(10px); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ---------- cambio de paso: lo actual se desvanece y lo nuevo entra suave ---------- */
+.np .ne-view { transition: opacity .28s cubic-bezier(.22, 1, .36, 1), transform .28s cubic-bezier(.22, 1, .36, 1), filter .28s cubic-bezier(.22, 1, .36, 1); }
+.np .ne-view.is-leaving { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+.np .ne-stage { animation: np-stage-in 1.5s cubic-bezier(.22, 1, .36, 1) .25s both; }
+@keyframes np-stage-in { from { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ---------- progreso: tramos y pasos ya recorridos en teal ---------- */
+.np-link { opacity: .28; transition: opacity .6s cubic-bezier(.22, 1, .36, 1); }
+.np-link.is-done { opacity: 1; }
+.np-step.is-done .np-step-n { background: rgba(0, 191, 179, .18); color: var(--nx-teal-text); }
+.np-step.is-on .np-step-n { animation: np-halo 2.6s ease-in-out infinite; }
+@keyframes np-halo { 0%, 100% { box-shadow: 0 0 0 0 rgba(0, 191, 179, .35); } 50% { box-shadow: 0 0 0 7px rgba(0, 191, 179, 0); } }
+/* la entrada del paso no deja fijado el transform, así el hover puede elevarlo */
+.fx-root.fx-home .nx .np-step { animation-fill-mode: backwards; transition: color .45s var(--np-ease), border-color .45s var(--np-ease), background-color .45s var(--np-ease), transform .45s var(--np-ease), box-shadow .45s var(--np-ease); }
+.fx-root.fx-home .nx .np-step:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(13, 27, 42, .07); }
+.np-link { animation-fill-mode: backwards; }
+@media (max-width: 809.98px) { .np-link { opacity: .55; } .np-link.is-done { opacity: 1; } }
+
+/* ---------- reducir movimiento: sin animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nx-reveal .rv { opacity: 1; transform: none; }
+  .nx-reveal.is-in .rv, .np *, .np, .tw { animation: none !important; transition-duration: .01ms !important; }
+  .np-answer.is-leaving { opacity: 1; transform: none; }
+}

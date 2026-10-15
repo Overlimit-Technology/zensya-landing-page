@@ -14,10 +14,10 @@ import '@fontsource/inter/600.css';
 import './fx.css';
 import { initFx } from './fx';
 
-export default function FramerPage({ slug, breakpoints, children }) {
+export default function FramerPage({ slug, breakpoints, title = 'Zensya', children }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
-    document.title = 'Zensya';
+    document.title = title;
     window.scrollTo(0, 0);
     const cleanup = initFx(ref.current, breakpoints);
     return () => { cleanup(); };

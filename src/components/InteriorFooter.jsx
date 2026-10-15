@@ -1,6 +1,6 @@
 const FOOTER_COLS = [
   { title: "Producto", links: [{ label: "Novedades", to: "/" }, { label: "Planes", to: "/pricing" }, { label: "Blog", to: "/blog" }] },
-  { title: "Empresa", links: [{ label: "Sobre Nosotros", to: "/about-us" }, { label: "Carreras", to: "/careers" }, { label: "Contacto", to: "/contact-us" }] },
+  { title: "Empresa", links: [{ label: "Soluciones", to: "/soluciones" }, { label: "Carreras", to: "/careers" }, { label: "Contacto", to: "/contact-us" }] },
   { title: "Soporte", links: [{ label: "Centro de Ayuda", to: "/contact-us" }, { label: "Hablar con Soporte", to: "/contact-us" }, { label: "Estado del Sistema", to: "/" }] },
 ];
 

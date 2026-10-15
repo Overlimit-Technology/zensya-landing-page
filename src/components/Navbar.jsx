@@ -25,7 +25,7 @@ export default function Navbar() {
       </button>
       <div id="site-navigation" className="navbar-links" onClick={() => setOpen(false)}>
         <a className="navbar-link" href="/">Inicio</a>
-        <a className="navbar-link" href="/about-us">Módulos</a>
+        <a className="navbar-link" href="/soluciones">Módulos</a>
         <a className="navbar-link" href="/pricing">Plataforma</a>
         <a className="navbar-link" href="/blog">Recursos</a>
         <a className="navbar-link" href="/contact-us">Contacto</a>

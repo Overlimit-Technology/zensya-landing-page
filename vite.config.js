@@ -6,6 +6,7 @@ export default defineConfig({
   server: {
     open: true,   // abre el navegador solo al hacer npm run dev
     port: 5173,
+    allowedHosts: true, // acepta cualquier dominio (ej: enlaces de ngrok)
   },
   build: {
     outDir: 'dist',

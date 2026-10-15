@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 
 const LINKS = [
   { label: "Inicio", to: "/" },
-  { label: "Nosotros", to: "/about-us" },
+  { label: "Soluciones", to: "/soluciones" },
   { label: "Planes", to: "/pricing" },
   { label: "Blog", to: "/blog" },
   { label: "Carreras", to: "/careers" },
