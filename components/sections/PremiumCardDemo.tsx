@@ -8,6 +8,7 @@ import {
   useTransform,
   useMotionValue,
   useMotionValueEvent,
+  type MotionValue,
 } from 'framer-motion';
 import Image from 'next/image';
 
@@ -53,10 +54,10 @@ function CardFront({
   isMobile: boolean;
   hovered: boolean;
   glarePos: { x: number; y: number };
-  mouseRotX: ReturnType<typeof useSpring>;
-  mouseRotY: ReturnType<typeof useSpring>;
-  pX: ReturnType<typeof useTransform>;
-  pY: ReturnType<typeof useTransform>;
+  mouseRotX: MotionValue<number>;
+  mouseRotY: MotionValue<number>;
+  pX: MotionValue<number>;
+  pY: MotionValue<number>;
   onMouseMove: (e: React.MouseEvent<HTMLDivElement>) => void;
   onMouseEnter: () => void;
   onMouseLeave: () => void;

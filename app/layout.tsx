@@ -19,6 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // Necesario para que las imágenes de Open Graph y Twitter resuelvan a una URL
+  // absoluta en vez de a localhost.
+  metadataBase: new URL('https://www.zensya.cl'),
   title: 'Zensya — Software médico para clínicas',
   description: 'Software médico diseñado por médicos para optimizar la gestión clínica y administrativa de tu clínica. Potenciado con inteligencia artificial.',
   icons: {
