@@ -15,6 +15,7 @@ const ZensyaHelix = dynamic(() => import('@/components/sections/ZensyaHelix'));
 const ModuleTabs = dynamic(() => import('@/components/sections/ModuleTabs'));
 const PlatformIntegrations = dynamic(() => import('@/components/sections/PlatformIntegrations'));
 const Pricing = dynamic(() => import('@/components/sections/Pricing'));
+const PartnershipTeaser = dynamic(() => import('@/components/sections/PartnershipTeaser'));
 const Testimonials = dynamic(() => import('@/components/sections/Testimonials'));
 const Contact = dynamic(() => import('@/components/sections/Contact'));
 const FAQ = dynamic(() => import('@/components/sections/FAQ'));
@@ -41,6 +42,7 @@ export default function Home() {
       <PlatformIntegrations />
       <SectionDivider />
       <Pricing />
+      <PartnershipTeaser />
       <Testimonials />
       <Contact />
       <FAQ />

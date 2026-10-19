@@ -5,12 +5,18 @@ import Image from 'next/image';
 import { Menu, X, ArrowUpRight, Plus, Sun, Moon } from 'lucide-react';
 import { useState } from 'react';
 import { useHeroTheme } from '@/lib/hero-theme';
+import { loginUrl } from '@/lib/site';
 
+/**
+ * Rutas absolutas ('/#ancla' y no '#ancla') para que el navbar siga funcionando
+ * desde las páginas internas (/partnership, /legal/*), donde un ancla relativa
+ * no apuntaría a ninguna sección.
+ */
 const navLinks = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#beneficios', label: 'Beneficios' },
-  { href: '#precios', label: 'Precios' },
-  { href: '#paginas', label: 'Páginas' },
+  { href: '/#beneficios', label: 'Beneficios' },
+  { href: '/#precios', label: 'Precios' },
+  { href: '/#paginas', label: 'Páginas' },
+  { href: '/partnership', label: 'Partnership' },
 ];
 
 export default function Navbar() {
@@ -73,7 +79,7 @@ export default function Navbar() {
       >
         <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 md:gap-5">
           {/* Logo */}
-          <a href="#inicio" className="flex shrink-0 items-center">
+          <a href="/" className="flex shrink-0 items-center" aria-label="Zensya — ir al inicio">
             <motion.div style={{ height: logoHeight }} className="relative w-[170px] md:w-[205px]">
               <Image
                 src="/images/logo-zensya.png"
@@ -86,7 +92,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <div className={`hidden items-center justify-center gap-7 md:flex transition-colors duration-300 ${scrolled || heroTheme === 'light' ? 'text-foreground' : 'text-white'}`}>
+          <div className={`hidden items-center justify-center gap-6 md:flex transition-colors duration-300 ${scrolled || heroTheme === 'light' ? 'text-foreground' : 'text-white'}`}>
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -101,7 +107,7 @@ export default function Navbar() {
           {/* CTA buttons */}
           <div className="flex items-center gap-3">
             <a
-              href="#contacto"
+              href="/#contacto"
               className={`group hidden h-10 items-center gap-2.5 rounded-full px-5 text-base font-semibold whitespace-nowrap sm:inline-flex transition-all duration-300 ${
                 heroTheme === 'dark'
                   ? 'border border-white/25 bg-white/[0.08] text-white hover:bg-white/[0.14]'
@@ -115,7 +121,7 @@ export default function Navbar() {
               </span>
             </a>
             <a
-              href="https://app.zensya.cl/login"
+              href={loginUrl}
               className="btn-glow btn-glow-primary group inline-flex h-10 items-center gap-2.5 rounded-full bg-[#0A1F2E] px-5 text-base font-semibold text-white whitespace-nowrap"
             >
               <span>Iniciar sesión</span>
@@ -169,11 +175,18 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#contacto"
+              href="/#contacto"
               onClick={() => setMobileOpen(false)}
               className="rounded-xl px-4 py-2.5 text-[15px] font-medium text-primary transition-colors hover:bg-primary/8"
             >
               Obtén tu demo
+            </a>
+            <a
+              href={loginUrl}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-4 py-2.5 text-[15px] font-medium text-foreground transition-colors hover:bg-primary/8 hover:text-primary"
+            >
+              Iniciar sesión
             </a>
             <div className="mt-1 border-t border-border/40 pt-3">
               <button

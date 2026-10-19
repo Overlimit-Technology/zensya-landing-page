@@ -2873,3 +2873,190 @@ section.py-24 { padding-top: 100px; padding-bottom: 100px; }
 .dark [data-slot="accordion-content"] > div {
   color: rgba(255,255,255,0.55);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   19 ── Páginas legales (markdown renderizado)
+   Estilos del contenido de content/legal/*.md. Hereda los tokens de tema,
+   así que responde al modo claro/oscuro sin reglas .dark duplicadas.
+   ═══════════════════════════════════════════════════════════════════════ */
+.legal-prose {
+  color: hsl(var(--foreground) / 0.82);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.dark .legal-prose { color: rgba(255, 255, 255, 0.72); }
+
+.legal-prose > *:first-child { margin-top: 0; }
+
+.legal-prose h2 {
+  margin: 56px 0 18px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  scroll-margin-top: 140px;
+}
+.legal-prose h2:first-child { margin-top: 0; }
+.dark .legal-prose h2 { color: #E8F4FB; }
+
+.legal-prose h3 {
+  margin: 36px 0 12px;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--foreground);
+  scroll-margin-top: 140px;
+}
+.dark .legal-prose h3 { color: #CFE8F3; }
+
+.legal-prose p { margin: 0 0 18px; }
+
+.legal-prose strong { font-weight: 650; color: var(--foreground); }
+.dark .legal-prose strong { color: #E8F4FB; }
+
+.legal-prose a {
+  color: #2A9090;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(84, 197, 197, 0.45);
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.legal-prose a:hover { color: #54C5C5; text-decoration-color: #54C5C5; }
+.dark .legal-prose a { color: #7FD8D8; }
+
+.legal-prose ul,
+.legal-prose ol { margin: 0 0 20px; padding-left: 22px; }
+.legal-prose ul { list-style: none; padding-left: 0; }
+.legal-prose ul > li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 9px;
+}
+.legal-prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #54C5C5;
+}
+.legal-prose ol > li { margin-bottom: 9px; padding-left: 4px; }
+.legal-prose ol { list-style: decimal; }
+.legal-prose ol > li::marker { color: #54C5C5; font-weight: 600; }
+
+/* Tablas — scroll horizontal en móvil en vez de romper el layout */
+.legal-table-wrap {
+  margin: 0 0 26px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.legal-prose table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.legal-prose thead { background: rgba(84, 197, 197, 0.07); }
+.legal-prose th {
+  padding: 13px 16px;
+  text-align: left;
+  font-weight: 650;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2A9090;
+  white-space: nowrap;
+}
+.dark .legal-prose th { color: #7FD8D8; }
+.legal-prose td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+.legal-prose tbody tr:nth-child(even) { background: rgba(84, 197, 197, 0.025); }
+
+/* Blockquote — se usa para los «Pendiente de definición» y los avisos */
+.legal-prose blockquote {
+  margin: 0 0 26px;
+  padding: 18px 22px;
+  border-left: 3px solid #54C5C5;
+  border-radius: 0 14px 14px 0;
+  background: rgba(84, 197, 197, 0.07);
+  font-size: 15px;
+}
+.legal-prose blockquote > *:last-child { margin-bottom: 0; }
+.legal-prose blockquote strong { color: #2A9090; }
+.dark .legal-prose blockquote { background: rgba(84, 197, 197, 0.08); }
+.dark .legal-prose blockquote strong { color: #7FD8D8; }
+
+.legal-prose hr {
+  margin: 44px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.legal-prose code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(84, 197, 197, 0.1);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.875em;
+  color: #2A9090;
+}
+.dark .legal-prose code { color: #7FD8D8; background: rgba(84, 197, 197, 0.12); }
+
+@media (max-width: 640px) {
+  .legal-prose { font-size: 15.5px; }
+  .legal-prose h2 { font-size: 22px; margin-top: 44px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   20 ── Footer: contacto directo y redes sociales
+   ═══════════════════════════════════════════════════════════════════════ */
+.footer-contact-new {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.footer-mail-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-mail-new svg { color: #54C5C5; flex-shrink: 0; }
+
+.footer-social-new { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+.footer-social-new a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: #4A6572;
+  background: rgba(84, 197, 197, 0.07);
+  border: 1px solid rgba(84, 197, 197, 0.2);
+  transition: color 0.18s, background 0.18s, border-color 0.18s, transform 0.18s;
+}
+.footer-social-new a:hover {
+  color: #0A1F2E;
+  background: rgba(84, 197, 197, 0.18);
+  border-color: rgba(84, 197, 197, 0.45);
+  transform: translateY(-2px);
+}
+.dark .footer-social-new a {
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(84, 197, 197, 0.18);
+}
+.dark .footer-social-new a:hover {
+  color: #7FD8D8;
+  background: rgba(84, 197, 197, 0.14);
+  border-color: rgba(84, 197, 197, 0.4);
+}
