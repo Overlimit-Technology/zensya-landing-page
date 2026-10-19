@@ -1,0 +1,55 @@
+name: CI
+
+# Antes de este workflow el repositorio no tenía ninguna verificación
+# automática: `main` podía quedarse (y se quedó) sin poder construirse sin que
+# nadie se enterara hasta el siguiente despliegue en Netlify.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# El workflow sólo lee el repositorio.
+permissions:
+  contents: read
+
+# Un push nuevo a la misma PR cancela la ejecución anterior; en `main` se dejan
+# terminar todas para no perder el historial de qué commit rompió el build.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Typecheck y build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # El repositorio no fija versión de Node (no hay .nvmrc, .node-version ni
+      # campo `engines`), así que aquí se fija 22, que es la que se usa en
+      # local. Ver la descripción de la PR: conviene fijarla también para
+      # Netlify para que CI y el despliegue no se separen.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # `next build` también comprueba tipos, pero hacerlo antes y por separado
+      # da el error de tipos en segundos en vez de esperar al build entero.
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      # Informativo, no bloquea el merge: next.config.js tiene
+      # `eslint.ignoreDuringBuilds: true` y hay avisos preexistentes en `main`.
+      # Cuando estén limpios, quitar `continue-on-error` para que bloquee.
+      - name: Lint (informativo)
+        run: npm run lint
+        continue-on-error: true
