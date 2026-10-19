@@ -47,6 +47,44 @@ export const plans = [
   },
 ];
 
+// El precio anual también es POR MES (facturado una vez al año).
 export function getPlanPrice(plan, billingCycle) {
   return billingCycle === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice;
+}
+
+// Total que se paga al año con facturación anual
+export function getAnnualTotal(plan) {
+  return plan.yearlyPrice * 12;
+}
+
+// Cuánto se ahorra al año pagando anual en vez de mensual
+export function getAnnualSavings(plan) {
+  return (plan.monthlyPrice - plan.yearlyPrice) * 12;
+}
+
+// Descuento anual calculado (no escrito a mano), redondeado hacia abajo para no prometer de más
+export function getAnnualDiscountPercent(plan) {
+  return Math.floor((1 - plan.yearlyPrice / plan.monthlyPrice) * 100);
+}
+
+export function getMaxAnnualDiscountPercent() {
+  return Math.max(...plans.map(getAnnualDiscountPercent));
+}
+
+// Mensaje que llega ya escrito a WhatsApp (o al correo) al elegir un plan
+export function planMessage(plan, billingCycle) {
+  const price = getPlanPrice(plan, billingCycle);
+  const yearly = billingCycle === 'yearly';
+  const detail = yearly
+    ? `USD $${price}/mes facturado anualmente (USD $${getAnnualTotal(plan)} al año)`
+    : `USD $${price}/mes`;
+  return [
+    `Hola, me interesa el *plan ${plan.name}* de Zensya con facturación ${yearly ? 'anual' : 'mensual'}.`,
+    `Referencia de precio: ${detail}.`,
+    '',
+    'Mi clínica:',
+    '· Nombre:',
+    '· Ciudad:',
+    '· N° de profesionales:',
+  ].join('\n');
 }

@@ -10,6 +10,7 @@ import KeyFeatures from './sections/KeyFeatures';
 import DepartmentMockup from './sections/DepartmentMockup';
 import Testimonials from './sections/Testimonials';
 import Pricing from '../../../components/Pricing';
+import PartnershipTeaser from '../../PartnershipTeaser';
 import FAQs from './sections/FAQs';
 import NavbarDesktop1 from './sections/NavbarDesktop1';
 import NavbarDesktop from './sections/NavbarDesktop';
@@ -31,6 +32,7 @@ export default function PHome() {
           <Integraciones />
           <Testimonials />
           <Pricing />
+          <PartnershipTeaser />
           <FAQs />
           <NavbarDesktop1 />
           <NavbarDesktop />

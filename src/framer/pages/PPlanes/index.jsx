@@ -12,7 +12,8 @@ import NavbarDesktop from '../PHome/sections/NavbarDesktop';
 import Desktop from '../PHome/sections/Desktop';
 import Phone from '../PHome/sections/Phone';
 import Tablet from '../PHome/sections/Tablet';
-import { plans, getPlanPrice } from '../../../lib/plans';
+import { plans, getPlanPrice, getMaxAnnualDiscountPercent, planMessage } from '../../../lib/plans';
+import { contactLink, site } from '../../../lib/site';
 import { MODULOS, TODAS } from '../../funcionalidades-data';
 import { LIMITES, SEGMENTACION, SOPORTE, IA_MODULOS, IA_DESCUENTO_ENTERPRISE, AMPLIACIONES } from '../../planes-data';
 
@@ -41,6 +42,15 @@ const Ico = ({ n, s = 20 }) => { const C = Icons[n] || Icons.Sparkles; return <C
 
 const CTA_PLAN = { basic: 'Comenzar ahora', pro: 'Elegir Pro', enterprise: 'Contactar ventas' };
 
+// Abre WhatsApp (o un correo si no hay número configurado) con el plan y el ciclo ya escritos
+function PlanCta({ plan, ciclo }) {
+  const { href, channel } = contactLink(site.whatsapp.sales, planMessage(plan, ciclo), {
+    subject: `Plan ${plan.name} — facturación ${ciclo === 'yearly' ? 'anual' : 'mensual'}`,
+  });
+  const nueva = channel === 'whatsapp' ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  return <a className="pl-card-btn" href={href} {...nueva}>{CTA_PLAN[plan.id]} <ArrowUpRight size={16} aria-hidden="true" /></a>;
+}
+
 function Celda({ v }) {
   if (v === true) return <span className="pl-yes"><Check size={16} strokeWidth={3} aria-hidden="true" /><span className="pl-sr">Incluido</span></span>;
   if (v === false) return <span className="pl-no"><X size={15} strokeWidth={2.5} aria-hidden="true" /><span className="pl-sr">No incluido</span></span>;
@@ -59,7 +69,7 @@ function Contenido() {
         <p className="pl-sub" data-fx-inview={BLOQUE(0.2)}>Todas las funcionalidades lado a lado, para que elijas el plan que mejor se adapta a tu centro.</p>
         <div className="pl-toggle" role="group" aria-label="Ciclo de facturación" data-fx-inview={BLOQUE(0.3)}>
           <button type="button" aria-pressed={!anual} className={!anual ? 'is-on' : ''} onClick={() => setAnual(false)}>Mensual</button>
-          <button type="button" aria-pressed={anual} className={anual ? 'is-on' : ''} onClick={() => setAnual(true)}>Anual <span className="pl-save">-20%</span></button>
+          <button type="button" aria-pressed={anual} className={anual ? 'is-on' : ''} onClick={() => setAnual(true)}>Anual <span className="pl-save">-{getMaxAnnualDiscountPercent()}%</span></button>
         </div>
       </header>
 
@@ -72,7 +82,7 @@ function Contenido() {
             <p className="pl-card-desc">{p.description}</p>
             <p className="pl-count"><b>{INCLUIDAS[i]}</b> de {TOTAL} funcionalidades</p>
             <p className="pl-price"><b>${getPlanPrice(p, ciclo)}</b><span>/ mes{anual ? ', facturado anual' : ''}</span></p>
-            <a className="pl-card-btn" href="/contact-us">{CTA_PLAN[p.id]} <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <PlanCta plan={p} ciclo={ciclo} />
           </article>
         ))}
       </div>

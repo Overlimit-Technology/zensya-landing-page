@@ -10,16 +10,19 @@ export const CONTACTO = {
 export const COLUMNAS = [
   { titulo: 'Producto', links: [
     { label: 'Soluciones', href: '/soluciones' },
+    { label: 'Planes', href: '/planes' },
     { label: 'App móvil', href: '#' },
     { label: 'Configuración de API', href: '#' },
   ] },
   { titulo: 'Recursos', links: [
     { label: 'Centro de ayuda', href: '#' },
     { label: 'Seguridad', href: '#' },
+    { label: 'Partnership', href: '/partnership' },
   ] },
   { titulo: 'Legal', links: [
-    { label: 'Política de privacidad', href: '#' },
-    { label: 'Términos y condiciones', href: '#' },
+    { label: 'Política de privacidad', href: '/legal/privacidad' },
+    { label: 'Términos y condiciones', href: '/legal/terminos' },
+    { label: 'Política de cookies', href: '/legal/cookies' },
   ] },
 ];
 

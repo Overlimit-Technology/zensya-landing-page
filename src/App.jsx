@@ -10,6 +10,8 @@ import PContactUs from "./framer/pages/PContactUs";
 import PIntegraciones from "./framer/pages/PIntegraciones";
 import PFAQ from "./framer/pages/PFAQ";
 import PPlanes from "./framer/pages/PPlanes";
+import PPartnership from "./framer/pages/PPartnership";
+import PLegal from "./framer/pages/PLegal";
 
 // Todas las páginas vienen recreadas desde Framer (src/framer/pages).
 // Las versiones anteriores siguen en src/pages por si las necesitas.
@@ -45,6 +47,8 @@ export default function App() {
         <Route path="/integraciones" element={<PIntegraciones />} />
         <Route path="/preguntas-frecuentes" element={<PFAQ />} />
         <Route path="/faq" element={<FaqRedirect />} />
+        <Route path="/partnership" element={<PPartnership />} />
+        <Route path="/legal/:slug" element={<PLegal />} />
       </Routes>
     </BrowserRouter>
   );

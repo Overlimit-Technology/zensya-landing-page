@@ -496,3 +496,21 @@ html[data-theme="dark"] .fx-drawer-btn.is-ghost { color: var(--fx-accent); }
 @media (prefers-reduced-motion: reduce) {
   .fx-drawer-backdrop, .fx-drawer-panel, .fx-drawer-links a, .fx-drawer-actions { transition: none !important; }
 }
+
+/* ======================= CONTACTO: FORMULARIO REAL ======================= */
+/* Los campos ocupan las cajas originales de Framer (el borde lo sigue dibujando la caja). */
+.fx-root .fx-cf-input { display: block; width: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent; box-shadow: none;
+  font: 400 16px/1.5 "Syne", sans-serif; color: var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, var(--fx-text)); }
+/* Framer solo da tipografía a h1-h6/p: las etiquetas y campos recuperan la del diseño (Syne 16px) */
+.fx-root .framer-2i56nd label.framer-text, .fx-root .framer-2i56nd .fx-cf-input {
+  font-family: "Syne", sans-serif !important; font-size: 16px !important; font-weight: 400 !important; line-height: 1.5 !important; }
+.fx-root .framer-2i56nd label.framer-text { display: block; margin: 0; color: var(--framer-text-color); }
+.fx-root .fx-cf-input::placeholder { color: var(--fx-muted); opacity: .6; }
+.fx-root .fx-cf-textarea { height: 114px; resize: none; }
+.fx-root .framer-2i56nd [data-border="true"]:focus-within { --border-color: var(--fx-accent) !important; }
+.fx-root .framer-2i56nd [data-border="true"]:has([aria-invalid="true"]) { --border-color: #e5484d !important; }
+.fx-root .framer-2i56nd [role="button"] { cursor: pointer; }
+.fx-root .framer-2i56nd [role="button"]:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 3px; border-radius: 40px; }
+.fx-cf-note { margin: 0; font: 400 13px/19px "Lexend", sans-serif; color: var(--fx-muted); }
+.fx-cf-note.is-error { color: #e5484d; }
+.fx-cf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

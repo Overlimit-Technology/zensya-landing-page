@@ -1,0 +1,44 @@
+/* Bloque Partnership de la Home (ptz-*): tarjeta azul marino en ambos temas para destacarse de Precios. */
+.fx-root .ptz { position: relative; width: 100%; box-sizing: border-box; padding: 40px 100px 96px; font-family: "Lexend", sans-serif; }
+.ptz * { box-sizing: border-box; }
+.ptz h2, .ptz p, .ptz ul { margin: 0; }
+.ptz ul { padding: 0; list-style: none; }
+.ptz-card { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center;
+  padding: 56px; border-radius: 32px; color: #fff;
+  background: linear-gradient(150deg, #0f3d4a 0%, #0a2b38 45%, #071b2e 100%);
+  border: 1px solid rgba(0, 191, 179, .28);
+  box-shadow: 0 0 0 1px rgba(0, 191, 179, .08), 0 24px 70px rgba(0, 191, 179, .14), 0 8px 32px rgba(0, 0, 0, .3); }
+.ptz-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.ptz-tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 40px; font: 400 14px/20px "Syne", sans-serif;
+  color: #7fd8d8; background: rgba(0, 191, 179, .12); border: 1px solid rgba(0, 191, 179, .3); }
+.ptz-title { font: 700 42px/1.15 "Syne", sans-serif; letter-spacing: -1.5px; color: #fff; }
+.ptz-title span { color: #00bfb3; }
+.ptz-sub { font-size: 16px; line-height: 26px; color: rgba(255, 255, 255, .7); }
+.ptz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.ptz-btn { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 40px; font: 500 15px "Lexend", sans-serif; text-decoration: none;
+  background: #00bfb3; color: #071b2e; border: 1px solid #00bfb3; transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s; }
+.ptz-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 191, 179, .4); }
+.ptz-btn.is-ghost { background: transparent; color: #7fd8d8; border-color: rgba(127, 216, 216, .4); }
+.ptz-btn.is-ghost:hover { background: rgba(0, 191, 179, .1); box-shadow: none; }
+.ptz-btn:focus-visible { outline: 2px solid #7fd8d8; outline-offset: 3px; }
+.ptz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ptz-item { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 20px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(0, 191, 179, .16); }
+.ptz-ico { width: 40px; height: 40px; margin-bottom: 6px; display: grid; place-items: center; border-radius: 12px; color: #00bfb3; background: rgba(0, 191, 179, .14); border: 1px solid rgba(0, 191, 179, .28); }
+.ptz-item b { font: 700 17px/24px "Syne", sans-serif; color: #fff; }
+.ptz-item small { font-size: 13px; line-height: 19px; color: rgba(255, 255, 255, .6); }
+
+/* tablet/móvil: va justo después de Precios (order 8, igual que #precios) */
+@media (max-width: 1199.98px) {
+  .fx-root.fx-home .ptz { order: 8; padding: 24px 64px 80px; }
+  .ptz-card { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 44px; }
+}
+@media (max-width: 809.98px) {
+  .fx-root.fx-home .ptz { padding: 16px 16px 48px; }
+  .ptz-card { padding: 28px 20px; border-radius: 24px; }
+  .ptz-title { font-size: 30px; letter-spacing: -1px; }
+  .ptz-sub { font-size: 15px; line-height: 24px; }
+  .ptz-actions { flex-direction: column; align-self: stretch; }
+  .ptz-btn { justify-content: center; }
+  .ptz-grid { gap: 10px; }
+  .ptz-item { padding: 16px 14px; }
+}

@@ -40,7 +40,7 @@ export default function SiteFooter() {
         </nav>
       </div>
       <div className="sf-bottom">
-        <p>©2024 Zensya. Todos los derechos reservados.</p>
+        <p>©{new Date().getFullYear()} Zensya. Todos los derechos reservados.</p>
         {redes.length > 0 && (
           <ul className="sf-social" aria-label="Redes sociales">
             {redes.map((r) => (

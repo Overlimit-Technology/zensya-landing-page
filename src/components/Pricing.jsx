@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 import { Check, ArrowUpRight, Zap, Sparkles, Building2 } from 'lucide-react';
-import { getPlanPrice, plans } from '../lib/plans';
+import { getPlanPrice, getAnnualTotal, getAnnualSavings, getMaxAnnualDiscountPercent, planMessage, plans } from '../lib/plans';
+import { contactLink, openContact, site } from '../lib/site';
 import { useHeroTheme } from '../lib/hero-theme';
 
 const planMeta = {
@@ -16,20 +17,13 @@ export default function Pricing() {
   const dark = heroTheme === 'dark';
   const billingCycle = isYearly ? 'yearly' : 'monthly';
 
+  // Abre WhatsApp (o un correo, si no hay número configurado) con el plan elegido ya escrito
   const handleSelectPlan = (planId) => {
     const selectedPlan = plans.find((p) => p.id === planId);
     if (!selectedPlan) return;
-    window.dispatchEvent(
-      new CustomEvent('plan:selected', {
-        detail: {
-          id: selectedPlan.id,
-          name: selectedPlan.name,
-          billingCycle,
-          price: getPlanPrice(selectedPlan, billingCycle),
-        },
-      })
-    );
-    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    openContact(contactLink(site.whatsapp.sales, planMessage(selectedPlan, billingCycle), {
+      subject: `Plan ${selectedPlan.name} — facturación ${isYearly ? 'anual' : 'mensual'}`,
+    }));
   };
 
   return (
@@ -101,7 +95,7 @@ export default function Pricing() {
             >
               Anual
               <span className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ background: 'rgba(84,197,197,0.15)', color: '#54C5C5' }}>
-                −20%
+                −{getMaxAnnualDiscountPercent()}%
               </span>
             </button>
           </div>
@@ -220,13 +214,23 @@ export default function Pricing() {
                           USD
                         </span>
                         <span className="text-xs font-medium leading-tight" style={{ color: pop ? 'rgba(255,255,255,0.35)' : dark ? 'rgba(255,255,255,0.25)' : '#8DA4B0' }}>
-                          /{isYearly ? 'año' : 'mes'}
+                          /mes
                         </span>
                       </div>
                     </div>
-                    {isYearly && (
+                    {/* El precio anual también es por mes: se agrega el total del año y el ahorro */}
+                    {isYearly ? (
+                      <>
+                        <p className="mt-0.5 text-xs" style={{ color: pop ? 'rgba(255,255,255,0.38)' : dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}>
+                          Facturado anualmente: <strong className="font-semibold">${getAnnualTotal(plan)} USD/año</strong>
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium" style={{ color: '#54C5C5' }}>
+                          Ahorras ${getAnnualSavings(plan)} USD al año
+                        </p>
+                      </>
+                    ) : (
                       <p className="mt-0.5 text-xs" style={{ color: pop ? 'rgba(255,255,255,0.38)' : dark ? 'rgba(255,255,255,0.28)' : '#8DA4B0' }}>
-                        ${plan.monthlyPrice}/mes sin descuento
+                        Pagando anual baja a <strong className="font-semibold">${plan.yearlyPrice} USD/mes</strong>
                       </p>
                     )}
                   </div>
