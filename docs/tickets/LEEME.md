@@ -1,70 +1,71 @@
-# Tickets de soporte que llegan a WhatsApp (gratis)
+# Cómo les llegan los tickets de soporte
 
-El formulario de `/ayuda` funciona de dos maneras:
+Hay tres formas. Se pueden combinar.
 
-| Modo | Cómo se activa | Qué pasa al enviar |
-|---|---|---|
-| **Básico** (el de hoy) | No hay que hacer nada | Se abre WhatsApp de soporte con el ticket ya escrito y la persona solo presiona enviar. Si no hay número de WhatsApp configurado, se abre un correo. El adjunto se manda en ese mismo chat. |
-| **Automático** | Configurar `VITE_TICKET_ENDPOINT` (pasos abajo) | El ticket se guarda en una planilla de Google, el adjunto en Google Drive, y al equipo **le llega un WhatsApp** con el resumen. La persona recibe un correo con su número de ticket. |
+| | Cómo llega | Costo | Qué hay que hacer |
+|---|---|---|---|
+| **A. WhatsApp directo** (activo) | Al enviar el ticket se abre el WhatsApp del cliente con el mensaje ya escrito a **su número de soporte**. El cliente presiona enviar y les llega como cualquier WhatsApp. | Gratis | Poner el número en `src/lib/site.js` → `whatsapp.soporte` (o `VITE_WHATSAPP_SUPPORT`). |
+| **B. Aviso automático por Telegram** | El ticket se guarda solo en una planilla de Google y les llega un aviso al Telegram del equipo, sin que el cliente apriete nada. | Gratis | 15 minutos, pasos abajo. |
+| **C. Aviso automático por WhatsApp** | Igual que B, pero el aviso llega por WhatsApp con la API oficial de Meta. | Meta cobra cada aviso (centavos de dólar) | Cuenta de Meta Business y una plantilla aprobada. |
 
-El modo automático usa tres servicios gratuitos: **Google Apps Script**, **Google Sheets** y **CallMeBot** (aviso por WhatsApp).
+> CallMeBot, el servicio gratuito que avisaba por WhatsApp, ya no acepta registros nuevos. Por eso el
+> aviso automático gratis ahora es por Telegram. Mandar WhatsApp automáticos de forma oficial siempre
+> pasa por Meta y tiene costo.
 
-## Activar el modo automático (unos 15 minutos)
-
-### 1. Crear la planilla y el script
+## Paso 1 (para B y C): planilla y script
 
 1. Entra a [sheets.new](https://sheets.new) con la cuenta de Google del equipo y nómbrala «Tickets Zensya».
-2. Menú **Extensiones → Apps Script**.
-3. Borra lo que aparece y pega el contenido de [`apps-script.gs`](./apps-script.gs). Guarda.
+2. **Extensiones → Apps Script**. Borra lo que aparece y pega [`apps-script.gs`](./apps-script.gs).
+3. Opcional: en `EMAIL_EQUIPO` pon el correo de soporte para recibir también un aviso por correo.
 
-### 2. Conseguir la clave de WhatsApp (CallMeBot)
+## Opción B: aviso por Telegram (gratis)
 
-Repite esto con cada celular del equipo que deba recibir los avisos:
-
-1. Agrega a tus contactos el número que aparece en [callmebot.com → WhatsApp](https://www.callmebot.com/blog/free-api-whatsapp-messages/).
-2. Envíale por WhatsApp el mensaje que indica la página (`I allow callmebot to send me messages`).
-3. Te responde con tu **apikey**.
-4. En el script, completa `WHATSAPP` con el número (con código de país y sin `+`, por ejemplo `56912345678`) y la clave:
+1. En Telegram busca **@BotFather**, escríbele `/newbot` y sigue las instrucciones (nombre: «Tickets Zensya»).
+   Te entrega un **token** (algo como `7123456789:AAH...`).
+2. Cada persona que deba recibir avisos abre el bot nuevo y le escribe cualquier cosa (por ejemplo, «hola»).
+3. Abre en el navegador `https://api.telegram.org/bot<TOKEN>/getUpdates` (con tu token). Busca `"chat":{"id":123456789`:
+   ese número es el **id** de cada persona.
+4. En el script completa:
 
 ```js
-WHATSAPP: [
-  { telefono: '56912345678', apikey: '123456' },
-],
+TELEGRAM: {
+  TOKEN: '7123456789:AAH...',
+  CHATS: ['123456789', '987654321'],
+},
 ```
 
-Opcional: en `EMAIL_EQUIPO` pon el correo de soporte para recibir también un aviso por correo.
+¿Prefieren un grupo? Creen un grupo de Telegram, agreguen el bot, escriban algo en el grupo y usen el id
+del grupo (empieza con `-`).
 
-### 3. Publicar el script
+## Opción C: aviso por WhatsApp (API oficial de Meta)
 
-1. En Apps Script presiona **Implementar → Nueva implementación**.
-2. Tipo: **Aplicación web**.
-3. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier persona**.
-4. Autoriza los permisos (planilla, Drive, correo y conexiones externas).
-5. Copia la **URL de la aplicación web** (termina en `/exec`). Si la abres en el navegador debe mostrar `{"ok":true,...}`.
+1. Crea una app en [developers.facebook.com](https://developers.facebook.com/) → tipo **Business** → agrega **WhatsApp**.
+2. Registra el número que va a enviar los avisos. Debe ser un número que no esté usando la app de WhatsApp.
+3. En **Plantillas de mensajes** crea una plantilla de tipo *Utilidad* llamada `nuevo_ticket`, idioma español,
+   con el cuerpo: `{{1}}`. Espera a que Meta la apruebe.
+4. Crea un **usuario del sistema** en Business Manager y genera un **token permanente** con el permiso `whatsapp_business_messaging`.
+5. En el script completa `WHATSAPP_CLOUD` con el token, el *Phone number ID* y los números del equipo.
 
-### 4. Conectarlo al sitio
+## Paso final (para B y C): publicar y conectar
 
-En `.env.local` (o en las variables de entorno del hosting) agrega:
+1. En Apps Script: **Implementar → Nueva implementación → Aplicación web**.
+   Ejecutar como: **Yo**. Acceso: **Cualquier persona**. Autoriza los permisos.
+2. Copia la URL que termina en `/exec`. Si la abres en el navegador debe mostrar `{"ok":true,...}`.
+3. En `.env.local` (o en las variables del hosting) agrega:
 
 ```
 VITE_TICKET_ENDPOINT=https://script.google.com/macros/s/XXXX/exec
 ```
 
-Vuelve a publicar el sitio. Desde ese momento el formulario muestra «¡Recibimos tu ticket!» y el WhatsApp le llega al equipo.
+4. Vuelve a publicar el sitio. Desde ese momento el formulario muestra «¡Recibimos tu ticket!», el ticket
+   queda en la planilla y les llega el aviso. El cliente recibe un correo con su número de ticket.
 
-## Cosas a tener en cuenta
+## A tener en cuenta
 
-- **CallMeBot es un servicio gratuito de terceros**, pensado para avisos personales. No tiene garantía de servicio: si deja de funcionar, el ticket igual queda guardado en la planilla y llega el correo. Por eso el aviso por WhatsApp solo lleva un resumen (número, prioridad, clínica y asunto) y no la descripción.
-- **Límites gratuitos de Google:** unos 100 correos al día con una cuenta Gmail (1.500 con Google Workspace). Para un centro de ayuda que recién parte, sobra.
-- **Datos personales:** el ticket pasa por Google y el resumen por CallMeBot. Si activas este modo, súmalos a la tabla de proveedores de la Política de privacidad (sección 4). El formulario ya pide no incluir datos de pacientes.
-- Para cambiar el estado de un ticket, edita la columna «Estado» de la planilla (Nuevo, En curso, Resuelto).
+- El aviso solo lleva un resumen (número, prioridad, clínica y asunto). La descripción completa y el
+  adjunto quedan en la planilla y en Drive.
+- Límite gratuito de Google: unos 100 correos al día con Gmail (1.500 con Google Workspace).
+- Si activan B o C, agreguen Google, Telegram o Meta a la tabla de proveedores de la Política de privacidad (sección 4).
+- El estado de cada ticket se cambia en la columna «Estado» de la planilla (Nuevo, En curso, Resuelto).
 
-## Si más adelante quieren algo más robusto
-
-| Opción | Costo | Qué gana |
-|---|---|---|
-| **WhatsApp Cloud API** (oficial de Meta) + una función serverless | Las conversaciones que inicia la empresa se cobran por mensaje | Aviso oficial y estable desde el número de la empresa |
-| **Supabase** (base de datos) + **Resend** (correo) | Planes gratuitos con límites | Tickets en una base de datos real, numeración correlativa y panel propio |
-| **Help desk** (Freshdesk, Zoho Desk) | Tienen plan gratuito | Bandeja de tickets, estados, respuestas y métricas sin programar |
-
-Cualquiera de estas opciones solo requiere cambiar `submitTicket()` en `src/lib/tickets.js`; el formulario no cambia.
+Para cambiar el destino de los tickets por otro servicio, solo hay que tocar `submitTicket()` en `src/lib/tickets.js`.

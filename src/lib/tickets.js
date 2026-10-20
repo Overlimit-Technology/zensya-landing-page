@@ -3,7 +3,7 @@
 //
 // Hoy funciona de dos formas, según siteConfig (src/lib/site.js):
 //   1) Con site.soporte.ticketEndpoint (VITE_TICKET_ENDPOINT): envía el ticket a un Google Apps Script gratuito que
-//      lo guarda en una planilla, guarda el adjunto en Drive y avisa al WhatsApp del equipo (ver docs/tickets/LEEME.md).
+//      lo guarda en una planilla, guarda el adjunto en Drive y avisa al equipo por Telegram o WhatsApp (ver docs/tickets/LEEME.md).
 //   2) Sin endpoint: abre WhatsApp de soporte (o un correo) con el ticket ya escrito. El adjunto no viaja: se pide
 //      mandarlo en ese mismo chat.
 import { site, contactLink } from './site';

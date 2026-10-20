@@ -50,7 +50,7 @@ Si usas el formulario de contacto, el de Partnership o el formulario de tickets 
 
 Esos mensajes nos llegan por WhatsApp (Meta Platforms) o por correo electrónico, según el canal disponible. Te pedimos **no incluir datos de pacientes** en esos formularios.
 
-> **[COMPLETAR]** Si se activa el registro automático de tickets (Google Apps Script, Google Sheets y aviso por WhatsApp), agregar esos servicios a la tabla de la sección 4.
+> **[COMPLETAR]** Si se activa el registro automático de tickets (Google Apps Script, Google Sheets y aviso por Telegram o WhatsApp), agregar esos servicios a la tabla de la sección 4.
 
 ### 2.7 Lo que NO recopilamos
 

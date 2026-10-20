@@ -4,7 +4,7 @@
  * Qué hace cuando alguien envía un ticket desde zensya.cl/ayuda:
  *   1. Lo guarda como una fila en la hoja "Tickets" de esta planilla.
  *   2. Guarda el adjunto (si hay) en una carpeta de Google Drive.
- *   3. Avisa por WhatsApp al equipo (CallMeBot) con un resumen corto.
+ *   3. Avisa al equipo con un resumen corto: por Telegram (gratis) y/o por WhatsApp (API oficial de Meta).
  *   4. Avisa por correo al equipo y, si quieres, confirma la recepción a quien lo envió.
  *
  * Instalación paso a paso: docs/tickets/LEEME.md
@@ -13,10 +13,19 @@
 const CONFIG = {
   HOJA: 'Tickets',
   CARPETA_ADJUNTOS: 'Zensya · adjuntos de tickets',
-  // Quiénes reciben el aviso por WhatsApp. Cada número necesita su propia clave de CallMeBot (ver LEEME.md).
-  WHATSAPP: [
-    // { telefono: '56912345678', apikey: '123456' },
-  ],
+  // Aviso por Telegram (gratis, recomendado). Ver LEEME.md, opción B.
+  TELEGRAM: {
+    TOKEN: '',   // el que entrega @BotFather, ej: '7123456789:AAH...'
+    CHATS: [],   // ids de quienes reciben el aviso, ej: ['123456789']
+  },
+  // Aviso por WhatsApp con la API oficial de Meta (WhatsApp Cloud API). Ver LEEME.md, opción C.
+  WHATSAPP_CLOUD: {
+    TOKEN: '',            // token de acceso permanente (usuario del sistema)
+    PHONE_NUMBER_ID: '',  // id del número que envía
+    PLANTILLA: 'nuevo_ticket', // plantilla aprobada con 1 variable de texto en el cuerpo
+    IDIOMA: 'es',
+    DESTINOS: [],         // números del equipo, ej: ['56912345678']
+  },
   EMAIL_EQUIPO: '', // ej: 'soporte@zensya.cl'. Vacío = no envía correo al equipo
   CONFIRMAR_AL_CLIENTE: true, // envía un correo con el número de ticket a quien lo creó
   ADJUNTO_MAX_MB: 5,
@@ -45,6 +54,7 @@ function doPost(e) {
 
     hoja_().appendRow([new Date(), d.numero, d.prioridad, d.categoria, d.asunto, d.nombre, d.email, d.clinica, d.descripcion, urlAdjunto, d.pagina, 'Nuevo'].map(seguro_));
 
+    avisarTelegram_(d);
     avisarWhatsApp_(d);
     avisarCorreo_(d, urlAdjunto);
     return json({ ok: true, numero: d.numero });
@@ -60,18 +70,39 @@ function doGet() {
   return json({ ok: true, servicio: 'tickets zensya' });
 }
 
+// Solo un resumen: la descripción completa queda en la planilla (no pasa por servicios externos)
+function resumen_(d) {
+  return '🎫 Nuevo ticket ' + d.numero + ' · ' + d.prioridad + ' · ' + d.categoria + ' · Clínica: ' + d.clinica + ' · Asunto: ' + d.asunto;
+}
+
+function avisarTelegram_(d) {
+  const t = CONFIG.TELEGRAM;
+  if (!t.TOKEN) return;
+  const texto = resumen_(d) + '\nVer: ' + SpreadsheetApp.getActive().getUrl();
+  t.CHATS.forEach((chat) => {
+    try {
+      UrlFetchApp.fetch('https://api.telegram.org/bot' + t.TOKEN + '/sendMessage', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ chat_id: chat, text: texto }),
+      });
+    } catch (err) { console.warn('Telegram no enviado', err); }
+  });
+}
+
 function avisarWhatsApp_(d) {
-  // Solo un resumen: la descripción completa queda en la planilla (no pasa por servicios externos)
-  const texto = [
-    '🎫 Nuevo ticket ' + d.numero,
-    'Prioridad: ' + d.prioridad + ' · ' + d.categoria,
-    'Clínica: ' + d.clinica,
-    'Asunto: ' + d.asunto,
-    'Ver: ' + SpreadsheetApp.getActive().getUrl(),
-  ].join('\n');
-  CONFIG.WHATSAPP.forEach((w) => {
-    const url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(w.telefono) + '&text=' + encodeURIComponent(texto) + '&apikey=' + encodeURIComponent(w.apikey);
-    try { UrlFetchApp.fetch(url, { muteHttpExceptions: true }); } catch (err) { console.warn('WhatsApp no enviado', err); }
+  const w = CONFIG.WHATSAPP_CLOUD;
+  if (!w.TOKEN || !w.PHONE_NUMBER_ID) return;
+  w.DESTINOS.forEach((to) => {
+    try {
+      UrlFetchApp.fetch('https://graph.facebook.com/v21.0/' + w.PHONE_NUMBER_ID + '/messages', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { Authorization: 'Bearer ' + w.TOKEN },
+        payload: JSON.stringify({
+          messaging_product: 'whatsapp', to: to, type: 'template',
+          template: { name: w.PLANTILLA, language: { code: w.IDIOMA }, components: [{ type: 'body', parameters: [{ type: 'text', text: resumen_(d).slice(0, 900) }] }] },
+        }),
+      });
+    } catch (err) { console.warn('WhatsApp no enviado', err); }
   });
 }
 
