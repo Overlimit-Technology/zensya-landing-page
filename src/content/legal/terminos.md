@@ -4,7 +4,7 @@ Estos términos regulan el acceso y uso de **Zensya**, plataforma web de gestió
 
 Al crear una cuenta o usar la plataforma, la clínica contratante y su personal aceptan estos términos.
 
-> **Pendiente de definición.** Razón social, RUT y domicilio de la entidad que presta el servicio.
+El servicio lo presta **{{legal.razonSocial}}**, RUT {{legal.rut}}, con domicilio en {{legal.domicilio}} (en adelante, «Zensya»).
 
 ## 2. A quién va dirigido
 
@@ -27,7 +27,7 @@ Los datos que la clínica carga en la plataforma —fichas clínicas, datos de p
 
 El software, su código, su diseño y su marca son de titularidad de Zensya. El contrato otorga un derecho de uso, no una cesión de propiedad intelectual.
 
-> **Pendiente de definición.** Condiciones de exportación y devolución de los datos al término del contrato (formato, plazo y costo, si aplica).
+> **[COMPLETAR]** Condiciones de exportación y devolución de los datos al término del contrato (formato, plazo y costo, si aplica).
 
 ## 5. Uso aceptable
 
@@ -39,7 +39,7 @@ La clínica y sus usuarios se obligan a:
 - No realizar ingeniería inversa, extracción masiva automatizada de datos, ni pruebas de intrusión sin autorización escrita previa.
 - No usar el CRM para enviar comunicaciones no solicitadas en infracción de la normativa aplicable ni de las políticas de Meta.
 
-> **Pendiente de definición.** Listado cerrado de usos prohibidos y consecuencias específicas de cada infracción.
+> **[COMPLETAR]** Listado cerrado de usos prohibidos y consecuencias específicas de cada infracción.
 
 ## 6. Disponibilidad del servicio
 
@@ -47,15 +47,15 @@ El servicio se presta sobre infraestructura de terceros (Neon, MongoDB Atlas, Cl
 
 Zensya **no compromete hoy un nivel de servicio (SLA) contractual** salvo que así se haya pactado por escrito en el contrato particular de la clínica. Podemos realizar mantenciones programadas, procurando avisar con antelación razonable y escogiendo ventanas de bajo impacto.
 
-> **Pendiente de definición.** Niveles de servicio por plan, ventanas de mantención y compensaciones por incumplimiento.
+> **[COMPLETAR]** Niveles de servicio por plan, ventanas de mantención y compensaciones por incumplimiento.
 
 ## 7. Precios, facturación y prueba gratuita
 
-> **Pendiente de definición — crítico.** A la fecha de este documento, el producto **no implementa el cobro de la suscripción**. Antes de publicar y de comercializar deben definirse y documentarse aquí:
+> **[COMPLETAR] — crítico.** A la fecha de este documento, el producto **no implementa el cobro de la suscripción**. Antes de publicar y de comercializar deben definirse y documentarse aquí:
 >
 > - Modalidad de cobro (mensual, anual o por uso) y moneda de facturación.
 > - Qué incluye exactamente cada plan y cómo se cuentan los usuarios.
-> - Condiciones de la **prueba gratuita**. El panel de super-admin muestra un período de 30 días derivado de la fecha de creación de la cuenta, que **no se hace cumplir técnicamente**. Cualquier plazo que se comunique públicamente debe coincidir con lo que el sistema efectivamente aplica.
+> - Condiciones de la **prueba gratuita**: el sitio ofrece **{{prueba.nuevos}} días gratis a las cuentas nuevas** y **{{prueba.cambioPlan}} días para probar un plan superior** a las clínicas que suben de plan. Hoy el panel de super-admin muestra un período de 30 días que **no se hace cumplir técnicamente**: el sistema debe aplicar los mismos plazos que se comunican, y hay que definir qué pasa al terminar la prueba.
 > - Política de **reembolsos**.
 > - Condiciones de **cancelación**: plazo de aviso, efectos sobre los datos y facturación del período en curso.
 > - Reajuste de precios y aviso previo.
@@ -66,11 +66,19 @@ Zensya **no compromete hoy un nivel de servicio (SLA) contractual** salvo que as
 
 El Super Admin puede dejar una cuenta de usuario en estado `SUSPENDED`, con lo que pierde acceso a la plataforma.
 
-> **Pendiente de definición.** Causales concretas de suspensión de una cuenta o de una clínica completa, procedimiento de aviso previo, posibilidad de subsanar y plazo de conservación de los datos tras el término.
+> **[COMPLETAR]** Causales concretas de suspensión de una cuenta o de una clínica completa, procedimiento de aviso previo, posibilidad de subsanar y plazo de conservación de los datos tras el término.
 
 ## 9. Soporte
 
-> **Pendiente de definición.** Canales de soporte, horario de atención y tiempos de respuesta comprometidos por plan. No existe centro de ayuda publicado.
+El soporte se presta en horario hábil, **{{soporte.horario}}**, principalmente **por WhatsApp**, y también por correo ({{email.soporte}}), teléfono y el formulario de tickets del [Centro de ayuda](/ayuda).
+
+- **Todos los planes:** soporte por WhatsApp.
+- **Pro:** atención prioritaria dentro del horario de soporte.
+- **Enterprise:** ejecutivo dedicado.
+
+El soporte no se presta fuera de ese horario ni en días festivos.
+
+> **[COMPLETAR]** Tiempos de respuesta comprometidos por plan y por prioridad del ticket.
 
 ## 10. Integraciones con terceros
 
@@ -88,7 +96,7 @@ Zensya es una herramienta de gestión. **No presta servicios de salud, no emite 
 
 En la máxima medida permitida por la ley, la responsabilidad de Zensya se limita a lo pactado en el contrato particular y no alcanza a daños indirectos, lucro cesante ni pérdida de datos imputable a causas ajenas a su control.
 
-> **Pendiente de definición.** Límite cuantitativo de responsabilidad e indemnidades recíprocas.
+> **[COMPLETAR]** Límite cuantitativo de responsabilidad e indemnidades recíprocas.
 
 ## 13. Modificaciones a estos términos
 
@@ -96,11 +104,13 @@ Podemos actualizar estos términos. La versión vigente estará siempre publicad
 
 ## 14. Ley aplicable y jurisdicción
 
-> **Pendiente de definición.** Ley aplicable y tribunales o mecanismo de resolución de conflictos competente. En su defecto, rige la legislación chilena y son competentes los tribunales ordinarios del domicilio del prestador.
+> **[COMPLETAR]** Ley aplicable y tribunales o mecanismo de resolución de conflictos competente. En su defecto, rige la legislación chilena y son competentes los tribunales ordinarios del domicilio del prestador.
 
 ## 15. Contacto
 
-**contacto@zensya.cl**
+**{{email.general}}**
+
+Asuntos legales: {{legal.email}}
 
 ---
 

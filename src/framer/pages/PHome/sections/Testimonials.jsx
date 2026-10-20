@@ -6,7 +6,7 @@ export default function Testimonials() {
         <div className={"framer-1ckyj2s"}>
           <div className={"framer-1mx7jks"}>
             <div className={"framer-1hns6zx"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}} data-fx-inview={"{\"text\":true,\"trigger\":\"inview\",\"initial\":{\"opacity\":0,\"y\":10,\"blur\":5},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":1,\"delay\":0.2},\"stagger\":0.1}"}>
-              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}}>
+              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"}}>
                 <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
                   {"Testimonios"}
                 </span>
@@ -47,7 +47,7 @@ export default function Testimonials() {
           </div>
           <div className={"framer-1s4gz2i"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
             <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-              {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+              {"Lo que cuentan los equipos que usan Zensya en su día a día."}
             </h4>
           </div>
         </div>

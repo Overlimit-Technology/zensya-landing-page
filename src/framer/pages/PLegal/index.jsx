@@ -1,21 +1,20 @@
 // Páginas legales (/legal/privacidad, /legal/terminos, /legal/cookies). Misma navbar y footer de la Home.
 // El texto vive en src/content/legal/<slug>.md: cambiar un texto legal es reemplazar ese archivo.
-// Los recuadros "Pendiente de definición" son citas (> ...) del markdown.
+// En el .md se pueden usar datos de siteConfig (src/lib/site.js) así: {{legal.razonSocial}}, {{email.privacy}}…
+// Los datos pendientes "[COMPLETAR: …]" se ven resaltados y los recuadros (> ...) son notas pendientes.
+// El índice se arma solo con los títulos "## " del documento.
 // Para agregar un documento: crea el .md y suma su entrada en DOCS.
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
-import FramerPage from '../../FramerPage';
-import '../PHome/page.css';
-import './legal.css';
-import SvgSprite from '../PHome/sections/SvgSprite';
-import NavbarDesktop1 from '../PHome/sections/NavbarDesktop1';
-import NavbarDesktop from '../PHome/sections/NavbarDesktop';
-import Desktop from '../PHome/sections/Desktop';
-import Phone from '../PHome/sections/Phone';
-import Tablet from '../PHome/sections/Tablet';
+import PaginaInterna from '../../PaginaInterna';
+import { marcarPendientes } from '../../Completar';
+import { textoPlano } from '../../FaqItem';
+import { norm } from '../../ayuda/buscar';
 import { site } from '../../../lib/site';
+import { schemaMigas } from '../../../lib/seo';
+import './legal.css';
 
 export const DOCS = {
   privacidad: {
@@ -30,13 +29,21 @@ export const DOCS = {
   },
   cookies: {
     title: 'Política de cookies',
-    description: 'Las dos cookies estrictamente necesarias que usa Zensya y por qué no mostramos banner de consentimiento.',
+    description: 'Qué guardan en tu navegador el sitio web y la plataforma Zensya, para qué sirve y cómo controlarlo.',
     eyebrow: 'Cookies',
   },
 };
 
 const TEXTOS = import.meta.glob('../../../content/legal/*.md', { query: '?raw', import: 'default', eager: true });
-const textoDe = (slug) => TEXTOS[`../../../content/legal/${slug}.md`];
+// Reemplaza {{grupo.campo}} por el valor de siteConfig (si no existe, queda marcado como pendiente)
+const rellenar = (md) => md.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, ruta) => ruta.split('.').reduce((o, k) => o?.[k], site) ?? `[COMPLETAR: ${ruta}]`);
+const textoDe = (slug) => rellenar(TEXTOS[`../../../content/legal/${slug}.md`] || '');
+
+// "4. Con quién compartimos datos" → "4-con-quien-compartimos-datos" (sirve de ancla)
+export const anclaDe = (t) => norm(t).replace(/[^a-z0-9ñ]+/g, '-').replace(/^-|-$/g, '');
+const indiceDe = (md) => [...md.matchAll(/^## (.+)$/gm)].map((m) => ({ titulo: m[1].replace(/\*\*/g, '').trim(), id: anclaDe(m[1].replace(/\*\*/g, '')) }));
+
+const conMarcas = (Tag) => ({ children, node: _n, ...p }) => <Tag {...p}>{marcarPendientes(children)}</Tag>;
 
 // Links del markdown: los internos navegan sin recargar; los externos abren en otra pestaña
 const MD = {
@@ -44,6 +51,11 @@ const MD = {
     ? <Link to={href}>{children}</Link>
     : <a href={href} {...(href.startsWith('#') || href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{children}</a>),
   table: ({ children }) => <div className="lg-table"><table>{children}</table></div>,
+  h2: ({ children }) => <h2 id={anclaDe(textoPlano(children))}>{marcarPendientes(children)}</h2>,
+  p: conMarcas('p'),
+  li: conMarcas('li'),
+  td: conMarcas('td'),
+  strong: conMarcas('strong'),
 };
 
 export default function PLegal() {
@@ -51,42 +63,42 @@ export default function PLegal() {
   const doc = DOCS[slug];
   if (!doc) return <Navigate to="/" replace />;
   const otros = Object.entries(DOCS).filter(([s]) => s !== slug);
+  const md = textoDe(slug);
+  const indice = indiceDe(md);
 
   return (
-    <FramerPage slug="home" key={slug} title={`${doc.title} · Zensya`} breakpoints={{ tablet: 'y1d3ms', mobile: '1lq1kow' }}>
-      <SvgSprite />
-      <div id="main">
-        <div data-framer-root className={'framer-C5kXV framer-jZ0Z2 framer-XlBxb framer-gfeq5 framer-evy3j framer-0hgPJ framer-Ip3pK framer-72rtr7'} style={{ minHeight: '100vh', width: 'auto' }}>
-          <article className="lg" data-framer-name="Legal">
-            <header className="lg-head">
-              <Link className="lg-back" to="/"><ArrowLeft size={16} aria-hidden="true" />Volver al inicio</Link>
-              <span className="lg-eyebrow"><FileText size={14} aria-hidden="true" />{doc.eyebrow}</span>
-              <h1 className="lg-title">{doc.title}</h1>
-              <p className="lg-desc">{doc.description}</p>
-              <p className="lg-date">Última actualización: {site.legal.lastUpdated}</p>
-            </header>
+    <PaginaInterna key={slug} title={`${doc.title} · Zensya`} description={doc.description} jsonLd={[schemaMigas([['Inicio', '/'], [doc.title, `/legal/${slug}`]])]}>
+      <article className="lg" data-framer-name="Legal">
+        <header className="lg-head">
+          <Link className="lg-back" to="/"><ArrowLeft size={16} aria-hidden="true" />Volver al inicio</Link>
+          <span className="lg-eyebrow"><FileText size={14} aria-hidden="true" />{doc.eyebrow}</span>
+          <h1 className="lg-title">{doc.title}</h1>
+          <p className="lg-desc">{doc.description}</p>
+          <p className="lg-date">Última actualización: {marcarPendientes(site.legal.ultimaActualizacion)}</p>
+        </header>
 
-            <div className="lg-prose">
-              <ReactMarkdown remarkPlugins={[remarkGfm]} components={MD}>{textoDe(slug)}</ReactMarkdown>
-            </div>
+        {indice.length > 2 && (
+          <nav className="lg-toc" aria-labelledby="lg-toc-t">
+            <h2 id="lg-toc-t">Índice</h2>
+            <ol>{indice.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.titulo.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
+          </nav>
+        )}
 
-            <nav className="lg-nav" aria-label="Otros documentos legales">
-              <h2>Otros documentos</h2>
-              <div className="lg-nav-list">
-                {otros.map(([s, d]) => (
-                  <Link key={s} to={`/legal/${s}`} className="lg-nav-item"><span>{d.title}</span><ArrowUpRight size={16} aria-hidden="true" /></Link>
-                ))}
-              </div>
-              <p className="lg-contact">¿Dudas sobre privacidad o protección de datos? Escríbenos a <a href={`mailto:${site.email.privacy}`}>{site.email.privacy}</a>.</p>
-            </nav>
-          </article>
-          <NavbarDesktop1 />
-          <NavbarDesktop />
-          <Desktop />
-          <Phone />
-          <Tablet />
+        <div className="lg-prose">
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={MD}>{md}</ReactMarkdown>
         </div>
-      </div>
-    </FramerPage>
+
+        <nav className="lg-nav" aria-label="Otros documentos legales">
+          <h2>Otros documentos</h2>
+          <div className="lg-nav-list">
+            {otros.map(([s, d]) => (
+              <Link key={s} to={`/legal/${s}`} className="lg-nav-item"><span>{d.title}</span><ArrowUpRight size={16} aria-hidden="true" /></Link>
+            ))}
+            <Link to={site.rutas.seguridad} className="lg-nav-item"><span>Seguridad</span><ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <p className="lg-contact">¿Dudas sobre privacidad o protección de datos? Escríbenos a <a href={`mailto:${site.email.privacy}`}>{site.email.privacy}</a>.</p>
+        </nav>
+      </article>
+    </PaginaInterna>
   );
 }

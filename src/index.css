@@ -1,16 +1,61 @@
 @layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
-@import "../styles.css" layer(legacy);
-@import "./fixes.css" layer(legacy);
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+/* Los reinicios base (márgenes, box-sizing, imágenes, links) los pone Tailwind; esto venía del CSS antiguo y Tailwind no lo trae */
+@layer legacy { body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; } }
 @source "./";
+
+/* Colores base del tema (antes en fixes.css) */
+@layer legacy {
+:root {
+  --bg: #ffffff;
+  --surface: rgba(0, 100, 100, 0.06);
+  --surface-solid: rgb(241, 247, 250);
+  --surface-border: rgba(2, 6, 23, 0.12);
+  --text-primary: rgb(2, 6, 23);
+  --text-secondary: rgb(10, 31, 46);
+  --text-secondary-soft: rgba(10, 31, 46, 0.7);
+  --accent: rgb(80, 201, 213);
+  --accent-soft: rgba(80, 201, 213, 0.1);
+  --on-accent: #ffffff;
+  --nav-pill-bg: rgba(2, 6, 23, 0.03);
+  --ink: rgb(2, 6, 23);
+  --mockup-bg: rgb(30, 34, 41);
+  --mockup-bg-soft: rgba(30, 34, 41, 0.94);
+  --mockup-panel-bg: #ffffff;
+  --mockup-tile-bg: #f3f5f7;
+}
+:root[data-theme="dark"] {
+  --bg: rgb(2, 6, 23);
+  --surface: rgba(54, 54, 54, 0.36);
+  --surface-solid: rgb(2, 6, 23);
+  --surface-border: rgba(54, 54, 54, 0.43);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1a1;
+  --text-secondary-soft: rgba(161, 161, 161, 0.8);
+  --accent: rgb(80, 201, 213);
+  --accent-soft: rgba(80, 201, 213, 0.1);
+  --on-accent: rgb(2, 6, 23);
+  --nav-pill-bg: rgba(54, 54, 54, 0.36);
+  --ink: rgb(2, 6, 23);
+  --mockup-bg: rgb(30, 34, 41);
+  --mockup-bg-soft: rgba(30, 34, 41, 0.94);
+  --mockup-panel-bg: rgba(54, 54, 54, 0.36);
+  --mockup-tile-bg: rgb(2, 6, 23);
+}
+/* "clip" evita el scroll horizontal igual que "hidden", pero sin convertir al body en contenedor de scroll
+   (con "hidden", position: sticky no funcionaba en ninguna página). */
+html, body { overflow-x: clip; }
+svg { overflow: hidden; }
+}
+
 
 @theme {
   --font-display: "Sora", sans-serif;
   --font-body: "Inter", sans-serif;
 
-  --color-mint: #1FD1A6;
-  --color-mint-dark: #14B592;
+  --color-mint: #50c9d5;
+  --color-mint-dark: #2cacb9;
   --color-mint-light: #DFF7EF;
   --color-navy: #0D1B2A;
   --color-navy-soft: #16283B;
@@ -23,11 +68,11 @@
 
 :root {
   color-scheme: light;
-  --color-mint: #00bfb3;
-  --color-mint-dark: #009e98;
+  --color-mint: #50c9d5;
+  --color-mint-dark: #2cacb9;
   --color-mint-light: var(--accent-soft);
   --color-ink: var(--text-primary);
-  --accent-text: #007f79;
+  --accent-text: #1e737b;
   --plan-surface: #dfebf6;
 }
 
@@ -39,7 +84,7 @@
   --surface-border: #344256;
   --text-secondary: #c4cedb;
   --text-secondary-soft: #a4b2c5;
-  --accent-text: #36d8cc;
+  --accent-text: #84d9e1;
   --plan-surface: #182536;
 }
 

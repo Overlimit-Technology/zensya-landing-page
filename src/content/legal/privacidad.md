@@ -4,7 +4,7 @@ Zensya es una plataforma de gestión clínica multi-sede dirigida a clínicas y 
 
 Zensya actúa como **proveedor de tecnología (encargado del tratamiento)** respecto de los datos de pacientes que cada clínica carga en la plataforma. La clínica contratante es la **responsable del tratamiento** de esos datos y define para qué se usan. Zensya es responsable directo únicamente de los datos de las cuentas de usuario del personal y de quienes nos contactan desde este sitio.
 
-> **Pendiente de definición.** La razón social, el RUT y el domicilio legal de la entidad que opera Zensya deben incorporarse aquí antes de publicar.
+Zensya es operada por **{{legal.razonSocial}}**, RUT {{legal.rut}}, con domicilio en {{legal.domicilio}}. Contacto legal: {{legal.email}}.
 
 ## 2. Qué datos tratamos
 
@@ -44,7 +44,15 @@ Si la clínica conecta sus cuentas de WhatsApp, Instagram o Messenger, la plataf
 
 Se almacenan imágenes clínicas, adjuntos de conversaciones, logos, fotos de perfil y firmas.
 
-### 2.6 Lo que NO recopilamos
+### 2.6 Quienes nos contactan desde este sitio
+
+Si usas el formulario de contacto, el de Partnership o el formulario de tickets del [Centro de ayuda](/ayuda), recibimos lo que escribes: nombre, correo electrónico, teléfono, nombre de la clínica, el mensaje y, en los tickets, el archivo que adjuntes. Lo usamos solo para responderte.
+
+Esos mensajes nos llegan por WhatsApp (Meta Platforms) o por correo electrónico, según el canal disponible. Te pedimos **no incluir datos de pacientes** en esos formularios.
+
+> **[COMPLETAR]** Si se activa el registro automático de tickets (Google Apps Script, Google Sheets y aviso por WhatsApp), agregar esos servicios a la tabla de la sección 4.
+
+### 2.7 Lo que NO recopilamos
 
 Para que quede explícito, la plataforma **no** recopila:
 
@@ -65,6 +73,7 @@ Los datos se usan exclusivamente para prestar el servicio contratado por la clí
 4. Recordatorios y confirmaciones.
 5. CRM y bandeja unificada de mensajería.
 6. Soporte técnico a petición de la clínica.
+7. Responder las consultas y tickets enviados desde este sitio.
 
 **No vendemos ni cedemos datos personales a terceros con fines comerciales.**
 
@@ -82,16 +91,17 @@ Operamos con los siguientes subencargados, cada uno con acceso limitado a lo nec
 | Gmail SMTP (Google) | Envío de correos transaccionales | Estados Unidos |
 | Meta Platforms | Mensajería de WhatsApp, Instagram y Messenger | Estados Unidos |
 | Vercel | Hosting de la aplicación | Estados Unidos |
+| Google Fonts (Google) | Tipografías del sitio web. Recibe la dirección IP del visitante al cargar la página. | Estados Unidos |
 
 ### 4.1 Transferencia internacional
 
 Como se desprende de la tabla anterior, **los datos se almacenan y procesan fuera de Chile**, principalmente en Estados Unidos. Al contratar el servicio, la clínica toma conocimiento de esta transferencia internacional y la autoriza en su calidad de responsable del tratamiento.
 
-> **Pendiente de definición.** El instrumento jurídico que respalda la transferencia internacional (cláusulas contractuales tipo o mecanismo equivalente) debe quedar documentado y referenciado en esta sección tras la revisión legal.
+> **[COMPLETAR]** El instrumento jurídico que respalda la transferencia internacional (cláusulas contractuales tipo o mecanismo equivalente) debe quedar documentado y referenciado en esta sección tras la revisión legal.
 
 ## 5. Cookies
 
-La plataforma usa únicamente **dos cookies, ambas estrictamente necesarias** para el funcionamiento de la sesión:
+El sitio web no usa cookies: solo guarda en tu navegador si prefieres el modo claro u oscuro. La plataforma usa únicamente **dos cookies, ambas estrictamente necesarias** para el funcionamiento de la sesión:
 
 | Cookie | Función | Duración |
 |---|---|---|
@@ -109,12 +119,15 @@ Las medidas vigentes son:
 - **Cifrado a nivel de aplicación:** las credenciales de integración con Meta se cifran con AES-GCM.
 - **Contraseñas:** se almacenan con el algoritmo de hashing `bcrypt`. Nunca se guardan en texto claro.
 - **Control de acceso:** por rol, limitado a la sede correspondiente.
+- **Respaldos:** automáticos y diarios.
 
 Para ser transparentes sobre el estado actual, el inicio de sesión **todavía no cuenta con** segundo factor de autenticación, límite de intentos fallidos ni flujo de recuperación de contraseña. Estas tres capacidades están en nuestro plan de trabajo y, hasta su implementación, la gestión de contraseñas depende del administrador de cada clínica.
 
 Zensya no declara contar con certificaciones de seguridad vigentes (como ISO 27001 o SOC 2). Sí seguimos los estándares de interoperabilidad **HL7 / FHIR R4** para la estructura de los datos clínicos.
 
-> **Pendiente de definición.** Política de respaldos y plan de recuperación, procedimiento de notificación de brechas de seguridad a los titulares y a la autoridad, y canal de reporte responsable de vulnerabilidades.
+Los problemas de seguridad y las vulnerabilidades se reportan a {{email.security}}. El resumen de estas medidas, en lenguaje simple, está en la página de [Seguridad](/seguridad).
+
+> **[COMPLETAR]** Retención de los respaldos diarios, plan de recuperación y procedimiento de notificación de brechas de seguridad a los titulares y a la autoridad.
 
 ## 7. Conservación de los datos
 
@@ -122,7 +135,7 @@ Mientras la clínica mantenga su contrato vigente, los datos se conservan para p
 
 Al eliminar un paciente, el sistema lo **desactiva** si tiene información clínica asociada —de modo que el historial no se pierda— o lo **borra junto con sus citas** si no la tiene.
 
-> **Pendiente de definición.** Plazos concretos de conservación tras el término del contrato, política de eliminación o devolución del respaldo final, y plazos de retención exigibles a la ficha clínica por la normativa sanitaria chilena. Deben fijarse antes de publicar.
+> **[COMPLETAR]** Plazos concretos de conservación tras el término del contrato, política de eliminación o devolución del respaldo final, y plazos de retención exigibles a la ficha clínica por la normativa sanitaria chilena. Deben fijarse antes de publicar.
 
 ## 8. Tus derechos
 
@@ -134,7 +147,7 @@ Como titular de datos tienes derecho a **acceder** a tus datos, **rectificarlos*
 
 Canal de contacto: **privacidad@zensya.cl**
 
-> **Pendiente de definición.** El flujo de atención de solicitudes de titulares no está implementado en el producto: hoy se resuelve manualmente a través del personal de la clínica. Debe definirse el procedimiento interno, el plazo de respuesta comprometido y confirmarse la casilla de correo antes de publicar.
+> **[COMPLETAR]** El flujo de atención de solicitudes de titulares no está implementado en el producto: hoy se resuelve manualmente a través del personal de la clínica. Debe definirse el procedimiento interno, el plazo de respuesta comprometido y confirmarse la casilla de correo antes de publicar.
 
 ## 9. Menores de edad
 
@@ -154,7 +167,9 @@ Si modificamos esta política publicaremos la versión actualizada en esta pági
 
 ## 12. Contacto
 
-Para cualquier consulta sobre privacidad o protección de datos: **privacidad@zensya.cl**
+Para cualquier consulta sobre privacidad o protección de datos: **{{email.privacy}}**
+
+Para asuntos legales: {{legal.email}}
 
 ---
 

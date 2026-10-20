@@ -19,7 +19,10 @@ Se completan directo en el archivo o con variables de entorno `VITE_*` (ver `.en
 | Razón social | `site.legal.companyName` | Para los documentos legales |
 
 - [ ] Confirmar que existen y alguien lee: `contacto@zensya.cl`, `privacidad@zensya.cl` y `partners@zensya.cl`.
-- [ ] Teléfono, dirección y redes del footer: `src/framer/footer-data.js` (las redes sin URL no se muestran).
+- [ ] Teléfono, dirección, redes sociales, horario de soporte y datos legales: todo en `src/lib/site.js` (siteConfig). Las redes sin URL no se muestran.
+- [ ] Confirmar que existen `soporte@zensya.cl` y `seguridad@zensya.cl`.
+- [ ] Marcadores `[COMPLETAR: …]`: se ven resaltados en `/seguridad` y en los legales. Lista completa con `grep -rn "COMPLETAR" src docs`.
+- [ ] Tickets automáticos que llegan a WhatsApp: `docs/tickets/LEEME.md`.
 
 ---
 
@@ -63,10 +66,12 @@ Lo que la ficha técnica marcaba como **Sin definir** aparece en la página como
 Cada modalidad tiene un campo `terms` vacío. Mientras lo esté, la tarjeta dice que las condiciones se
 conversan caso a caso, en vez de publicar un porcentaje inventado.
 
-- [ ] Comisión del **referidor**.
-- [ ] Margen o descuento del **revendedor**.
-- [ ] Condiciones del **integrador**.
-- [ ] Condiciones preferentes del convenio **gremial**.
+- [x] **Embajador**: 10% de la venta + 4 meses de descuento para la clínica que refiere.
+- [ ] **Embajador**: % del descuento de esos 4 meses, y si el 10% se paga una vez o por cada mes facturado.
+- [x] **Socio comercial / agencia**: 20% de comisión por venta.
+- [ ] **Socio comercial**: si el 20% es sobre el primer pago o recurrente mientras el cliente siga activo.
+- [ ] Precio del **CRM vendido por separado** (hoy no aparece en los planes).
+- [ ] Condiciones del **socio tecnológico**.
 
 ---
 

@@ -1,5 +1,13 @@
 // PContactUs · sección 1: Contact Us (generado desde el HTML de Framer)
 import ContactForm from '../ContactForm';
+import { site, redesActivas, telHref } from '../../../../lib/site';
+
+// Redes configuradas en siteConfig (las que no tienen URL no se muestran)
+const Redes = () => {
+  const redes = redesActivas();
+  if (!redes.length) return <a href={`mailto:${site.email.general}`} style={{ color: 'inherit', textDecoration: 'none' }}>{site.email.general}</a>;
+  return redes.map((r, i) => <span key={r.id}>{i > 0 && ' | '}<a href={r.url} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>{r.label}</a></span>);
+};
 
 export default function ContactUs() {
   return (
@@ -10,7 +18,7 @@ export default function ContactUs() {
             <div className={"framer-11zuv74"}>
               <div className={"framer-129qa9z"}>
                 <div className={"framer-ckuk75"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}} data-fx-inview={"{\"text\":true,\"trigger\":\"inview\",\"initial\":{\"opacity\":0,\"y\":10,\"blur\":5},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":1,\"delay\":0.2},\"stagger\":0.1}"}>
-                  <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}}>
+                  <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"}}>
                     <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
                       {"Contacto"}
                     </span>
@@ -46,7 +54,7 @@ export default function ContactUs() {
               </div>
               <div className={"framer-1iq28im"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+                  {"Cuéntanos qué necesita tu clínica y te mostramos cómo Zensya se adapta a tu forma de trabajar."}
                 </h4>
               </div>
             </div>
@@ -109,7 +117,7 @@ export default function ContactUs() {
             <div className={"ssr-variant hidden-1935n7d"}>
               <div className={"framer-11irbkc"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(161, 161, 161))"}}>
-                  {"Es un hecho establecido hace mucho tiempo que un lector se distraerá con el contenido legible de una página al mirar su diseño."}
+                  {"Escríbenos y te responderemos a la brevedad. Cuéntanos cómo podemos ayudarte."}
                 </h5>
               </div>
             </div>
@@ -118,12 +126,12 @@ export default function ContactUs() {
             <div className={"framer-10stki3"} data-border={"true"} data-framer-name={"Location"}>
               <div className={"ssr-variant"}>
                 <div className={"framer-1qg59g5-container"}>
-                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                     <div className={"framer-9c8jcg"}>
                       <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
                         <div className={"framer-1f3xa2b-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <path d={"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"} />
                               <circle cx={"12"} cy={"10"} r={"3"} />
                             </svg>
@@ -133,7 +141,7 @@ export default function ContactUs() {
                       <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
                         <div className={"framer-h0sews-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <path d={"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"} />
                               <circle cx={"12"} cy={"10"} r={"3"} />
                             </svg>
@@ -152,7 +160,7 @@ export default function ContactUs() {
                 </div>
                 <div className={"framer-15ifkkd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Av. Providencia 1234, Providencia, Santiago"}
+                    {site.contacto.direccion}
                   </h4>
                 </div>
               </div>
@@ -160,12 +168,12 @@ export default function ContactUs() {
             <div className={"framer-3rdr1g"} data-border={"true"} data-framer-name={"Phone"}>
               <div className={"ssr-variant"}>
                 <div className={"framer-ee4g69-container"}>
-                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                     <div className={"framer-9c8jcg"}>
                       <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
                         <div className={"framer-1f3xa2b-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <path d={"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"} />
                             </svg>
                           </div>
@@ -174,7 +182,7 @@ export default function ContactUs() {
                       <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
                         <div className={"framer-h0sews-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <path d={"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"} />
                             </svg>
                           </div>
@@ -192,7 +200,7 @@ export default function ContactUs() {
                 </div>
                 <div className={"framer-1hzsi2o"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"+56 9 3080 1213"}
+                    <a href={telHref()} style={{ color: 'inherit', textDecoration: 'none' }}>{site.contacto.telefono}</a>
                   </h4>
                 </div>
               </div>
@@ -200,12 +208,12 @@ export default function ContactUs() {
             <div className={"framer-1ldyf4m"} data-border={"true"} data-framer-name={"Follow Us"}>
               <div className={"ssr-variant"}>
                 <div className={"framer-9uhoqp-container"}>
-                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                     <div className={"framer-9c8jcg"}>
                       <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
                         <div className={"framer-1f3xa2b-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <circle cx={"18"} cy={"5"} r={"3"} />
                               <circle cx={"6"} cy={"12"} r={"3"} />
                               <circle cx={"18"} cy={"19"} r={"3"} />
@@ -218,7 +226,7 @@ export default function ContactUs() {
                       <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
                         <div className={"framer-h0sews-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <circle cx={"18"} cy={"5"} r={"3"} />
                               <circle cx={"6"} cy={"12"} r={"3"} />
                               <circle cx={"18"} cy={"19"} r={"3"} />
@@ -240,7 +248,7 @@ export default function ContactUs() {
                 </div>
                 <div className={"framer-15odb9x"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Facebook | LinkedIn | Twitter"}
+                    <Redes />
                   </h4>
                 </div>
               </div>

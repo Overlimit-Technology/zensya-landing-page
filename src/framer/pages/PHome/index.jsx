@@ -1,4 +1,4 @@
-// Página "home" recreada desde Framer (acento #00BFB3).
+// Página "home" recreada desde Framer (acento #50c9d5).
 import FramerPage from '../../FramerPage';
 import './page.css';
 import SvgSprite from './sections/SvgSprite';

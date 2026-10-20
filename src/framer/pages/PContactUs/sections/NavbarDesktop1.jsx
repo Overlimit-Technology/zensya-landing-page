@@ -24,7 +24,7 @@ export default function NavbarDesktop1() {
                   </h5>
                 </div>
               </a>
-              <a className={"framer-11nnkhb framer-rwlrf"} data-framer-name={"Blog"} href={"/#precios"}>
+              <a className={"framer-11nnkhb framer-rwlrf"} data-framer-name={"Blog"} href={"/planes"}>
                 <div className={"framer-ahydeg"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
                     {"Precios"}
@@ -36,18 +36,18 @@ export default function NavbarDesktop1() {
           <ThemeToggle floating />
           <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={"/"}>
             <div className={"framer-ojnru8-container"}>
-              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-9c8jcg"}>
                   <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
-                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Ingresar"}
                       </p>
                     </div>
                   </div>
                   <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
-                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Ingresar"}
                       </p>
                     </div>
@@ -87,18 +87,18 @@ export default function NavbarDesktop1() {
           <ThemeToggle floating />
           <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={"/"}>
             <div className={"framer-ojnru8-container"}>
-              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-9c8jcg"}>
                   <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
-                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Ingresar"}
                       </p>
                     </div>
                   </div>
                   <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
-                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Ingresar"}
                       </p>
                     </div>
@@ -146,18 +146,18 @@ export default function NavbarDesktop1() {
           <ThemeToggle floating />
           <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={"/"}>
             <div className={"framer-ojnru8-container"}>
-              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-9c8jcg"}>
                   <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
-                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Ingresar"}
                       </p>
                     </div>
                   </div>
                   <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
-                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Ingresar"}
                       </p>
                     </div>

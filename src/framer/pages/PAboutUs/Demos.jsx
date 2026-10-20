@@ -359,7 +359,7 @@ function Curva({ d }) {
     <div className="nd nd-curva">
       <Head icon="LineChart" title={d.titulo} right={<b className="nd-big">${v.toFixed(1).replace('.', ',')} M</b>} />
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className={s >= 1 ? 'is-on' : ''} aria-hidden="true">
-        <defs><linearGradient id="ndArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#00bfb3" stopOpacity=".35" /><stop offset="1" stopColor="#00bfb3" stopOpacity="0" /></linearGradient></defs>
+        <defs><linearGradient id="ndArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#50c9d5" stopOpacity=".35" /><stop offset="1" stopColor="#50c9d5" stopOpacity="0" /></linearGradient></defs>
         <polygon points={`0,${H} ${line} ${W},${H}`} className="nd-area" />
         <polyline points={line} className="nd-path" pathLength="1" />
       </svg>

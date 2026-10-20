@@ -5,21 +5,23 @@
 export const partnerTypes = [
   {
     id: 'referidor',
-    label: 'Referidor',
-    title: 'Programa de referidos',
-    audience: 'Profesionales de la salud, consultores y proveedores del sector',
+    label: 'Embajador',
+    title: 'Programa de embajadores',
+    audience: 'Clínicas que ya usan Zensya, profesionales de la salud y proveedores del sector',
     description:
-      'Nos presentas clínicas de tu red. Nosotros nos encargamos de la demo, la implementación y el soporte. Tú no tienes que vender ni dar soporte técnico.',
+      'Nos presentas otra clínica. Si contrata, tu clínica tiene 4 meses de descuento en Zensya y además ganas el 10% de la venta. Nosotros nos encargamos de la demo, la implementación y el soporte.',
     youBring: [
       'Presentación o contacto directo con la clínica',
       'Contexto de la necesidad del equipo médico',
     ],
     weBring: [
+      '4 meses de descuento para tu clínica',
+      '10% de la venta que refieres',
       'Demo, propuesta e implementación a cargo de Zensya',
       'Seguimiento del referido hasta el cierre',
-      'Material de presentación listo para compartir',
     ],
-    terms: '',
+    // ⚠️ Falta definir el % del descuento de la clínica que refiere
+    terms: 'Tu clínica tiene 4 meses de descuento y además ganas el 10% de la venta.',
     qualifier: {
       name: 'network',
       label: '¿A cuántas clínicas o centros tienes acceso?',
@@ -28,32 +30,35 @@ export const partnerTypes = [
   },
   {
     id: 'revendedor',
-    label: 'Revendedor',
-    title: 'Revendedor / distribuidor',
-    audience: 'Empresas de TI y consultoras que ya atienden al sector salud',
+    label: 'Socio comercial',
+    title: 'Socio comercial / agencia',
+    audience: 'Empresas de TI, consultoras y agencias de marketing que atienden al sector salud',
     description:
-      'Incorporas Zensya a tu catálogo. Vendes, implementas y mantienes la relación comercial con tu cartera, con nuestro respaldo técnico detrás.',
+      'Incorporas Zensya a tu catálogo. Puedes ofrecer la plataforma completa con el CRM incluido, o solo el CRM por separado si tu cliente ya tiene su sistema clínico. Vendes, implementas y mantienes la relación comercial, con nuestro respaldo técnico detrás.',
     youBring: [
       'Fuerza de venta y relación con el cliente',
       'Implementación y primer nivel de soporte',
       'Capacitación de los equipos de la clínica',
+      'Para agencias: la estrategia y las campañas que alimentan el CRM',
     ],
     weBring: [
+      '20% de comisión por cada venta',
+      'Dos formatos para vender: Zensya con CRM incluido o el CRM solo',
       'Capacitación comercial y técnica del equipo',
       'Soporte de segundo nivel y escalamiento directo',
       'Acompañamiento en las primeras implementaciones',
     ],
-    terms: '',
+    terms: 'Ganas el 20% de comisión por cada venta, con el CRM incluido o con el CRM solo.',
     qualifier: {
       name: 'portfolio',
-      label: '¿Qué cartera de clientes manejas hoy?',
-      placeholder: 'Ej: 25 clientes del área salud, principalmente centros médicos',
+      label: '¿Qué cartera de clientes manejas y qué te interesa ofrecer (Zensya con CRM o solo el CRM)?',
+      placeholder: 'Ej: agencia con 25 clínicas como clientes, nos interesa el CRM solo',
     },
   },
   {
     id: 'integrador',
-    label: 'Integrador',
-    title: 'Integración tecnológica',
+    label: 'Socio tecnológico',
+    title: 'Socio tecnológico',
     audience: 'Software de laboratorio, imagenología, facturación o telemedicina',
     description:
       'Conectas tu sistema con Zensya para que los datos fluyan en ambos sentidos. Trabajamos sobre recursos FHIR R4 (Patient, Appointment, Observation).',
@@ -72,29 +77,6 @@ export const partnerTypes = [
       name: 'system',
       label: '¿Qué sistema quieres integrar?',
       placeholder: 'Ej: LIS de laboratorio con salida HL7 v2',
-    },
-  },
-  {
-    id: 'gremio',
-    label: 'Gremio',
-    title: 'Convenios gremiales',
-    audience: 'Colegios profesionales, asociaciones y agrupaciones de clínicas',
-    description:
-      'Un convenio con condiciones preferentes para tus socios, con onboarding coordinado y un canal de soporte identificado para la organización.',
-    youBring: [
-      'Difusión del convenio entre tus socios',
-      'Un punto de contacto para coordinar',
-    ],
-    weBring: [
-      'Condiciones preferentes para los socios',
-      'Charlas y demos para la organización',
-      'Onboarding coordinado por grupos',
-    ],
-    terms: '',
-    qualifier: {
-      name: 'members',
-      label: '¿Cuántos socios agrupa la organización?',
-      placeholder: 'Ej: 140 socios, de los cuales ~60 tienen consulta propia',
     },
   },
 ];

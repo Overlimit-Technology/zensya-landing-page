@@ -6,7 +6,7 @@ export default function FAQs() {
         <div className={"framer-qxlst9"}>
           <div className={"framer-orxk35"}>
             <div className={"framer-118hxpz"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}} data-fx-inview={"{\"text\":true,\"trigger\":\"inview\",\"initial\":{\"opacity\":0,\"y\":10,\"blur\":5},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":1,\"delay\":0.2},\"stagger\":0.1}"}>
-              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}}>
+              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"}}>
                 <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
                   {"Preguntas"}
                 </span>
@@ -131,7 +131,7 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Ofrecemos soporte técnico por chat, email y teléfono en horario hábil. El plan Pro incluye soporte prioritario 24/7. Actualizaciones automáticas incluidas en todos los planes."}
+                    {"Te atendemos principalmente por WhatsApp, y también por correo y teléfono, en horario hábil, de lunes a viernes de 8:00 a 20:00 h. El plan Pro tiene atención prioritaria. Actualizaciones automáticas incluidas en todos los planes."}
                   </h5>
                 </div>
               </div>

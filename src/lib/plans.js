@@ -10,7 +10,7 @@ export const plans = [
       'Agenda, ficha clínica y recetas',
       'Agendamiento online y confirmaciones por email',
       'Cobros, caja y boletas electrónicas',
-      'Reportes básicos y soporte por email',
+      'Reportes básicos y soporte por WhatsApp',
     ],
   },
   {
@@ -27,7 +27,7 @@ export const plans = [
       'Confirmaciones por WhatsApp',
       'Inventario, flujo de caja y facturación',
       'Campañas, encuestas y CRM inicial',
-      'Soporte prioritario 24/7',
+      'Soporte prioritario',
     ],
   },
   {

@@ -305,19 +305,19 @@ function Chart({ data }) {
     <div className="dz-chart">
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerLeave={() => setHi(null)} role="img" aria-label="Gráfico de pacientes">
         <defs>
-          <linearGradient id="dzA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#00bfb3" stopOpacity=".28" /><stop offset="1" stopColor="#00bfb3" stopOpacity="0" /></linearGradient>
+          <linearGradient id="dzA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#50c9d5" stopOpacity=".28" /><stop offset="1" stopColor="#50c9d5" stopOpacity="0" /></linearGradient>
         </defs>
         {[0, 0.25, 0.5, 0.75, 1].map((t) => (
           <g key={t}><line className="dz-grid-line" x1={pl} x2={W - pr} y1={y(max * t)} y2={y(max * t)} /><text className="dz-axis" x={pl - 8} y={y(max * t) + 4} textAnchor="end">{Math.round(max * t)}</text></g>
         ))}
         {data.labels.map((l, i) => <text key={l} className="dz-axis" x={x(i)} y={H - 8} textAnchor="middle">{l}</text>)}
         <path d={`${path(data.a)} L${x(data.a.length - 1)},${y(0)} L${x(0)},${y(0)} Z`} fill="url(#dzA)" />
-        <path d={path(data.a)} fill="none" stroke="#00bfb3" strokeWidth="2.5" />
+        <path d={path(data.a)} fill="none" stroke="#50c9d5" strokeWidth="2.5" />
         <path d={path(data.b)} fill="none" stroke="#2f4ebe" strokeWidth="2" strokeDasharray="5 5" />
         {hi !== null && (
           <g>
             <line className="dz-guide" x1={x(hi)} x2={x(hi)} y1={pt} y2={H - pb} />
-            <circle cx={x(hi)} cy={y(data.a[hi])} r="5" fill="#00bfb3" stroke="#fff" strokeWidth="2" />
+            <circle cx={x(hi)} cy={y(data.a[hi])} r="5" fill="#50c9d5" stroke="#fff" strokeWidth="2" />
             <circle cx={x(hi)} cy={y(data.b[hi])} r="4" fill="#2f4ebe" stroke="#fff" strokeWidth="2" />
           </g>
         )}

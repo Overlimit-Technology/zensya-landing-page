@@ -6,7 +6,7 @@ export default function KeyFeatures() {
         <div className={"framer-1bar36b"}>
           <div className={"framer-wx0h45"}>
             <div className={"framer-5nyzg8"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
-              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}}>
+              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"}}>
                 <span>{"Funciones"}</span>
                 {" "}
                 <span>{"clave"}</span>
@@ -50,7 +50,7 @@ export default function KeyFeatures() {
           </div>
           <div className={"framer-dkrmtd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
             <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-              {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+              {"Agenda, fichas, pagos y equipo conectados: menos planillas, menos llamadas y más tiempo para tus pacientes."}
             </h4>
           </div>
         </div>
@@ -76,18 +76,18 @@ export default function KeyFeatures() {
                 </div>
                 <div className={"framer-om8ewi"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+                    {"Registra a tus profesionales y agenda horas en segundos, desde el computador o el celular."}
                   </h5>
                 </div>
               </div>
               <div className={"ssr-variant"}>
                 <div className={"framer-z7ivsy-container"}>
-                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1w22bus"} data-framer-name={"Variant 5"} data-highlight={"true"} tabIndex={"0"} style={{"--border-bottom-width":"0px","--border-color":"rgba(0, 0, 0, 0)","--border-left-width":"0px","--border-right-width":"0px","--border-style":"solid","--border-top-width":"0px","backgroundColor":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1w22bus"} data-framer-name={"Variant 5"} data-highlight={"true"} tabIndex={"0"} style={{"--border-bottom-width":"0px","--border-color":"rgba(0, 0, 0, 0)","--border-left-width":"0px","--border-right-width":"0px","--border-style":"solid","--border-top-width":"0px","backgroundColor":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                     <div className={"framer-9c8jcg"}>
                       <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
                         <div className={"framer-1f3xa2b-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -97,7 +97,7 @@ export default function KeyFeatures() {
                       <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
                         <div className={"framer-h0sews-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -234,7 +234,7 @@ export default function KeyFeatures() {
                     <div className={"framer-1n17bhp"} data-framer-name={"Frame 1000000930"}>
                       <div className={"framer-1tr53ul"} data-framer-name={"Tags"}>
                         <div className={"framer-hx563v"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"justifyContent":"center","transform":"none"}}>
-                          <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"5.93px","--framer-font-weight":"300","--framer-line-height":"8.89px","--framer-text-color":"rgb(0, 191, 179)"}} className={"framer-text"}>
+                          <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"5.93px","--framer-font-weight":"300","--framer-line-height":"8.89px","--framer-text-color":"rgb(80, 201, 213)"}} className={"framer-text"}>
                             {"Activo"}
                           </p>
                         </div>
@@ -569,7 +569,7 @@ export default function KeyFeatures() {
                     <div className={"framer-fx5zot"} data-framer-name={"Frame 427320598"}>
                       <div className={"framer-1vll03j"} data-border={"true"} data-framer-name={"Button"}>
                         <div className={"framer-11n18p2"} data-framer-name={"✏️ Content"} data-framer-component-type={"RichTextContainer"} style={{"justifyContent":"center","transform":"none"}}>
-                          <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"6.92px","--framer-font-weight":"600","--framer-line-height":"10.87px","--framer-text-color":"rgb(0, 191, 179)"}} className={"framer-text"}>
+                          <p style={{"--font-selector":"R0Y7TGV4ZW5kLTYwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"6.92px","--framer-font-weight":"600","--framer-line-height":"10.87px","--framer-text-color":"rgb(80, 201, 213)"}} className={"framer-text"}>
                             {"1"}
                           </p>
                         </div>
@@ -620,18 +620,18 @@ export default function KeyFeatures() {
                 </div>
                 <div className={"framer-sw10ib"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+                    {"Ve el mes completo, mueve citas y confirma asistencias con recordatorios automáticos."}
                   </h5>
                 </div>
               </div>
               <div className={"ssr-variant"}>
                 <div className={"framer-1qlw3qg-container"}>
-                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                     <div className={"framer-9c8jcg"}>
                       <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
                         <div className={"framer-1f3xa2b-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -641,7 +641,7 @@ export default function KeyFeatures() {
                       <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
                         <div className={"framer-h0sews-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -896,18 +896,18 @@ export default function KeyFeatures() {
                 </div>
                 <div className={"framer-1lb2f6h"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+                    {"Usuarios, roles y datos de contacto de tu equipo, cada uno con los permisos que necesita."}
                   </h5>
                 </div>
               </div>
               <div className={"ssr-variant"}>
                 <div className={"framer-zwcxqf-container"}>
-                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                     <div className={"framer-9c8jcg"}>
                       <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
                         <div className={"framer-1f3xa2b-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -917,7 +917,7 @@ export default function KeyFeatures() {
                       <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
                         <div className={"framer-h0sews-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -1555,18 +1555,18 @@ export default function KeyFeatures() {
                 </div>
                 <div className={"framer-qwpd19"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Es un hecho establecido que un lector se distraerá con el contenido legible."}
+                    {"Organiza a tu equipo por especialidad o área y encuentra a cualquier profesional al instante."}
                   </h5>
                 </div>
               </div>
               <div className={"ssr-variant"}>
                 <div className={"framer-1ho59j7-container"}>
-                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+                  <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-1yua956"} data-framer-name={"Icon-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                     <div className={"framer-9c8jcg"}>
                       <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
                         <div className={"framer-1f3xa2b-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -1576,7 +1576,7 @@ export default function KeyFeatures() {
                       <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
                         <div className={"framer-h0sews-container"}>
                           <div style={{"display":"contents"}}>
-                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
+                            <svg xmlns={"http://www.w3.org/2000/svg"} width={"24"} height={"24"} viewBox={"0 0 24 24"} fill={"none"} stroke={"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"} strokeWidth={"2"} strokeLinecap={"round"} strokeLinejoin={"round"} style={{"width":"100%","height":"100%"}}>
                               <line x1={"7"} y1={"17"} x2={"17"} y2={"7"} />
                               <polyline points={"7 7 17 7 17 17"} />
                             </svg>
@@ -1605,7 +1605,7 @@ export default function KeyFeatures() {
                       </div>
                     </div>
                     <div className={"framer-18zfitd"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
-                      <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-alignment":"right","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}} className={"framer-text"}>
+                      <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-alignment":"right","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"}} className={"framer-text"}>
                         {"Ver todo"}
                       </p>
                     </div>
@@ -1737,7 +1737,7 @@ export default function KeyFeatures() {
                       </div>
                     </div>
                     <div className={"framer-1hb09jc"} data-framer-name={"✏️ Text"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
-                      <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-alignment":"right","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}} className={"framer-text"}>
+                      <p style={{"--font-selector":"R0Y7TGV4ZW5kLTMwMA==","--framer-font-family":"\"Lexend\", \"Lexend Placeholder\", sans-serif","--framer-font-size":"12.86px","--framer-font-weight":"300","--framer-line-height":"19.28px","--framer-text-alignment":"right","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"}} className={"framer-text"}>
                         {"Ver todo"}
                       </p>
                     </div>

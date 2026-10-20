@@ -1,17 +1,17 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+// La Home carga de inmediato; el resto de las páginas se descarga solo al visitarlas (sitio más rápido)
 import PHome from "./framer/pages/PHome";
-import PAboutUs from "./framer/pages/PAboutUs";
-import PPricing from "./framer/pages/PPricing";
-import PBlog from "./framer/pages/PBlog";
-import PBlogDetails from "./framer/pages/PBlogDetails";
-import PCareers from "./framer/pages/PCareers";
-import PJobDetails from "./framer/pages/PJobDetails";
-import PContactUs from "./framer/pages/PContactUs";
-import PIntegraciones from "./framer/pages/PIntegraciones";
-import PFAQ from "./framer/pages/PFAQ";
-import PPlanes from "./framer/pages/PPlanes";
-import PPartnership from "./framer/pages/PPartnership";
-import PLegal from "./framer/pages/PLegal";
+const PAboutUs = lazy(() => import("./framer/pages/PAboutUs"));
+const PContactUs = lazy(() => import("./framer/pages/PContactUs"));
+const PIntegraciones = lazy(() => import("./framer/pages/PIntegraciones"));
+const PFAQ = lazy(() => import("./framer/pages/PFAQ"));
+const PPlanes = lazy(() => import("./framer/pages/PPlanes"));
+const PPartnership = lazy(() => import("./framer/pages/PPartnership"));
+const PLegal = lazy(() => import("./framer/pages/PLegal"));
+const PAyuda = lazy(() => import("./framer/pages/PAyuda"));
+const PGuia = lazy(() => import("./framer/pages/PAyuda/PGuia"));
+const PSeguridad = lazy(() => import("./framer/pages/PSeguridad"));
 
 // Todas las páginas vienen recreadas desde Framer (src/framer/pages).
 // Las versiones anteriores siguen en src/pages por si las necesitas.
@@ -29,27 +29,28 @@ function AboutRedirect() {
 export default function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<PHome />} />
         <Route path="/soluciones" element={<PAboutUs />} />
         <Route path="/about-us" element={<AboutRedirect />} />
         <Route path="/como-te-ayudamos" element={<AboutRedirect />} />
         <Route path="/planes" element={<PPlanes />} />
-        <Route path="/pricing" element={<PPricing />} />
-        <Route path="/pricing-plan" element={<PPricing />} />
-        <Route path="/blog" element={<PBlog />} />
-        <Route path="/blog-details" element={<PBlogDetails />} />
-        <Route path="/blog/:slug" element={<PBlogDetails />} />
-        <Route path="/careers" element={<PCareers />} />
-        <Route path="/job-details" element={<PJobDetails />} />
-        <Route path="/careers/:slug" element={<PJobDetails />} />
+        {/* Precios: la única página es /planes (las rutas antiguas redirigen) */}
+        <Route path="/pricing" element={<Navigate to="/planes" replace />} />
+        <Route path="/pricing-plan" element={<Navigate to="/planes" replace />} />
         <Route path="/contact-us" element={<PContactUs />} />
         <Route path="/integraciones" element={<PIntegraciones />} />
         <Route path="/preguntas-frecuentes" element={<PFAQ />} />
         <Route path="/faq" element={<FaqRedirect />} />
         <Route path="/partnership" element={<PPartnership />} />
         <Route path="/legal/:slug" element={<PLegal />} />
+        <Route path="/ayuda" element={<PAyuda />} />
+        <Route path="/ayuda/guias/:slug" element={<PGuia />} />
+        <Route path="/seguridad" element={<PSeguridad />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

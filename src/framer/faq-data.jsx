@@ -1,6 +1,8 @@
 // Preguntas frecuentes de Zensya (página /preguntas-frecuentes).
 // Cada pregunta tiene un id que sirve de ancla: /preguntas-frecuentes#seguridad-datos
 // Las 4 primeras (agenda, diferencias, soporte, seguridad) son las mismas de la Home.
+// destacada: true = aparece en el Centro de ayuda (/ayuda). claves = palabras extra para su buscador (no se muestran). Una categoría con `enlace` muestra ese link bajo su título.
+import { site } from '../lib/site';
 
 export const FAQ_CATEGORIAS = [
   {
@@ -9,6 +11,7 @@ export const FAQ_CATEGORIAS = [
     preguntas: [
       {
         id: 'agenda-recordatorios',
+        destacada: true,
         q: '¿Puedo gestionar la agenda y los recordatorios de citas?',
         a: <>Sí. Desde Zensya puedes crear, mover y cancelar citas en cualquier dispositivo, con la agenda de cada profesional en una vista diaria o semanal. Los recordatorios se envían solos por correo y WhatsApp antes de cada hora, y el paciente puede confirmar o avisar si no asistirá. Así reduces las inasistencias hasta en un 40%.</>,
       },
@@ -25,29 +28,32 @@ export const FAQ_CATEGORIAS = [
     preguntas: [
       {
         id: 'medios-pago',
+        claves: 'boleta boletas factura caja cobro tarjeta webpay link de pago',
         q: '¿Cómo cobro las consultas a mis pacientes?',
         a: <>Puedes registrar pagos en efectivo o transferencia, y cobrar con tarjeta o enviar links de pago gracias a las integraciones con Klap, Transbank (Webpay) y Mercado Pago. Cada pago queda asociado a la cita y a la ficha del paciente, y los ingresos se reflejan en el resumen y en los reportes del centro.</>,
       },
       {
         id: 'precio-planes',
         q: '¿Cuánto cuesta Zensya y cómo se cobra?',
-        a: <>Hay tres planes mensuales: Basic (USD 39), Pro (USD 79) y Enterprise (USD 149). Si eliges pago anual obtienes un 20% de descuento. Puedes ver el detalle de cada plan en la sección <a href="/pricing">Precios</a>.</>,
+        a: <>Hay tres planes mensuales: Basic (USD 39), Pro (USD 79) y Enterprise (USD 149). Si eliges pago anual obtienes un 20% de descuento. Puedes ver el detalle de cada plan y compararlos en <a href={site.rutas.precios}>Planes</a>.</>,
       },
     ],
   },
   {
     id: 'seguridad',
     titulo: 'Seguridad de datos',
+    enlace: { href: site.rutas.seguridad, label: 'Cómo protegemos los datos de tu clínica' },
     preguntas: [
       {
         id: 'seguridad-datos',
+        destacada: true,
         q: '¿Están seguros los datos de mis pacientes en una plataforma médica?',
-        a: <>Sí. Toda la información se almacena en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 sobre protección de la vida privada vigente en Chile. Además, hacemos respaldos diarios automáticos para que no pierdas información ante cualquier imprevisto.</>,
+        a: <>Sí. Toda la información se almacena en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 sobre protección de la vida privada vigente en Chile. Además, hacemos respaldos diarios automáticos para que no pierdas información ante cualquier imprevisto. Conoce todas las medidas en <a href={site.rutas.seguridad}>Seguridad</a>.</>,
       },
       {
         id: 'permisos',
         q: '¿Quién puede ver las fichas clínicas?',
-        a: <>Solo las personas que tú autorices. Cada usuario tiene su propio acceso y un rol (por ejemplo, médico, recepción o administración) que define qué puede ver y editar. Así, recepción puede gestionar la agenda sin acceder al detalle clínico, y cada profesional ve solo lo que necesita.</>,
+        a: <>Solo las personas que tú autorices. Cada usuario tiene su propio acceso y un rol (por ejemplo, médico, recepción o administración) que define qué puede ver y editar. Así, recepción puede gestionar la agenda sin acceder al detalle clínico, y cada profesional ve solo lo que necesita. Más ejemplos en <a href={`${site.rutas.seguridad}#roles`}>Control de acceso por roles</a>.</>,
       },
     ],
   },
@@ -73,8 +79,9 @@ export const FAQ_CATEGORIAS = [
     preguntas: [
       {
         id: 'soporte-mantenimiento',
+        destacada: true,
         q: '¿Qué tipo de soporte y mantenimiento ofrecen?',
-        a: <>Ofrecemos soporte técnico por chat, correo y teléfono en horario hábil. El plan Pro incluye soporte prioritario 24/7 y el plan Enterprise cuenta con soporte dedicado. Las actualizaciones y el mantenimiento están incluidos en todos los planes, sin costo adicional.</>,
+        a: <>Te atendemos principalmente por WhatsApp, y también por correo y teléfono, en horario hábil: {site.soporte.horario}. El plan Pro tiene atención prioritaria dentro de ese horario y el plan Enterprise cuenta con un ejecutivo dedicado. Las actualizaciones y el mantenimiento están incluidos en todos los planes, sin costo adicional. Si necesitas ayuda, entra al <a href="/ayuda">Centro de ayuda</a>.</>,
       },
       {
         id: 'implementacion',
@@ -94,11 +101,13 @@ export const FAQ_CATEGORIAS = [
       },
       {
         id: 'prueba-gratis',
+        destacada: true,
         q: '¿Puedo probar Zensya antes de pagar?',
-        a: <>Sí. Todos los planes incluyen 14 días de prueba gratuita y no necesitas ingresar una tarjeta de crédito para empezar.</>,
+        a: <>Sí. Si eres nuevo, tienes {site.prueba.nuevos} días gratis para probar Zensya, sin ingresar una tarjeta de crédito. Y si ya lo usas y quieres subir de plan, puedes probar el plan superior durante {site.prueba.cambioPlan} días antes de decidir.</>,
       },
       {
         id: 'cambiar-plan',
+        destacada: true,
         q: '¿Puedo cambiar de plan o cancelar cuando quiera?',
         a: <>Sí. No hay contratos largos: puedes subir o bajar de plan a medida que tu centro crece, y cancelar cuando quieras desde tu cuenta.</>,
       },

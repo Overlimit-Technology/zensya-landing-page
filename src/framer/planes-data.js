@@ -5,12 +5,29 @@
 //
 // Valores por plan [Basic, Pro, Enterprise]: true = incluido · false = no incluido · texto = incluido con límite.
 
+// Capacidad de cada plan en números [Basic, Pro, Enterprise]. El comparador de planes calcula con esto
+// (usuarios y sedes extra, pacientes, WhatsApp) y las filas de LIMITES se arman desde aquí: cambia solo estos valores.
+// Infinity = ilimitado · extra null = no se pueden sumar más (hay que cambiar de plan)
+export const CAPACIDAD = {
+  usuarios: { incluidos: [5, 15, Infinity], extra: [2, 1.5, null] },
+  sedes: { incluidos: [1, 3, Infinity], extra: [null, 15, null] },
+  pacientes: [1000, Infinity, Infinity],
+  whatsapp: [0, 500, 3000],
+};
+
+// Número con formato chileno: 1000 → "1.000" · 1.5 → "1,5"
+export const fmtNum = (n) => {
+  const [ent, dec] = String(Math.round(n * 100) / 100).split('.');
+  return ent.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (dec ? `,${dec}` : '');
+};
+const ilimitado = (n) => n === Infinity;
+
 // Límites y capacidad (lo que se amplía pagando más, sin cambiar de plan)
 export const LIMITES = [
-  ['Usuarios incluidos', '5 · +$2 c/u extra', '15 · +$1,5 c/u extra', 'Ilimitados'],
-  ['Sedes', '1', 'Hasta 3 · +$15 c/u extra', 'Ilimitadas'],
-  ['Pacientes activos', 'Hasta 1.000', 'Ilimitados', 'Ilimitados'],
-  ['Mensajes de WhatsApp al mes', false, '500', '3.000'],
+  ['Usuarios incluidos', ...CAPACIDAD.usuarios.incluidos.map((n, i) => (ilimitado(n) ? 'Ilimitados' : `${fmtNum(n)} · +$${fmtNum(CAPACIDAD.usuarios.extra[i])} c/u extra`))],
+  ['Sedes', ...CAPACIDAD.sedes.incluidos.map((n, i) => (ilimitado(n) ? 'Ilimitadas' : CAPACIDAD.sedes.extra[i] == null ? fmtNum(n) : `Hasta ${fmtNum(n)} · +$${fmtNum(CAPACIDAD.sedes.extra[i])} c/u extra`))],
+  ['Pacientes activos', ...CAPACIDAD.pacientes.map((n) => (ilimitado(n) ? 'Ilimitados' : `Hasta ${fmtNum(n)}`))],
+  ['Mensajes de WhatsApp al mes', ...CAPACIDAD.whatsapp.map((n) => (n ? fmtNum(n) : false))],
   ['Almacenamiento de archivos', '5 GB', '50 GB', '500 GB'],
 ];
 
@@ -59,11 +76,12 @@ export const SEGMENTACION = {
 };
 
 export const SOPORTE = [
-  ['Soporte', 'Por email', 'Prioritario 24/7', 'Ejecutivo dedicado'],
+  ['Soporte por WhatsApp (lun a vie, 8:00 a 20:00)', 'Incluido', 'Prioritario', 'Ejecutivo dedicado'],
   ['Onboarding', 'Guías y videos', 'Sesión de puesta en marcha', 'Personalizado + migración de datos'],
   ['API e integraciones a medida', false, false, true],
   ['SLA garantizado', false, false, '99,9%'],
-  ['14 días de prueba gratuita', true, true, true],
+  ['7 días gratis para cuentas nuevas', true, true, true],
+  ['14 días de prueba al subir a este plan', false, true, true],
 ];
 
 // Módulos de IA: se contratan aparte. disponible = [Basic, Pro, Enterprise]. Enterprise tiene 20% de descuento.

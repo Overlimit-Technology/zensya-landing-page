@@ -5,7 +5,7 @@ export default function Tablet() {
     <div className={"ssr-variant hidden-yglk6d hidden-1935n7d"}>
       <div className={"framer-1gfouq1-container"}>
         <div className={"framer-yiuzK framer-gfeq5 framer-jZ0Z2 framer-evy3j framer-HaqPj framer-2d7muh framer-v-czeu22"} data-framer-name={"Tablet"} style={{"width":"100%","willChange":"transform","opacity":"0","transform":"translateY(150px)"}} data-fx-inview={"{\"initial\":{\"opacity\":0,\"y\":150},\"transition\":{\"type\":\"spring\",\"stiffness\":70,\"damping\":25,\"mass\":2,\"delay\":0}}"}>
-          <div className={"framer-bbppvm"} data-framer-name={"Subscribe"} style={{"backgroundColor":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","borderTopLeftRadius":"64px","borderTopRightRadius":"64px"}}>
+          <div className={"framer-bbppvm"} data-framer-name={"Subscribe"} style={{"backgroundColor":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","borderTopLeftRadius":"64px","borderTopRightRadius":"64px"}}>
             <div className={"framer-1qvh24b"}>
               <div className={"framer-1iifx82"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1fiaymt":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--extracted-1qn201a":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-g1tnir":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-1of0zx5":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","transform":"none"}}>
                 <h2 className={"framer-text framer-styles-preset-8oj8ud"} data-styles-preset={"RpoCE1n0w"} style={{"--framer-text-alignment":"center","--framer-text-color":"var(--extracted-1of0zx5, var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4)))"}}>
@@ -14,7 +14,7 @@ export default function Tablet() {
               </div>
               <div className={"framer-1wbrxyr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-14bv5g2":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-as4nhg":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-1lwpl3i":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"center","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4)))"}}>
-                  {"Lorem Ipsum es simplemente el texto de relleno de las imprentas y archivos de texto. Lorem Ipsum ha sido el texto de relleno estándar de la industria desde"}
+                  {"Agenda, fichas clínicas y pagos en un solo lugar. Prueba Zensya 7 días gratis, sin tarjeta de crédito, y empieza a atender con menos papeleo desde la primera semana."}
                 </h5>
               </div>
             </div>

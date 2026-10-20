@@ -1,16 +1,15 @@
 // Bloque del programa de Partnership en la Home (entre Precios y Preguntas frecuentes).
 // Es solo la invitación: el detalle completo vive en /partnership.
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Building, Handshake, Plug, Store, Users } from 'lucide-react';
+import { ArrowUpRight, Handshake, Plug, Store, Users } from 'lucide-react';
 import './partnership-teaser.css';
 
 const BLOQUE = JSON.stringify({ initial: { opacity: 0, y: 150 }, transition: { type: 'spring', stiffness: 70, damping: 25, mass: 2, delay: 0.1 } });
 
 const MODALIDADES = [
-  { icon: Users, label: 'Referidor', desc: 'Presentas, nosotros cerramos' },
-  { icon: Store, label: 'Revendedor', desc: 'Zensya en tu catálogo' },
-  { icon: Plug, label: 'Integrador', desc: 'Conectas tu software vía FHIR' },
-  { icon: Building, label: 'Gremio', desc: 'Convenio para tus socios' },
+  { icon: Users, label: 'Embajador', desc: '10% de la venta y 4 meses de descuento' },
+  { icon: Store, label: 'Socio comercial', desc: '20% de comisión · Zensya o solo el CRM' },
+  { icon: Plug, label: 'Socio tecnológico', desc: 'Conectas tu software vía FHIR' },
 ];
 
 export default function PartnershipTeaser() {
@@ -21,8 +20,8 @@ export default function PartnershipTeaser() {
           <span className="ptz-tag"><Handshake size={15} aria-hidden="true" />Programa de Partnership</span>
           <h2 className="ptz-title">¿Trabajas con clínicas? <span>Trabajemos juntos</span></h2>
           <p className="ptz-sub">
-            Abrimos el programa a quienes ya están en el sector salud: consultoras de TI, proveedores, colegios
-            profesionales y software que necesita conversar con una ficha clínica. Cuatro modalidades, condiciones
+            Abrimos el programa a quienes ya están en el sector salud: clínicas que usan Zensya, consultoras de TI, agencias de marketing, proveedores
+            y software que necesita conversar con una ficha clínica. Tres modalidades, condiciones
             a conversar y soporte técnico real detrás.
           </p>
           <div className="ptz-actions">

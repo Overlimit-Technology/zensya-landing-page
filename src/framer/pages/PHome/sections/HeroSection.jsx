@@ -9,7 +9,7 @@ export default function HeroSection() {
         <div className={"framer-19z3v7q"}>
           <div className={"framer-1owjcqo"}>
             <div className={"framer-kxuvye"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}} data-fx-inview={"{\"text\":true,\"trigger\":\"appear\",\"initial\":{\"opacity\":0,\"y\":10,\"blur\":5},\"transition\":{\"type\":\"spring\",\"stiffness\":80,\"damping\":30,\"mass\":1,\"delay\":0.2},\"stagger\":0.1}"}>
-              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))"}}>
+              <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))"}}>
                 <span style={{"display":"inline-block","opacity":"0.001","filter":"blur(5px)","transform":"translateX(0px) translateY(10px) scale(1) rotate(0deg) skewX(0deg) skewY(0deg)"}}>
                   {"Estamos"}
                 </span>
@@ -377,18 +377,18 @@ export default function HeroSection() {
           </div>
           <div className={"ssr-variant"}>
             <div className={"framer-3p5un8-container"} style={{"opacity":"0.001","transform":"translateY(150px)"}} data-fx-appear={"{\"default\":{\"initial\":{\"opacity\":0.001,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"x\":0,\"y\":150},\"animate\":{\"opacity\":1,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"transition\":{\"damping\":25,\"delay\":0.6,\"mass\":2,\"stiffness\":80,\"type\":\"spring\"},\"x\":0,\"y\":0}},\"1lq1kow\":{\"initial\":{\"opacity\":0.001,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"x\":0,\"y\":150},\"animate\":{\"opacity\":1,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"transition\":{\"damping\":25,\"delay\":0.6,\"mass\":2,\"stiffness\":80,\"type\":\"spring\"},\"x\":0,\"y\":0}},\"y1d3ms\":{\"initial\":{\"opacity\":0.001,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"x\":0,\"y\":150},\"animate\":{\"opacity\":1,\"rotate\":0,\"rotateX\":0,\"rotateY\":0,\"scale\":1,\"skewX\":0,\"skewY\":0,\"transition\":{\"damping\":25,\"delay\":0.6,\"mass\":2,\"stiffness\":80,\"type\":\"spring\"},\"x\":0,\"y\":0}}}"}>
-              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
+              <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-9c8jcg"}>
                   <div className={"framer-6immyi"} data-framer-name={"1st Stage"}>
-                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1um21jk"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Solicitar demo"}
                       </p>
                     </div>
                   </div>
                   <div className={"framer-i8b4uw"} data-framer-name={"2nd Stage"}>
-                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
-                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(0, 191, 179)))"}}>
+                    <div className={"framer-1kscuo2"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-r6o4lv":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--framer-link-text-color":"rgb(0, 153, 255)","--framer-link-text-decoration":"underline","transform":"none"}}>
+                      <p className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-r6o4lv, var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213)))"}}>
                         {"Solicitar demo"}
                       </p>
                     </div>

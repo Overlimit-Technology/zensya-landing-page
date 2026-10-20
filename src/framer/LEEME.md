@@ -1,16 +1,27 @@
 # Sitio recreado desde Framer
 
-Las 8 páginas están en `src/framer/pages/` (PHome, PAboutUs, PPricing, PBlog, PBlogDetails,
-PCareers, PJobDetails, PContactUs). Cada una tiene `index.jsx`, `page.css` (CSS de Framer acotado a
-esa página, con desktop ≥1200 / tablet 810–1199 / móvil <810) y `sections/` con un archivo por sección.
+Páginas en `src/framer/pages/`:
 
-- `FramerPage.jsx`: contenedor común (fuentes Syne/Lexend/Inter, fondo, animaciones).
-- `fx.js`: animaciones (springs medidos en el sitio publicado). `fx.css`: hovers.
+| Carpeta | Ruta |
+|---|---|
+| PHome | `/` |
+| PAboutUs | `/soluciones` |
+| PPlanes | `/planes` (comparador en `comparador/`) |
+| PIntegraciones | `/integraciones` |
+| PFAQ | `/preguntas-frecuentes` |
+| PAyuda | `/ayuda` y `/ayuda/guias/:slug` |
+| PSeguridad | `/seguridad` |
+| PPartnership | `/partnership` |
+| PContactUs | `/contact-us` |
+| PLegal | `/legal/privacidad`, `/legal/terminos`, `/legal/cookies` |
+
+- Casi todas usan la navbar, el CTA y el footer de la Home (`PHome/sections`): Desktop, Tablet y
+  Phone son las tres versiones de Framer; el CSS muestra solo una según el ancho.
+- `FramerPage.jsx`: contenedor común (fuentes, animaciones y SEO). `PaginaInterna.jsx`: esqueleto de las páginas nuevas.
+- `fx.js`: animaciones. `fx.css`: estilos compartidos. Acento `#50C9D5`.
+- Datos: `faq-data.jsx`, `planes-data.js`, `funcionalidades-data.js`, `integraciones-data.js`,
+  `partnership-data.js`, `footer-data.js` y `ayuda/guias-data.js`.
 - Imágenes en `public/framer-assets/`.
-- Acento `#00BFB3` en todo el sitio (reemplaza `#B7FB5B` y `#D6F951`).
-- Rutas: `/`, `/about-us`, `/pricing`, `/blog`, `/blog-details`, `/careers`, `/job-details`, `/contact-us`.
 
-Los archivos de la primera versión (`src/framer/sections`, `src/framer/assets`, `src/framer/framer.css`)
-ya no se usan; puedes borrarlos. Las páginas antiguas siguen en `src/pages/`.
-
-Después de copiar: `npm install` y `npm run dev`.
+Las plantillas de Framer sin contenido real (blog, empleos, la página de precios antigua) y las
+versiones anteriores del sitio se borraron en octubre de 2026; siguen en el historial de git.

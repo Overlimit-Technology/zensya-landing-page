@@ -11,34 +11,21 @@ import Desktop from '../PHome/sections/Desktop';
 import Phone from '../PHome/sections/Phone';
 import Tablet from '../PHome/sections/Tablet';
 import { FAQ_CATEGORIAS } from '../../faq-data';
+import FaqItem, { textoPlano } from '../../FaqItem';
+import { schemaFaq } from '../../../lib/seo';
+import { site } from '../../../lib/site';
 
 const TEXT_FX = '{"text":true,"trigger":"appear","initial":{"opacity":0,"y":10,"blur":5},"transition":{"type":"spring","stiffness":80,"damping":30,"mass":1,"delay":0.2},"stagger":0.1}';
 const words = (t) => t.split(' ').flatMap((w, i) => [i ? ' ' : null, <span key={i} style={{ display: 'inline-block' }}>{w}</span>]);
 const TODAS = FAQ_CATEGORIAS.flatMap((c) => c.preguntas.map((p) => p.id));
+// Datos estructurados FAQPage: Google puede mostrar las preguntas directo en los resultados
+const SCHEMA = [schemaFaq(FAQ_CATEGORIAS.flatMap((c) => c.preguntas.map((p) => ({ q: p.q, texto: textoPlano(p.a) }))))];
 
 function scrollToId(id) {
   const el = document.getElementById(id);
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 810 ? 90 : 120);
   window.scrollTo({ top, behavior: 'smooth' });
-}
-
-function Item({ p, open, onToggle }) {
-  return (
-    <div className={`fx-faq-item${open ? ' is-open' : ''}`} id={p.id}>
-      <h3 className="fx-faq-q">
-        <button type="button" aria-expanded={open} aria-controls={`${p.id}-r`} onClick={onToggle}>
-          <span>{p.q}</span>
-          <span className="fx-faq-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14" /></svg>
-          </span>
-        </button>
-      </h3>
-      <div className="fx-faq-a" id={`${p.id}-r`} role="region" aria-label={p.q}>
-        <div><p>{p.a}</p></div>
-      </div>
-    </div>
-  );
 }
 
 function Contenido() {
@@ -75,8 +62,9 @@ function Contenido() {
         {FAQ_CATEGORIAS.map((c) => (
           <div key={c.id} className="fx-faq-group" id={c.id}>
             <h2 className="fx-faq-group-title">{c.titulo}</h2>
+            {c.enlace && <a className="fx-faq-link" href={c.enlace.href}>{c.enlace.label} <span aria-hidden="true">→</span></a>}
             <div className="fx-faq-list">
-              {c.preguntas.map((p) => <Item key={p.id} p={p} open={abiertas.has(p.id)} onToggle={() => toggle(p.id)} />)}
+              {c.preguntas.map((p) => <FaqItem key={p.id} p={p} open={abiertas.has(p.id)} onToggle={() => toggle(p.id)} />)}
             </div>
           </div>
         ))}
@@ -85,9 +73,9 @@ function Contenido() {
       <div className="fx-ip-cta fx-faq-cta">
         <div>
           <h2 className="fx-ip-cta-title">¿No encontraste tu respuesta?</h2>
-          <p className="fx-int-sub">Escríbenos y te respondemos en horario hábil.</p>
+          <p className="fx-int-sub">Escríbenos y te respondemos en horario hábil: {site.soporte.horario}.</p>
         </div>
-        <a className="fx-ip-cta-btn" href="/contact-us">Contáctanos <span aria-hidden="true">→</span></a>
+        <a className="fx-ip-cta-btn" href={site.rutas.ayuda}>Ir al Centro de ayuda <span aria-hidden="true">→</span></a>
       </div>
     </section>
   );
@@ -95,7 +83,7 @@ function Contenido() {
 
 export default function PFAQ() {
   return (
-    <FramerPage slug="home" breakpoints={{ tablet: 'y1d3ms', mobile: '1lq1kow' }}>
+    <FramerPage slug="home" breakpoints={{ tablet: 'y1d3ms', mobile: '1lq1kow' }} jsonLd={SCHEMA}>
       <SvgSprite />
       <div id="main">
         <div data-framer-root className={'framer-C5kXV framer-jZ0Z2 framer-XlBxb framer-gfeq5 framer-evy3j framer-0hgPJ framer-Ip3pK framer-72rtr7'} style={{ minHeight: '100vh', width: 'auto' }}>

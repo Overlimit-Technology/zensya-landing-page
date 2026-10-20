@@ -1,36 +1,24 @@
-// Datos del footer (un solo lugar para todo el sitio).
-// href '#' = la página todavía no existe.
+// Columnas de links del footer (un solo lugar para todo el sitio).
+// Teléfono, correo, dirección y redes sociales vienen de src/lib/site.js (siteConfig).
+import { site } from '../lib/site';
 
-export const CONTACTO = {
-  telefono: '+56 9 4050 1284',
-  correo: 'contacto@zensya.cl',
-  direccion: 'Av. Providencia 1234, Providencia, Santiago',
-};
+const r = site.rutas;
 
 export const COLUMNAS = [
   { titulo: 'Producto', links: [
     { label: 'Soluciones', href: '/soluciones' },
-    { label: 'Planes', href: '/planes' },
-    { label: 'App móvil', href: '#' },
-    { label: 'Configuración de API', href: '#' },
+    { label: 'Planes', href: r.precios },
+    { label: 'Integraciones', href: '/integraciones' },
   ] },
   { titulo: 'Recursos', links: [
-    { label: 'Centro de ayuda', href: '#' },
-    { label: 'Seguridad', href: '#' },
+    { label: 'Centro de ayuda', href: r.ayuda },
+    { label: 'Seguridad', href: r.seguridad },
+    { label: 'Preguntas frecuentes', href: r.faq },
     { label: 'Partnership', href: '/partnership' },
   ] },
   { titulo: 'Legal', links: [
-    { label: 'Política de privacidad', href: '/legal/privacidad' },
-    { label: 'Términos y condiciones', href: '/legal/terminos' },
-    { label: 'Política de cookies', href: '/legal/cookies' },
+    { label: 'Política de privacidad', href: r.privacidad },
+    { label: 'Términos y condiciones', href: r.terminos },
+    { label: 'Política de cookies', href: r.cookies },
   ] },
-];
-
-// Redes sociales: completa la URL de cada una. Las que queden vacías no se muestran.
-export const REDES = [
-  { id: 'instagram', label: 'Instagram', url: '' },
-  { id: 'x', label: 'X / Twitter', url: '' },
-  { id: 'linkedin', label: 'LinkedIn', url: '' },
-  { id: 'tiktok', label: 'TikTok', url: '' },
-  { id: 'youtube', label: 'YouTube', url: '' },
 ];
