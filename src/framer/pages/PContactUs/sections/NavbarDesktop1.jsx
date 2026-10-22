@@ -1,4 +1,5 @@
 // PContactUs · sección 2: Navbar/Desktop_1 (generado desde el HTML de Framer)
+import { loginUrl } from '../../../../lib/site.js';
 import ThemeToggle from '../../../ThemeToggle';
 export default function NavbarDesktop1() {
   return (
@@ -34,7 +35,7 @@ export default function NavbarDesktop1() {
             </div>
           </div>
           <ThemeToggle floating />
-          <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={"/"}>
+          <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={loginUrl}>
             <div className={"framer-ojnru8-container"}>
               <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-9c8jcg"}>
@@ -85,7 +86,7 @@ export default function NavbarDesktop1() {
           </a>
           <div className={"framer-wr2q21"} />
           <ThemeToggle floating />
-          <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={"/"}>
+          <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={loginUrl}>
             <div className={"framer-ojnru8-container"}>
               <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-9c8jcg"}>
@@ -144,7 +145,7 @@ export default function NavbarDesktop1() {
             <div className={"framer-1b4ka4l"} data-framer-name="Logo Zensya" style={{display:'flex'}}><img src="/framer-assets/zensya-mark.png" alt="Zensya" style={{width:'100%',height:'100%',objectFit:'contain'}} /></div>
           </a>
           <ThemeToggle floating />
-          <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={"/"}>
+          <a className={"framer-quel2z framer-rwlrf"} data-framer-name={"Quick Action"} href={loginUrl}>
             <div className={"framer-ojnru8-container"}>
               <div className={"framer-kW5Rt framer-jZ0Z2 framer-y9919p framer-v-8piiop"} data-framer-name={"Outline-Button"} data-highlight={"true"} data-border={"true"} tabIndex={"0"} style={{"--border-bottom-width":"1px","--border-color":"var(--token-318c3ccc-c249-43ba-8829-509ddde7fe2a, rgb(80, 201, 213))","--border-left-width":"1px","--border-right-width":"1px","--border-style":"solid","--border-top-width":"1px","backgroundColor":"rgba(255, 255, 255, 0)","height":"100%","borderBottomLeftRadius":"999px","borderBottomRightRadius":"999px","borderTopLeftRadius":"999px","borderTopRightRadius":"999px"}}>
                 <div className={"framer-9c8jcg"}>

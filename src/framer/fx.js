@@ -5,6 +5,7 @@
 // - Ticker: 100 px/s hacia la izquierda, lineal e infinito.
 // - Navbar sticky: aparece cuando scrollY >= alto del hero (tween 0.2s cubic-bezier(.27,0,.51,1)).
 import { animate, inView } from 'motion';
+import { loginUrl } from '../lib/site.js';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -162,7 +163,7 @@ export function initFx(root, bp = {}) {
           ${links.map((l, i) => `<a href="${l.href}" style="--i:${i}"${l.href === here ? ' class="is-current" aria-current="page"' : ''}>${l.label}</a>`).join('')}
         </nav>
         <div class="fx-drawer-actions" style="--i:${links.length}">
-          <a href="/" class="fx-drawer-btn is-ghost">Ingresar</a>
+          <a href="${loginUrl}" class="fx-drawer-btn is-ghost">Ingresar</a>
           <a href="/contact-us" class="fx-drawer-btn">Hablemos</a>
         </div>
       </aside>`;
