@@ -1,6 +1,6 @@
 // PHome · sección 5: Department Mockup (generado desde el HTML de Framer)
-import { Link } from 'react-router-dom';
-import ZensyaDemo from '../../../demo/ZensyaDemo';
+import { lazy, Suspense } from 'react';
+const DemoEmbed = lazy(() => import('../../../../demo/DemoPage').then((m) => ({ default: m.DemoEmbed })));
 export default function DepartmentMockup() {
   return (
     <section className={"framer-u1085q"} data-framer-name={"Department Mockup"}>
@@ -50,12 +50,9 @@ export default function DepartmentMockup() {
         </div>
         <div className={"framer-r5ih1r"} data-border={"true"} data-framer-name={"Rectangle 16"} />
       </div>
-      <ZensyaDemo />
-      <p style={{ textAlign: 'center', margin: '20px 0 0', position: 'relative', zIndex: 2 }}>
-        <Link to="/demo" style={{ display: 'inline-block', padding: '12px 22px', borderRadius: 12, background: '#0b7a83', color: '#fff', fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
-          Probar la demo interactiva
-        </Link>
-      </p>
+      <div style={{ position: 'relative', zIndex: 2, width: 'min(1180px, 100%)', margin: '0 auto' }}>
+        <Suspense fallback={<div style={{ height: 560 }} aria-busy="true" />}><DemoEmbed /></Suspense>
+      </div>
     </section>
   );
 }

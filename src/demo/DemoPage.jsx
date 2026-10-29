@@ -47,7 +47,7 @@ function useTema() {
   return [tema, alternar];
 }
 
-function Menu_({ seccion, ir, onNavegar }) {
+function Menu_({ seccion, ir, onNavegar, embedded }) {
   const item = ([id, nombre, Icon]) => {
     const activo = seccion === id;
     return (
@@ -75,25 +75,26 @@ function Menu_({ seccion, ir, onNavegar }) {
       ))}
       <ul className="mt-auto flex flex-col gap-1 pt-4">
         {PIE.map(item)}
-        <li><Link to="/" className="flex items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-[13px] font-medium text-white hover:bg-white/15"><ArrowLeft size={17} aria-hidden="true" />Volver al sitio</Link></li>
+        {!embedded && <li><Link to="/" className="flex items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-[13px] font-medium text-white hover:bg-white/15"><ArrowLeft size={17} aria-hidden="true" />Volver al sitio</Link></li>}
       </ul>
     </nav>
   );
 }
 
-function Shell() {
+function Shell({ embedded = false }) {
   const [params, setParams] = useSearchParams();
+  const [local, setLocal] = useState('resumen');
   const { reset } = useDemo();
   const [tema, alternar] = useTema();
   const [abierto, setAbierto] = useState(false);
   const [consulta, setConsulta] = useState(null); // { citaId } | { pacienteId }
   const main = useRef(null);
-  const s = params.get('s');
+  const s = embedded ? local : params.get('s');
   const seccion = NOMBRES[s] ? s : 'resumen';
-  const ir = (id) => setParams(id === 'resumen' ? {} : { s: id }, { replace: false });
+  const ir = (id) => (embedded ? setLocal(id) : setParams(id === 'resumen' ? {} : { s: id }, { replace: false }));
   const abrirConsulta = (citaId, pacienteId) => setConsulta(citaId ? { citaId } : { pacienteId });
 
-  useEffect(() => { main.current?.scrollTo?.(0, 0); document.title = `${NOMBRES[seccion]} · Demo de Zensya`; }, [seccion]);
+  useEffect(() => { main.current?.scrollTo?.(0, 0); if (!embedded) document.title = `${NOMBRES[seccion]} · Demo de Zensya`; }, [seccion, embedded]);
   useEffect(() => {
     if (!abierto) return undefined;
     const f = (e) => { if (e.key === 'Escape') setAbierto(false); };
@@ -110,15 +111,15 @@ function Shell() {
 
   const btnHeader = 'inline-flex items-center gap-1.5 rounded-xl border border-(--zd-line) bg-(--zd-card) px-3 py-2 text-[12px] font-semibold text-(--zd-text) hover:bg-(--zd-mist)';
   return (
-    <div className="zd flex h-dvh bg-(--zd-bg) font-body text-(--zd-text)">
+    <div className={`zd flex bg-(--zd-bg) font-body text-(--zd-text) ${embedded ? 'h-[clamp(560px,calc(100vh-150px),760px)] overflow-hidden rounded-2xl border border-(--zd-line) shadow-xl' : 'h-dvh'}`}>
       <a href="#zd-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-[#0b7a83]">Saltar al contenido</a>
-      <aside className="hidden w-60 shrink-0 overflow-y-auto bg-[#19b3bc] lg:block dark:bg-[#0b6970]"><Menu_ seccion={seccion} ir={ir} /></aside>
+      <aside className="hidden w-60 shrink-0 overflow-y-auto bg-[#19b3bc] lg:block dark:bg-[#0b6970]"><Menu_ seccion={seccion} ir={ir} embedded={embedded} /></aside>
       {abierto && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <button type="button" aria-label="Cerrar menú" className="absolute inset-0 bg-black/50" onClick={() => setAbierto(false)} />
           <aside className="absolute inset-y-0 left-0 w-64 max-w-[85%] overflow-y-auto bg-[#19b3bc] dark:bg-[#0b6970]">
             <button type="button" aria-label="Cerrar menú" onClick={() => setAbierto(false)} className="absolute right-2 top-3 rounded-lg p-2 text-white hover:bg-white/15"><X size={18} /></button>
-            <Menu_ seccion={seccion} ir={ir} onNavegar={() => setAbierto(false)} />
+            <Menu_ seccion={seccion} ir={ir} embedded={embedded} onNavegar={() => setAbierto(false)} />
           </aside>
         </div>
       )}
@@ -138,6 +139,10 @@ function Shell() {
       </div>
     </div>
   );
+}
+
+export function DemoEmbed() {
+  return <DemoProvider><Shell embedded /></DemoProvider>;
 }
 
 export default function DemoPage() {
