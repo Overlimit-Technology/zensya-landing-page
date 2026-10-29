@@ -1,4 +1,5 @@
 // PHome · sección 5: Department Mockup (generado desde el HTML de Framer)
+import { Link } from 'react-router-dom';
 import ZensyaDemo from '../../../demo/ZensyaDemo';
 export default function DepartmentMockup() {
   return (
@@ -50,6 +51,11 @@ export default function DepartmentMockup() {
         <div className={"framer-r5ih1r"} data-border={"true"} data-framer-name={"Rectangle 16"} />
       </div>
       <ZensyaDemo />
+      <p style={{ textAlign: 'center', margin: '20px 0 0', position: 'relative', zIndex: 2 }}>
+        <Link to="/demo" style={{ display: 'inline-block', padding: '12px 22px', borderRadius: 12, background: '#0b7a83', color: '#fff', fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
+          Probar la demo interactiva
+        </Link>
+      </p>
     </section>
   );
 }

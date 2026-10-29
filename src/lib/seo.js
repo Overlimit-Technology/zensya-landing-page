@@ -41,6 +41,10 @@ export const PAGINAS = {
     title: 'Partnership: crece junto a Zensya',
     description: 'Embajador, socio comercial o socio tecnológico: recomienda o integra Zensya y gana comisiones por cada clínica que se suma.',
   },
+  '/demo': {
+    title: 'Demo interactiva del software · Zensya',
+    description: 'Recorre una versión de ejemplo de Zensya: vista general, agenda, CRM, historial de pacientes y cita clínica, con datos ficticios.',
+  },
   '/contact-us': {
     title: 'Contacto · Zensya',
     description: 'Habla con el equipo de Zensya: agenda una demo, resuelve tus dudas comerciales o cuéntanos qué necesita tu clínica.',
