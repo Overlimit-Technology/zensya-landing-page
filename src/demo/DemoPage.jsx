@@ -112,11 +112,11 @@ function Shell() {
   return (
     <div className="zd flex h-dvh bg-(--zd-bg) font-body text-(--zd-text)">
       <a href="#zd-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-[#0b7a83]">Saltar al contenido</a>
-      <aside className="hidden w-60 shrink-0 overflow-y-auto bg-[#0f8f98] lg:block dark:bg-[#0b6970]"><Menu_ seccion={seccion} ir={ir} /></aside>
+      <aside className="hidden w-60 shrink-0 overflow-y-auto bg-[#19b3bc] lg:block dark:bg-[#0b6970]"><Menu_ seccion={seccion} ir={ir} /></aside>
       {abierto && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <button type="button" aria-label="Cerrar menú" className="absolute inset-0 bg-black/50" onClick={() => setAbierto(false)} />
-          <aside className="absolute inset-y-0 left-0 w-64 max-w-[85%] overflow-y-auto bg-[#0f8f98] dark:bg-[#0b6970]">
+          <aside className="absolute inset-y-0 left-0 w-64 max-w-[85%] overflow-y-auto bg-[#19b3bc] dark:bg-[#0b6970]">
             <button type="button" aria-label="Cerrar menú" onClick={() => setAbierto(false)} className="absolute right-2 top-3 rounded-lg p-2 text-white hover:bg-white/15"><X size={18} /></button>
             <Menu_ seccion={seccion} ir={ir} onNavegar={() => setAbierto(false)} />
           </aside>

@@ -1,3 +1,12 @@
+/* Geist: la misma tipografia del software (SIL Open Font License). */
+@font-face {
+  font-family: "Geist Demo";
+  src: url("./fonts/GeistVF.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Estilos de la demo interactiva (/demo). Usa utilidades de Tailwind + estas variables de color. */
 .zd {
   --zd-bg: #f5f7fb;
@@ -10,7 +19,7 @@
   --zd-deep: #0b7a83;
   --zd-deeper: #086169;
   --zd-brand-text: #0b7a83;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Geist Demo", "Inter", system-ui, sans-serif;
   color-scheme: light;
 }
 :root[data-theme="dark"] .zd {
