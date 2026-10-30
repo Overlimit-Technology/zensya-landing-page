@@ -243,9 +243,6 @@ function Problemas({ sel, setSel, auto, setAuto, boxRef }) {
 }
 
 // ---------------- Mosaico ----------------
-// Módulos por columna, repartidos para que las 4 columnas tengan un alto parecido
-const MOSAICO_COLUMNAS = [['pacientes'], ['operaciones', 'conectividad'], ['clinica', 'crm'], ['ia', 'fidelizacion']];
-
 function Mosaico({ irA }) {
   const ref = useRef(null); const on = useInView(ref, 0.15);
   const visto = useUnaVez(ref);
@@ -266,38 +263,24 @@ function Mosaico({ irA }) {
           </button>
         ))}
       </div>
-      {/* Agrupado por módulo en 4 columnas de alto parecido; cada módulo lista sus funcionalidades en filas compactas */}
       <div className={`nx-mosaic${visto ? ' is-on' : ''}`}>
-        {MOSAICO_COLUMNAS.map((col, c) => (
-          <div key={c} className="nx-mosaic-col">
-            {col.map((id, k) => {
-              const m = MODULOS.find((x) => x.id === id);
-              const dim = filtro !== 'todas' && m.id !== filtro;
-              const items = TODAS.filter((f) => f.mod.id === m.id);
-              return (
-                <div key={m.id} className={`nx-mod${dim ? ' is-dim' : ''}${m.nuevo ? ' is-ia' : ''}`} data-fx-inview={TARJETA((c + k) * 0.08)}>
-                  <p className="nx-mod-head"><Icono name={m.icon} size={18} sw={1.8} /><b>{m.label}</b><span>{items.length}</span></p>
-                  <ul>
-                    {items.map((f) => (
-                      <li key={f.id}>
-                        <button type="button" className={`nx-tile${brillo.includes(TODAS.indexOf(f)) && filtro === 'todas' ? ' is-glow' : ''}`}
-                          onClick={() => irA(f.id)} tabIndex={dim ? -1 : 0}>
-                          <Icono name={f.icon} size={16} sw={1.8} />
-                          <span>{f.name}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-      <div className="nx-mosaic-card" data-fx-inview={TARJETA(0.3)}>
-        <img src="/framer-assets/zensya-mark.png" alt="" />
-        <b>Lo operativo, resuelto. Tu equipo, con los pacientes.</b>
-        <a className="nx-btn" href="/contact-us">Solicitar demo</a>
+        {TODAS.map((f, i) => {
+          const dim = filtro !== 'todas' && f.mod.id !== filtro;
+          return (
+            <div key={f.id} className="nx-tile-wrap" data-fx-inview={TARJETA(((i % 9) + Math.floor(i / 9)) * 0.06)}>
+            <button type="button" className={`nx-tile${brillo.includes(i) && filtro === 'todas' ? ' is-glow' : ''}${dim ? ' is-dim' : ''}${f.mod.nuevo ? ' is-ia' : ''}`}
+              onClick={() => irA(f.id)} tabIndex={dim ? -1 : 0}>
+              <Icono name={f.icon} size={24} sw={1.6} />
+              <span>{f.name}</span>
+            </button>
+            </div>
+          );
+        })}
+        <div className="nx-mosaic-card" data-fx-inview={TARJETA(0.3)}>
+          <img src="/framer-assets/zensya-mark.png" alt="" />
+          <b>Lo operativo, resuelto.<br />Tu equipo, con los pacientes.</b>
+          <a className="nx-btn" href="/contact-us">Solicitar demo</a>
+        </div>
       </div>
     </section>
   );
