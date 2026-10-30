@@ -4,6 +4,8 @@
 import './site-footer.css';
 import { COLUMNAS } from './footer-data';
 import { site, redesActivas, telHref } from '../lib/site';
+import { abrirPreferencias } from '../lib/consentimiento';
+import { modo } from '../lib/backend';
 
 const ICONOS_REDES = {
   instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></>,
@@ -42,7 +44,7 @@ export default function SiteFooter() {
         </nav>
       </div>
       <div className="sf-bottom">
-        <p>©{new Date().getFullYear()} Zensya. Todos los derechos reservados.</p>
+        <p>©{new Date().getFullYear()} Zensya. Todos los derechos reservados.{modo() !== 'apagado' && <> · <button type="button" className="sf-cookies" onClick={abrirPreferencias}>Preferencias de cookies</button></>}</p>
         {redes.length > 0 && (
           <ul className="sf-social" aria-label="Redes sociales">
             {redes.map((r) => (

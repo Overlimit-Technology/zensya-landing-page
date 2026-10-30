@@ -72,6 +72,14 @@ html[data-theme="dark"] .fx-root .sg { --sg-teal: #50c9d5; --sg-soft: rgba(80, 2
 .sg-checks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--sg-soft);
   border: 1px solid rgba(80, 201, 213, .4); }
 .sg-checks li::after { content: ""; position: absolute; left: 8px; top: 8px; width: 5px; height: 9px; border: solid var(--sg-teal); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sg-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: sg-paso; }
+.sg-steps li { counter-increment: sg-paso; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--fx-line); font-size: 14.5px; line-height: 1.55; }
+.sg-steps b { font: 600 15px/1.35 "Lexend", sans-serif; color: var(--sg-teal); }
+.sg-steps.is-num b::before { content: counter(sg-paso) ". "; }
+.sg-nw { white-space: nowrap; }
+.sg-prov { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sg-prov li { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-radius: 16px; background: var(--sg-soft); font-size: 14.5px; line-height: 1.5; }
+.sg-prov small { font-size: 13px; color: var(--fx-muted); opacity: .85; }
 .sg-soon { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border-radius: 18px; border: 1px dashed rgba(80, 201, 213, .5); font-size: 14.5px; line-height: 1.55; }
 .sg-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 40px; border: 1px solid var(--fx-accent);
   background: var(--fx-accent); color: #080b04; font: 500 15px "Lexend", sans-serif; text-decoration: none; transition: transform .3s var(--sg-ease), box-shadow .3s; }
@@ -117,7 +125,7 @@ html[data-theme="dark"] .fx-root .sg { --sg-teal: #50c9d5; --sg-soft: rgba(80, 2
   .sg-sec { padding: 20px 16px; border-radius: 22px; }
   .sg-sec-head h2 { font-size: 21px; }
   .sg-sec-body { font-size: 15px; }
-  .sg-grid2, .sg-split { grid-template-columns: minmax(0, 1fr); }
+  .sg-grid2, .sg-split, .sg-prov { grid-template-columns: minmax(0, 1fr); }
   .sg-split > div + div { border-left: 0; border-top: 1px solid var(--fx-line); }
   .sg-end { padding: 24px 18px; }
   .sg-end h2 { font-size: 24px; }

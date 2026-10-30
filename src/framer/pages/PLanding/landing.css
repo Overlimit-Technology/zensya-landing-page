@@ -1,0 +1,42 @@
+/* Landing de campaña / VSL (lnd-*): fondo oscuro de marca, una columna, foco en el video y el botón */
+.lnd { min-height: 100vh; box-sizing: border-box; font-family: "Lexend", sans-serif; color: #fff;
+  background: radial-gradient(1000px 600px at 80% -10%, rgba(80, 201, 213, .28), rgba(80, 201, 213, 0) 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(132, 217, 225, .14), rgba(132, 217, 225, 0) 60%), linear-gradient(170deg, #0a2233, #061521); }
+.lnd * { box-sizing: border-box; }
+.lnd h1, .lnd p, .lnd ul { margin: 0; }
+.lnd-in { width: 100%; max-width: 920px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-direction: column; gap: 56px; }
+.lnd-top a { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 800 22px "Syne", sans-serif; }
+.lnd-logo { width: 36px; height: 36px; }
+.lnd-hero { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.lnd-hero h1 { max-width: 820px; font: 800 52px/1.06 "Syne", sans-serif; letter-spacing: -2px; text-wrap: balance; }
+.lnd-bajada { max-width: 680px; font-size: 19px; line-height: 1.6; color: #b9cfd8; text-wrap: pretty; }
+.lnd-video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 10px; border-radius: 22px; overflow: hidden; background: #000;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(80, 201, 213, .35), 0 0 80px -20px rgba(80, 201, 213, .45); }
+.lnd-video iframe, .lnd-video video, .lnd-video > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lnd-video.is-empty { display: grid; place-content: center; justify-items: center; gap: 12px; background: linear-gradient(135deg, #0f3a49, #0a2233); color: #b9cfd8; }
+.lnd-video.is-empty span { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; background: #50c9d5; color: #061521; }
+.lnd-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.lnd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 34px; border: 0; border-radius: 40px; cursor: pointer;
+  background: linear-gradient(90deg, #50c9d5, #84d9e1); color: #061521; font: 700 19px "Lexend", sans-serif; text-decoration: none;
+  box-shadow: 0 18px 40px -14px rgba(80, 201, 213, .9); transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s; animation: lnd-pulso 2.6s ease-in-out infinite; }
+.lnd-btn:hover { transform: translateY(-2px) scale(1.02); }
+.lnd-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.lnd-nota { font-size: 14.5px; color: #b9cfd8; }
+.lnd-puntos { display: flex; flex-direction: column; align-items: center; gap: 36px; }
+.lnd-puntos ul { width: 100%; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.lnd-puntos li { display: flex; align-items: flex-start; gap: 12px; padding: 20px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(80, 201, 213, .25); font-size: 16px; line-height: 1.5; }
+.lnd-puntos li span { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(80, 201, 213, .2); color: #50c9d5; }
+.lnd-pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 13px; color: #8aa3ae; }
+.lnd-pie a, .lnd-pie button { color: #8aa3ae; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.lnd-vacia { min-height: 100vh; justify-content: center; align-items: center; text-align: center; gap: 18px; }
+.lnd-vacia h1 { font: 800 34px/1.2 "Syne", sans-serif; }
+.lnd-vacia p { color: #b9cfd8; }
+@keyframes lnd-pulso { 0%, 100% { box-shadow: 0 18px 40px -14px rgba(80, 201, 213, .9); } 50% { box-shadow: 0 18px 50px -8px rgba(80, 201, 213, 1); } }
+@media (prefers-reduced-motion: reduce) { .lnd-btn { animation: none; } }
+@media (max-width: 809.98px) {
+  .lnd-in { padding: 20px 16px 32px; gap: 40px; }
+  .lnd-hero h1 { font-size: 34px; letter-spacing: -1px; }
+  .lnd-bajada { font-size: 16.5px; }
+  .lnd-video { border-radius: 16px; }
+  .lnd-btn { width: 100%; font-size: 17px; padding: 0 20px; }
+}

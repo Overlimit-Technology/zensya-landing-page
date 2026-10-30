@@ -12,10 +12,18 @@ const PLegal = lazy(() => import("./framer/pages/PLegal"));
 const PAyuda = lazy(() => import("./framer/pages/PAyuda"));
 const PGuia = lazy(() => import("./framer/pages/PAyuda/PGuia"));
 const PSeguridad = lazy(() => import("./framer/pages/PSeguridad"));
-// Demo interactiva del software (mini-aplicación con datos de ejemplo): su propio bloque de código
+const PLanding = lazy(() => import("./framer/pages/PLanding"));
+import Medicion from "./framer/Medicion";
+import { site } from "./lib/site";
+
+// El panel de marketing vive en la plataforma (super-admin, base de datos Neon): /admin lleva allá
+function IrAlPanel() {
+  window.location.replace(`${site.app.url}/super-admin/marketing`);
+  return null;
+}
 
 // Todas las páginas vienen recreadas desde Framer (src/framer/pages).
-// Las versiones anteriores siguen en src/pages por si las necesitas.
+// <Medicion /> mide las visitas, aplica los tests A/B y muestra el banner de cookies en el sitio público.
 // /faq y /about-us quedan como alias: redirigen a la ruta nueva conservando el ancla
 function FaqRedirect() {
   const { hash } = useLocation();
@@ -30,6 +38,7 @@ function AboutRedirect() {
 export default function App() {
   return (
     <BrowserRouter>
+      <Medicion />
       <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<PHome />} />
@@ -50,6 +59,9 @@ export default function App() {
         <Route path="/ayuda/guias/:slug" element={<PGuia />} />
         <Route path="/seguridad" element={<PSeguridad />} />
         <Route path="/demo" element={<Navigate to="/" replace />} />
+        {/* Landings de campaña / VSL, creadas en el dashboard */}
+        <Route path="/l/:slug" element={<PLanding />} />
+        <Route path="/admin/*" element={<IrAlPanel />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>

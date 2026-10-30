@@ -75,6 +75,7 @@ export async function submitTicket(datos, adjunto = null) {
     const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) });
     const res = await r.json().catch(() => ({}));
     if (!r.ok || !res.ok) throw new Error(res.error || 'No pudimos registrar el ticket.');
+    window.dispatchEvent(new CustomEvent('zs-conversion', { detail: { etiqueta: 'ticket' } }));
     return { numero, canal: 'sistema' };
   }
 

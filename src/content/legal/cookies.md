@@ -5,7 +5,7 @@ Esta política explica qué información guardan en tu navegador los dos espacio
 - **El sitio web** ({{url}}), donde conoces el producto, revisas los planes y nos contactas.
 - **La plataforma** ({{app.url}}), la aplicación web que usan las clínicas.
 
-En pocas palabras: **el sitio web no usa cookies** y **la plataforma usa solo dos, ambas estrictamente necesarias** para iniciar sesión. No usamos cookies de analítica, de publicidad, de redes sociales ni de terceros. Por eso no mostramos un banner de consentimiento: no hay nada opcional que aceptar.
+En pocas palabras: **la plataforma usa solo dos cookies, ambas estrictamente necesarias** para iniciar sesión. **El sitio web** guarda lo necesario para funcionar y, **solo si lo aceptas**, datos para medir qué páginas funcionan mejor y el pixel de Meta y las etiquetas de Google para medir nuestras campañas. Puedes cambiar tu decisión cuando quieras en «Preferencias de cookies», al pie de cada página.
 
 ## 2. Qué es una cookie
 
@@ -13,31 +13,50 @@ Una cookie es un archivo pequeño que un sitio guarda en tu navegador para recor
 
 ## 3. El sitio web
 
-El sitio web no crea cookies. Solo guarda un dato en el almacenamiento local de tu navegador:
+### Necesarias (siempre activas)
 
-| Nombre | Para qué sirve | Tipo | Duración | ¿Se puede borrar? |
-|---|---|---|---|---|
-| `zensya-theme` | Recuerda si prefieres ver el sitio en modo claro u oscuro. Guarda solo la palabra `light` o `dark`. | Preferencia (almacenamiento local, no es una cookie) | Hasta que lo borres | Sí. Si lo borras, el sitio vuelve al modo claro. |
+| Nombre | Para qué sirve | Tipo | Duración |
+|---|---|---|---|
+| `zensya-theme` | Recuerda si prefieres el modo claro u oscuro. | Almacenamiento local | Hasta que lo borres |
+| `zs-consent` | Recuerda qué aceptaste en el aviso de cookies. | Almacenamiento local | Hasta que lo borres o cambies tu decisión |
+| `zs-ab` | Recuerda qué versión de una página te tocó en una prueba de diseño (test A/B), para no mostrarte una distinta cada vez. | Almacenamiento local | Hasta que lo borres |
+| `zs-mk` | Guarda por unos minutos la configuración pública del sitio (pixeles activos y pruebas de diseño vigentes) para no pedirla en cada página. No contiene datos tuyos. | Almacenamiento de la sesión | 2 minutos |
 
-Este dato no sale de tu navegador: no se envía a nuestros servidores ni a terceros.
+### Medición (solo si la aceptas)
+
+| Nombre | Para qué sirve | Tipo | Duración |
+|---|---|---|---|
+| `zs-vid` | Código aleatorio que identifica tu navegador (no tu nombre) para contar visitantes únicos. | Almacenamiento local | Hasta que lo borres |
+| `zs-sid`, `zs-utm` | Agrupan las páginas de una misma visita y recuerdan de qué campaña llegaste. | Almacenamiento de la sesión | Hasta cerrar la pestaña |
+
+Con estos datos registramos, en nuestra propia base de datos (Neon, la misma de la plataforma), las páginas que visitas, de dónde llegaste, el tipo de dispositivo, si ves los videos de las campañas y si nos contactas.
+
+### Publicidad (solo si la aceptas)
+
+| Servicio | Cookies que instala | Para qué sirve | Duración |
+|---|---|---|---|
+| Pixel de Meta (Facebook e Instagram) | `_fbp`, `_fbc` | Medir qué anuncios traen visitas y contactos, y mostrar anuncios a quienes ya nos visitaron. | Hasta 90 días |
+| Google Analytics 4 | `_ga`, `_ga_*` | Estadísticas de visitas en Google Analytics. | Hasta 2 años |
+| Google Ads | `_gcl_au` | Medir qué anuncios de Google terminan en un contacto. | Hasta 90 días |
+
+Estos servicios solo se cargan si están configurados y aceptaste la publicidad. Lo que Meta y Google hacen con esos datos se rige además por sus propias políticas.
 
 ### Servicios de terceros que carga el sitio
 
 - **Google Fonts.** Para mostrar las tipografías, tu navegador las descarga desde los servidores de Google, que reciben tu dirección IP como en cualquier descarga. Google Fonts no instala cookies a través de este sitio.
 - **WhatsApp.** Los botones de WhatsApp abren `wa.me`, un servicio de Meta Platforms. Lo que pase desde ese momento se rige por las políticas de WhatsApp.
+- **Videos de las landings de campaña.** Se muestran con YouTube en su modo de privacidad reforzada (`youtube-nocookie.com`) o con Vimeo sin seguimiento (`dnt=1`). Estos servicios pueden guardar sus propias cookies cuando reproduces el video, según sus políticas.
 
 ## 4. La plataforma
 
-Según la ficha técnica de la plataforma, se usan **dos cookies y ninguna más**:
+La plataforma usa **dos cookies y ninguna más**, ambas propias y estrictamente necesarias:
 
 | Cookie | Para qué sirve | Tipo | Duración | ¿Se puede desactivar? |
 |---|---|---|---|---|
 | `mg_session` | Mantiene tu sesión autenticada. Va firmada y marcada como `httpOnly`, por lo que el código de la página no puede leerla. En producción viaja solo por HTTPS (`secure`). | Estrictamente necesaria | 8 horas | No. Sin ella no es posible iniciar sesión. |
-| `mg_clinic` | Recuerda cuál es la sede activa cuando tu clínica tiene más de una. | Estrictamente necesaria | Duración de la sesión | No. Sin ella habría que elegir la sede en cada pantalla. |
+| `mg_clinic` | Recuerda cuál es la sede activa cuando tu clínica tiene más de una. También va firmada, con `httpOnly` y `secure`. | Estrictamente necesaria | 8 horas, junto con la sesión | No. Sin ella habría que elegir la sede en cada pantalla. |
 
-Ambas expiran solas: `mg_session` a las 8 horas y `mg_clinic` al cerrar el navegador.
-
-> **[COMPLETAR]** Confirmar con el equipo de desarrollo que la plataforma sigue usando solo estas dos cookies antes de publicar.
+Ambas usan `SameSite=Lax`, que impide que otros sitios las usen en tu nombre, y vencen solas a las 8 horas. La plataforma no usa almacenamiento local ni cookies de terceros. La página pública de reserva en línea de cada clínica tampoco instala cookies.
 
 ### Mensajería de terceros
 
@@ -45,16 +64,16 @@ Si tu clínica conecta WhatsApp, Instagram o Messenger, esas conversaciones se g
 
 ## 5. Lo que NO usamos
 
-Para que quede explícito y verificable, ni en el sitio ni en la plataforma:
+Para que quede explícito y verificable:
 
-- **Sin analítica.** No hay Google Analytics, Hotjar, Mixpanel, Plausible ni equivalentes.
-- **Sin publicidad.** No hay píxel de Meta, Google Ads, LinkedIn Insight Tag ni remarketing de ningún tipo.
-- **Sin cookies de terceros.** Ningún dominio externo escribe cookies a través nuestro.
-- **Sin perfilado.** No construimos perfiles de comportamiento ni seguimos tu navegación.
+- **En la plataforma** no hay analítica, publicidad ni cookies de terceros.
+- **En el sitio web** no se activa nada de medición ni de publicidad sin tu permiso.
+- No usamos Hotjar, grabaciones de pantalla ni mapas de calor.
+- La medición y la publicidad nunca usan datos de pacientes.
 
 ## 6. Cómo controlarlas
 
-Puedes borrar o bloquear cookies y el almacenamiento local desde la configuración de tu navegador. Ten en cuenta que, al ser estrictamente necesarias, **bloquear las cookies de la plataforma impide iniciar sesión**.
+En el sitio web puedes cambiar lo que aceptaste en cualquier momento con el botón «Preferencias de cookies», al pie de cada página. También puedes borrar o bloquear cookies y el almacenamiento local desde la configuración de tu navegador. Ten en cuenta que, al ser estrictamente necesarias, **bloquear las cookies de la plataforma impide iniciar sesión**.
 
 Las guías oficiales de cada navegador:
 
@@ -65,7 +84,7 @@ Las guías oficiales de cada navegador:
 
 ## 7. Cambios
 
-Si en el futuro incorporamos cookies que no sean estrictamente necesarias, por ejemplo, para medir visitas o campañas publicitarias, actualizaremos esta página e implementaremos un mecanismo de **consentimiento previo** antes de activarlas.
+Si incorporamos nuevas herramientas, actualizaremos esta página y te volveremos a pedir permiso cuando corresponda.
 
 ## 8. Contacto
 
@@ -75,4 +94,4 @@ Más detalle sobre el tratamiento de datos en la [Política de privacidad](/lega
 
 ---
 
-> **Aviso.** Este documento refleja el estado del sitio web (revisado en su código) y de la plataforma según su ficha técnica de octubre 2026, y **no constituye asesoría legal**. Debe revisarse si se incorporan nuevas herramientas al sitio o a la plataforma.
+Versión {{legal.version}}. Esta política se revisó contra el código del sitio y de la plataforma. La actualizaremos cada vez que incorporemos una herramienta nueva.

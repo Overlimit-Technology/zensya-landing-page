@@ -51,7 +51,7 @@ export default function TicketForm() {
     setEstado('enviando');
     try {
       const r = await submitTicket(d, adjunto);
-      if (r.link) openContact(r.link);
+      if (r.link) openContact(r.link, 'ticket');
       setResultado(r);
       setEstado('listo');
       requestAnimationFrame(() => listoRef.current?.focus());

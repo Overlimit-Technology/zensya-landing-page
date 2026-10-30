@@ -83,6 +83,7 @@ export const site = {
     privacidad: '/legal/privacidad',
     terminos: '/legal/terminos',
     cookies: '/legal/cookies',
+    tratamiento: '/legal/tratamiento-de-datos',
   },
 
   // Datos legales (documentos de /legal/*). En los .md se usan como {{legal.razonSocial}}, {{legal.rut}}…
@@ -90,8 +91,10 @@ export const site = {
     razonSocial: env(e.VITE_LEGAL_COMPANY, completar('razón social')),
     rut: env(e.VITE_LEGAL_RUT, completar('RUT')),
     domicilio: env(e.VITE_LEGAL_ADDRESS, completar('domicilio legal')),
-    email: env(e.VITE_EMAIL_LEGAL, completar('email legal')),
-    ultimaActualizacion: completar('fecha de publicación'),
+    email: env(e.VITE_EMAIL_LEGAL, 'contacto@zensya.cl'),
+    // Versión y fecha de los documentos legales (súbela cuando cambies un texto legal)
+    version: '1.0',
+    ultimaActualizacion: '22 de octubre de 2026',
   },
 };
 
@@ -120,7 +123,9 @@ export function contactLink(number, message, { email = site.email.general, subje
 }
 
 // Abre el canal de contacto en otra pestaña (WhatsApp) o en el cliente de correo.
-export function openContact(link) {
+// Cuenta como conversión en la medición del sitio (src/lib/medicion.js); etiqueta = whatsapp, email o la que se pase.
+export function openContact(link, etiqueta = link.channel) {
+  window.dispatchEvent(new CustomEvent('zs-conversion', { detail: { etiqueta } }));
   if (link.channel === 'whatsapp') window.open(link.href, '_blank', 'noopener,noreferrer');
   else window.location.href = link.href;
 }

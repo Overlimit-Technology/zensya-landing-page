@@ -27,6 +27,11 @@ export const DOCS = {
     description: 'Condiciones de acceso y uso de la plataforma de gestión clínica Zensya.',
     eyebrow: 'Condiciones de uso',
   },
+  'tratamiento-de-datos': {
+    title: 'Acuerdo de tratamiento de datos',
+    description: 'El contrato entre cada clínica y Zensya para el tratamiento de los datos de sus pacientes, conforme al artículo 15 bis de la Ley 21.719.',
+    eyebrow: 'Para clínicas',
+  },
   cookies: {
     title: 'Política de cookies',
     description: 'Qué guardan en tu navegador el sitio web y la plataforma Zensya, para qué sirve y cómo controlarlo.',
@@ -80,7 +85,7 @@ export default function PLegal() {
         {indice.length > 2 && (
           <nav className="lg-toc" aria-labelledby="lg-toc-t">
             <h2 id="lg-toc-t">Índice</h2>
-            <ol>{indice.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.titulo.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
+            <ol>{indice.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.titulo}</a></li>)}</ol>
           </nav>
         )}
 

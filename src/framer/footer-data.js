@@ -20,5 +20,6 @@ export const COLUMNAS = [
     { label: 'Política de privacidad', href: r.privacidad },
     { label: 'Términos y condiciones', href: r.terminos },
     { label: 'Política de cookies', href: r.cookies },
+    { label: 'Tratamiento de datos', href: r.tratamiento },
   ] },
 ];

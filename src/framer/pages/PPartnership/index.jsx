@@ -288,7 +288,7 @@ function Formulario() {
     openContact(contactLink(site.whatsapp.partnership, mensaje(d), {
       email: site.email.partnership,
       subject: `Partnership Zensya — ${tipo?.label ?? ''} — ${d.organization.trim()}`,
-    }));
+    }), 'partnership');
     setEnviado(true);
   };
 

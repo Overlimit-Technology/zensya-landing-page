@@ -6,7 +6,7 @@ import { GUIAS } from './src/framer/ayuda/guias-data.js';
 const RUTAS = [
   ['/', '1.0'], ['/soluciones', '0.9'], ['/planes', '0.9'], ['/integraciones', '0.8'], ['/preguntas-frecuentes', '0.8'],
   ['/ayuda', '0.8'], ['/seguridad', '0.7'], ['/partnership', '0.6'], ['/contact-us', '0.6'],
-  ['/legal/privacidad', '0.3'], ['/legal/terminos', '0.3'], ['/legal/cookies', '0.3'],
+  ['/legal/privacidad', '0.3'], ['/legal/terminos', '0.3'], ['/legal/cookies', '0.3'], ['/legal/tratamiento-de-datos', '0.3'],
 ];
 
 // Genera dist/sitemap.xml en cada build
