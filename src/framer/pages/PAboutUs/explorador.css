@@ -44,6 +44,7 @@ html[data-theme="dark"] .ne { --dz-card: #141713; --dz-soft: rgba(255, 255, 255,
 .ne-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(80, 201, 213, .12); color: var(--nx-teal-text); }
 .ne-name { margin: 0; font: 700 clamp(32px, 3vw, 48px)/1.15 "Syne", sans-serif; letter-spacing: -2px; color: var(--fx-text); }
 .ne-long { margin: 0; max-width: 480px; font: 500 18px/27.9px "Syne", sans-serif; color: var(--fx-muted); }
+.fx-root .nx .ne-roles, .ne-roles { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: 0; padding: 5px 12px; border-radius: 999px; background: rgba(80, 201, 213, .12); font: 500 13px/18px "Lexend", sans-serif; color: var(--nx-teal-text, #1e737b); }
 .ne-points { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .ne-points li { display: flex; align-items: center; gap: 12px; font: 400 15px/22px "Lexend", sans-serif; color: var(--fx-text); }
 .ne-points svg { flex: none; color: var(--fx-accent); }

@@ -17,10 +17,10 @@ export default function Testimonials() {
             <div className={"framer-bgh9o"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h2 className={"framer-text framer-styles-preset-8oj8ud"} data-styles-preset={"RpoCE1n0w"} style={{"--framer-text-alignment":"left"}}>
                 <span style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                  {"Experiencia y opiniones"}
+                  {"Lo que cambia cuando"}
                   {" "}
                   <br className={"framer-text"} />
-                  {"de nuestros clientes"}
+                  {"lo operativo se resuelve solo"}
                 </span>
               </h2>
             </div>
@@ -28,26 +28,26 @@ export default function Testimonials() {
           <div className={"ssr-variant hidden-y1d3ms hidden-72rtr7"}>
             <div className={"framer-bgh9o"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h2 style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"32px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"120%","--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                {"Experiencia y opiniones"}
+                {"Lo que cambia cuando"}
                 {" "}
                 <br className={"framer-text"} />
-                {"de nuestros clientes"}
+                {"lo operativo se resuelve solo"}
               </h2>
             </div>
           </div>
           <div className={"ssr-variant hidden-1lq1kow hidden-72rtr7"}>
             <div className={"framer-bgh9o"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h2 style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"36px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"126%","--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                {"Experiencia y opiniones"}
+                {"Lo que cambia cuando"}
                 {" "}
                 <br className={"framer-text"} />
-                {"de nuestros clientes"}
+                {"lo operativo se resuelve solo"}
               </h2>
             </div>
           </div>
           <div className={"framer-1s4gz2i"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
             <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-              {"Lo que cuentan los equipos que usan Zensya en su día a día."}
+              {"Profesionales que ya trabajan con Zensya cuentan cómo cambió su día a día."}
             </h4>
           </div>
         </div>
@@ -83,38 +83,38 @@ export default function Testimonials() {
               <div className={"ssr-variant hidden-y1d3ms"}>
                 <div className={"framer-11hr6wz"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"“Un trabajo fenomenal... estoy impresionada.”"}
+                    {"“Ya no cuadro horas a fin de mes.”"}
                   </h3>
                 </div>
               </div>
               <div className={"ssr-variant hidden-1lq1kow hidden-72rtr7"}>
                 <div className={"framer-11hr6wz"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"“Creo que es el mejor lugar para gestionar mi consulta.”"}
+                    {"“Ya no cuadro horas a fin de mes.”"}
                   </h3>
                 </div>
               </div>
               <div className={"framer-jn27gt"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Zensya transformó la gestión de mi clínica. Ahorro más de dos horas diarias en papeleo y mis pacientes llegan mejor preparados a sus citas."}
+                  {"Cada atención queda registrada y mi liquidación sale sola. Antes perdía una tarde completa revisando planillas; ahora la reviso en un par de minutos y listo."}
                 </h5>
               </div>
             </div>
             <div className={"framer-10mnm7j"}>
               <div className={"framer-1571aui"} data-framer-name={"Ellipse 328"}>
                 <div style={{"position":"absolute","borderRadius":"inherit","cornerShape":"inherit","top":"0","right":"0","bottom":"0","left":"0"}} data-framer-background-image-wrapper={"true"}>
-                  <img width={"200"} height={"200"} src={"/framer-assets/12.png"} alt={""} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"cover"}} />
+                  <img width={"200"} height={"200"} src={"/testimonios/kevin-valenzuela.jpg"} alt={"Kevin Valenzuela"} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center 25%","objectFit":"cover"}} />
                 </div>
               </div>
               <div className={"framer-11lhdvg"}>
                 <div className={"framer-fmzshr"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Valentina Fuentes"}
+                    {"Kevin Valenzuela"}
                   </h5>
                 </div>
                 <div className={"framer-k6ksim"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Dueña y fundadora"}
+                    {"Traumatólogo"}
                   </h5>
                 </div>
               </div>
@@ -141,30 +141,30 @@ export default function Testimonials() {
             <div className={"framer-h0j2z6"}>
               <div className={"framer-et5w1i"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                  {"“Es la mejor plataforma para gestionar la salud.”"}
+                  {"“Mis pacientes confirman solos.”"}
                 </h3>
               </div>
               <div className={"framer-aoonj0"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Implementamos Zensya en tres sucursales y la diferencia fue inmediata. El equipo lo adoptó sin capacitación especial y los errores de agendamiento bajaron a cero."}
+                  {"Los recordatorios por WhatsApp hacen lo que antes hacía yo llamando uno por uno. La agenda ya no se descuadra y ese tiempo ahora es para mis pacientes."}
                 </h5>
               </div>
             </div>
             <div className={"framer-9n6e79"}>
               <div className={"framer-1u64iji"} data-framer-name={"Ellipse 328"}>
                 <div style={{"position":"absolute","borderRadius":"inherit","cornerShape":"inherit","top":"0","right":"0","bottom":"0","left":"0"}} data-framer-background-image-wrapper={"true"}>
-                  <img width={"200"} height={"200"} src={"/framer-assets/24.png"} alt={""} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"cover"}} />
+                  <img width={"200"} height={"200"} src={"/testimonios/claudia-bermedo.jpg"} alt={"Claudia Bermedo"} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center 25%","objectFit":"cover"}} />
                 </div>
               </div>
               <div className={"framer-1y8374q"}>
                 <div className={"framer-tkkvjd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Matías Riquelme"}
+                    {"Claudia Bermedo"}
                   </h5>
                 </div>
                 <div className={"framer-secsop"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Presidente de ventas"}
+                    {"Kinesióloga"}
                   </h5>
                 </div>
               </div>
@@ -194,38 +194,38 @@ export default function Testimonials() {
               <div className={"ssr-variant hidden-y1d3ms"}>
                 <div className={"framer-1wl941a"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"“Gran trabajo del equipo... me encanta.”"}
+                    {"“Ya no me pregunto si respondí ese mensaje.”"}
                   </h3>
                 </div>
               </div>
               <div className={"ssr-variant hidden-1lq1kow hidden-72rtr7"}>
                 <div className={"framer-1wl941a"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"“Creo que es el mejor lugar para gestionar mi consulta.”"}
+                    {"“Ya no me pregunto si respondí ese mensaje.”"}
                   </h3>
                 </div>
               </div>
               <div className={"framer-zzs0hd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"El soporte responde en minutos, no días. Y cada actualización trae funciones que realmente pedimos. Se nota que escuchan a sus clientes de verdad."}
+                  {"WhatsApp, Instagram y el correo llegan a un solo lugar, con la agenda al lado. Lo pendiente queda a la vista y no tengo que acordarme de nada."}
                 </h5>
               </div>
             </div>
             <div className={"framer-1ke1btq"}>
               <div className={"framer-17bj4fx"} data-framer-name={"Ellipse 328"}>
                 <div style={{"position":"absolute","borderRadius":"inherit","cornerShape":"inherit","top":"0","right":"0","bottom":"0","left":"0"}} data-framer-background-image-wrapper={"true"}>
-                  <img width={"200"} height={"200"} src={"/framer-assets/12.png"} alt={""} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"cover"}} />
+                  <img width={"200"} height={"200"} src={"/testimonios/jesica-lozano.jpg"} alt={"Jesica Lozano"} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center 25%","objectFit":"cover"}} />
                 </div>
               </div>
               <div className={"framer-1umn859"}>
                 <div className={"framer-1gutqzq"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Felipe Araya"}
+                    {"Jesica Lozano"}
                   </h5>
                 </div>
                 <div className={"framer-1jk3iua"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Coordinador de marketing"}
+                    {"Dermatóloga"}
                   </h5>
                 </div>
               </div>
@@ -252,30 +252,30 @@ export default function Testimonials() {
             <div className={"framer-jc5mgk"}>
               <div className={"framer-1a7dh5i"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                  {"“No tengo palabras para explicar lo útil que es esta plataforma.”"}
+                  {"“Termino el día sin pendientes en la cabeza.”"}
                 </h3>
               </div>
               <div className={"framer-osl0ba"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                  {"Puedo ver el historial completo de cada paciente desde el celular entre consulta y consulta. Eso no tenía precio para mí como asistente."}
+                  {"Fichas, cobros y boletas están en un solo lugar. Lo administrativo se ordena solo y yo me concentro en lo que sé hacer: atender a mis pacientes."}
                 </h5>
               </div>
             </div>
             <div className={"framer-eqbykm"}>
               <div className={"framer-1n64jeu"} data-framer-name={"Ellipse 328"}>
                 <div style={{"position":"absolute","borderRadius":"inherit","cornerShape":"inherit","top":"0","right":"0","bottom":"0","left":"0"}} data-framer-background-image-wrapper={"true"}>
-                  <img width={"200"} height={"200"} src={"/framer-assets/24.png"} alt={""} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center","objectFit":"cover"}} />
+                  <img width={"200"} height={"200"} src={"/testimonios/eduardo-rivera.jpg"} alt={"Eduardo Rivera"} style={{"display":"block","width":"100%","height":"100%","borderRadius":"inherit","cornerShape":"inherit","objectPosition":"center 25%","objectFit":"cover"}} />
                 </div>
               </div>
               <div className={"framer-kk09mh"}>
                 <div className={"framer-x9enrz"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-85rge2"} data-styles-preset={"zyx6Ynu40"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Nicolás Contreras"}
+                    {"Eduardo Rivera"}
                   </h5>
                 </div>
                 <div className={"framer-7g0jpl"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Asistente médico"}
+                    {"Kinesiólogo"}
                   </h5>
                 </div>
               </div>

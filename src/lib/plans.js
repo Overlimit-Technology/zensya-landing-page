@@ -1,48 +1,56 @@
+// Planes y precios (fuente: documento de planes de octubre de 2026).
+// yearlyPrice = precio por mes pagando anual (20% menos, redondeado). Enterprise es "desde": se cotiza según el tamaño del centro.
+// features: lo más importante de cada plan para las tarjetas. "incluye" dice de qué plan hereda todo (qué ganas al subir).
 export const plans = [
   {
     id: 'basic',
     name: 'Basic',
-    description: 'Para consultas pequeñas que quieren digitalizar su operación.',
-    monthlyPrice: 39,
-    yearlyPrice: 31,
+    description: 'Para consultas pequeñas que quieren ordenarse.',
+    monthlyPrice: 59,
+    yearlyPrice: 47,
     features: [
-      '5 usuarios incluidos (+US$2 c/u extra)',
-      'Agenda, ficha clínica y recetas',
-      'Agendamiento online y confirmaciones por email',
-      'Cobros, caja y boletas electrónicas',
-      'Reportes básicos y soporte por WhatsApp',
+      'Agenda, ficha clínica y consulta guiada',
+      'Reserva online y confirmaciones por correo',
+      'Caja diaria y hasta 150 boletas del SII al mes',
+      'Honorarios con un porcentaje fijo por profesional',
+      'Bandeja con Messenger y chat para tu web',
+      'IA de prueba: dictados, resúmenes y asistente de reserva',
     ],
   },
   {
     id: 'pro',
     name: 'Pro',
-    description: 'Para clínicas en crecimiento que necesitan automatización.',
-    monthlyPrice: 79,
-    yearlyPrice: 63,
+    description: 'Para clínicas en crecimiento que quieren automatizar.',
+    monthlyPrice: 149,
+    yearlyPrice: 119,
     popular: true,
+    incluye: 'Basic',
     features: [
-      'Todo en Basic',
-      '15 usuarios y hasta 3 sedes',
-      'Telemedicina, firma electrónica y consentimientos',
-      'Confirmaciones por WhatsApp',
-      'Inventario, flujo de caja y facturación',
-      'Campañas, encuestas y CRM inicial',
-      'Soporte prioritario',
+      'WhatsApp, Instagram y Facebook en una sola bandeja',
+      'Confirmaciones por WhatsApp y lista de espera',
+      'Telemedicina, firma electrónica y recetas con vademécum',
+      'Boletas sin tope y facturación electrónica',
+      'Caja por turno con arqueo guiado y proyección a 30 días',
+      'Remuneraciones completas y boletas de honorarios con retención',
+      'Ficha dental, estética, IMED y Recemed',
     ],
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
-    description: 'Para operaciones de mayor escala con necesidades a medida.',
-    monthlyPrice: 149,
-    yearlyPrice: 119,
+    description: 'Para redes y centros grandes.',
+    monthlyPrice: 259,
+    yearlyPrice: 207,
+    desde: true,
+    incluye: 'Pro',
     features: [
-      'Todo en Pro',
-      'Usuarios y sedes ilimitados',
-      'CRM completo y panel de desempeño',
-      'Remuneraciones, RIPS y eventos adversos',
-      'API, SLA 99,9% y ejecutivo dedicado',
-      '20% de descuento en módulos de IA',
+      'Sedes ilimitadas e implementación dedicada',
+      'Portal del paciente',
+      'Exportación y comparación de toda la información financiera',
+      'Inventario ilimitado con lotes y vencimientos',
+      'Paneles a medida y panel de desempeño con metas',
+      'API, webhooks e interoperabilidad HL7 FHIR',
+      'Eventos adversos y reporte REM del Minsal',
     ],
   },
 ];
@@ -75,9 +83,10 @@ export function getMaxAnnualDiscountPercent() {
 export function planMessage(plan, billingCycle) {
   const price = getPlanPrice(plan, billingCycle);
   const yearly = billingCycle === 'yearly';
+  const desde = plan.desde ? 'desde ' : '';
   const detail = yearly
-    ? `USD $${price}/mes facturado anualmente (USD $${getAnnualTotal(plan)} al año)`
-    : `USD $${price}/mes`;
+    ? `${desde}USD $${price}/mes facturado anualmente (${desde}USD $${getAnnualTotal(plan)} al año)`
+    : `${desde}USD $${price}/mes`;
   return [
     `Hola, me interesa el *plan ${plan.name}* de Zensya con facturación ${yearly ? 'anual' : 'mensual'}.`,
     `Referencia de precio: ${detail}.`,

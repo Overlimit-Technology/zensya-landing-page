@@ -9,12 +9,12 @@ export default function Phone() {
             <div className={"framer-1qvh24b"}>
               <div className={"framer-1iifx82"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1fiaymt":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--extracted-1qn201a":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-g1tnir":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-1of0zx5":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","transform":"none"}}>
                 <h2 className={"framer-text"} style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"40px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"120%","--framer-text-alignment":"center","--framer-text-color":"var(--extracted-1of0zx5, var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4)))"}}>
-                  {"¿Listo para gestionar tu agenda 10 veces más rápido que antes?"}
+                  {"¿Listo para dejar lo operativo en otras manos?"}
                 </h2>
               </div>
               <div className={"framer-1wbrxyr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-14bv5g2":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-as4nhg":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-1lwpl3i":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"center","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4)))"}}>
-                  {"Agenda, fichas clínicas y pagos en un solo lugar. Prueba Zensya 7 días gratis, sin tarjeta de crédito, y empieza a atender con menos papeleo desde la primera semana."}
+                  {"Agenda, mensajes, cobros y cuadres de caja en un solo lugar. Prueba Zensya 7 días gratis, sin tarjeta de crédito, y recupera tiempo para tus pacientes desde la primera semana."}
                 </h5>
               </div>
             </div>

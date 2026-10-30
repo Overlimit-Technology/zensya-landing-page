@@ -17,12 +17,12 @@ export default function KeyFeatures() {
             <div className={"framer-1r0j8wg"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h2 className={"framer-text framer-styles-preset-8oj8ud"} data-styles-preset={"RpoCE1n0w"} style={{"--framer-text-alignment":"left"}}>
                 <span style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                  {"Ahorra tiempo con todo"}
+                  {"Deja de recordarlo todo:"}
                 </span>
                 {" "}
                 <br className={"framer-text"} />
                 <span style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                  {"en una sola plataforma"}
+                  {"Zensya lo hace por ti"}
                 </span>
               </h2>
             </div>
@@ -30,27 +30,27 @@ export default function KeyFeatures() {
           <div className={"ssr-variant hidden-y1d3ms hidden-72rtr7"}>
             <div className={"framer-1r0j8wg"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h2 style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"32px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"120%","--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                {"Ahorra tiempo con todo"}
+                {"Deja de recordarlo todo:"}
                 {" "}
                 <br className={"framer-text"} />
-                {"en una sola plataforma"}
+                {"Zensya lo hace por ti"}
               </h2>
             </div>
           </div>
           <div className={"ssr-variant hidden-1lq1kow hidden-72rtr7"}>
             <div className={"framer-1r0j8wg"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
               <h2 style={{"--font-selector":"RlM7U3luZS1ib2xk","--framer-font-family":"\"Syne\", \"Syne Placeholder\", sans-serif","--framer-font-open-type-features":"'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on","--framer-font-size":"36px","--framer-font-weight":"700","--framer-letter-spacing":"-2px","--framer-line-height":"126%","--framer-text-alignment":"left","--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}} className={"framer-text"}>
-                {"Ahorra tiempo con todo "}
+                {"Deja de recordarlo todo: "}
                 <span style={{"--framer-text-color":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 12, 4))"}} className={"framer-text"}>
                   <br className={"framer-text"} />
                 </span>
-                {"en una sola plataforma"}
+                {"Zensya lo hace por ti"}
               </h2>
             </div>
           </div>
           <div className={"framer-dkrmtd"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
             <h4 className={"framer-text framer-styles-preset-s85jpg"} data-styles-preset={"DYmv5HlT3"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-              {"Agenda, fichas, pagos y equipo conectados: menos planillas, menos llamadas y más tiempo para tus pacientes."}
+              {"Agenda, fichas, pagos y equipo conectados. Lo que antes vivía en planillas, cuadernos y chats ahora se ordena solo, y tu equipo vuelve a tener tiempo para los pacientes."}
             </h4>
           </div>
         </div>
@@ -71,12 +71,12 @@ export default function KeyFeatures() {
               <div className={"framer-d9e92u"}>
                 <div className={"framer-1hgeffi"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Agenda tus citas médicas"}
+                    {"Una agenda sin cruces"}
                   </h3>
                 </div>
                 <div className={"framer-om8ewi"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Registra a tus profesionales y agenda horas en segundos, desde el computador o el celular."}
+                    {"Agenda horas en segundos, desde el computador o el celular. Nadie tiene que acordarse de quién atiende cuándo."}
                   </h5>
                 </div>
               </div>
@@ -615,12 +615,12 @@ export default function KeyFeatures() {
               <div className={"framer-za4hkw"}>
                 <div className={"framer-1q5xi9x"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Gestiona tus citas"}
+                    {"Pacientes que confirman solos"}
                   </h3>
                 </div>
                 <div className={"framer-sw10ib"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Ve el mes completo, mueve citas y confirma asistencias con recordatorios automáticos."}
+                    {"Ve el mes completo, mueve citas y deja que los recordatorios por WhatsApp confirmen la asistencia por ti."}
                   </h5>
                 </div>
               </div>
@@ -891,12 +891,12 @@ export default function KeyFeatures() {
               <div className={"framer-alerv9"}>
                 <div className={"framer-ra32pc"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Controla los datos de tu equipo"}
+                    {"Cada persona ve lo que necesita"}
                   </h3>
                 </div>
                 <div className={"framer-1lb2f6h"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))"}}>
-                    {"Usuarios, roles y datos de contacto de tu equipo, cada uno con los permisos que necesita."}
+                    {"Recepción agenda, el profesional atiende y contabilidad revisa. Cada uno con su acceso, sin depender de nadie."}
                   </h5>
                 </div>
               </div>
@@ -1550,7 +1550,7 @@ export default function KeyFeatures() {
               <div className={"framer-11ep0pn"}>
                 <div className={"framer-mx41us"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>
                   <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))"}}>
-                    {"Mantén el registro de todos tus departamentos"}
+                    {"Todo tu equipo, a un clic"}
                   </h3>
                 </div>
                 <div className={"framer-qwpd19"} data-framer-component-type={"RichTextContainer"} style={{"transform":"none"}}>

@@ -11,15 +11,15 @@ export const IMAGEN_COMPARTIR = '/og-zensya.png'; // 1200×630, generada desde l
 export const PAGINAS = {
   '/': {
     title: 'Zensya · Software de gestión para clínicas y centros médicos en Chile',
-    description: 'Agenda, fichas clínicas, pagos y recordatorios por WhatsApp en un solo lugar. Integrado con IMED, Recemed, Fonasa, Isapres y Transbank. Prueba 7 días gratis.',
+    description: 'Zensya se encarga de lo operativo de tu clínica: agenda, mensajes, cobros, honorarios y caja en un solo lugar, para que tu equipo se dedique a los pacientes. Prueba 7 días gratis.',
   },
   '/soluciones': {
     title: 'Soluciones para clínicas y consultas · Zensya',
-    description: 'Descubre cómo Zensya ordena la agenda, la ficha clínica, los cobros y la comunicación con pacientes de tu clínica o centro médico en Chile.',
+    description: '75 tareas que tu equipo deja de hacer a mano: confirmaciones, mensajes, fichas, boletas, honorarios y arqueos. Mira cómo Zensya las resuelve en tu clínica o centro médico.',
   },
   '/planes': {
     title: 'Planes y precios · Zensya',
-    description: 'Compara los planes Basic, Pro y Enterprise de Zensya. Desde USD 39 al mes, sin contratos largos y con 7 días de prueba gratis, sin tarjeta de crédito.',
+    description: 'Planes Basic, Pro y Enterprise de Zensya desde USD 59 al mes, con 20% de descuento anual. Calcula cuál le conviene a tu centro. 7 días gratis, sin tarjeta de crédito.',
   },
   '/integraciones': {
     title: 'Integraciones: IMED, Recemed, Transbank y más · Zensya',
@@ -54,6 +54,7 @@ export const PAGINAS = {
     description: 'Qué datos personales trata Zensya, con qué finalidad, con quién se comparten y cómo ejercer tus derechos según la Ley 19.628 y la Ley 21.719.',
   },
   '/legal/terminos': { title: 'Términos y condiciones · Zensya', description: 'Condiciones de acceso y uso de la plataforma de gestión clínica Zensya.' },
+  '/legal/tratamiento-de-datos': { title: 'Acuerdo de tratamiento de datos · Zensya', description: 'El acuerdo entre cada clínica y Zensya para tratar los datos de sus pacientes: finalidad, seguridad, subencargados, vulneraciones y devolución de datos.' },
   '/legal/cookies': { title: 'Política de cookies · Zensya', description: 'Qué cookies y almacenamiento usan el sitio web y la plataforma Zensya, y cómo controlarlos.' },
 };
 

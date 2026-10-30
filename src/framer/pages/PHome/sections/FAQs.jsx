@@ -75,7 +75,7 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Sí, Zensya te permite crear, editar y cancelar citas desde cualquier dispositivo. Los recordatorios automáticos se envían por correo y WhatsApp, reduciendo las inasistencias hasta un 40%."}
+                    {"Sí. Creas, mueves y cancelas citas desde cualquier dispositivo, y los recordatorios salen solos por correo y WhatsApp. El paciente confirma o avisa si no llega, y tu equipo no tiene que llamar a nadie."}
                   </h5>
                 </div>
               </div>
@@ -103,7 +103,7 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Zensya está diseñado específicamente para el sistema de salud chileno: compatible con Fonasa e Isapres, soporta RUT chileno y se adapta a los flujos de trabajo de clínicas pequeñas y grandes."}
+                    {"Zensya está hecho para el sistema de salud chileno: trabaja con Fonasa e Isapres, usa el RUT y se conecta con IMED, Recemed y Transbank. Y no solo guarda información: se encarga de lo operativo, como recordatorios, honorarios, boletas y arqueos, para que tu equipo se dedique a los pacientes."}
                   </h5>
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Te atendemos principalmente por WhatsApp, y también por correo y teléfono, en horario hábil, de lunes a viernes de 8:00 a 20:00 h. El plan Pro tiene atención prioritaria. Actualizaciones automáticas incluidas en todos los planes."}
+                    {"Te atendemos principalmente por WhatsApp, y también por correo y teléfono, en horario hábil, de lunes a viernes de 8:00 a 20:00 h. Las actualizaciones están incluidas en todos los planes, sin costo adicional."}
                   </h5>
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default function FAQs() {
                 </div>
                 <div className={"framer-1sbe9xr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                   <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"left","--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                    {"Todos los datos se almacenan en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 de protección de datos personales vigente en Chile. Realizamos respaldos diarios automáticos."}
+                    {"Todos los datos se almacenan en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 de protección de datos personales vigente en Chile. Realizamos respaldos automáticos."}
                   </h5>
                 </div>
               </div>

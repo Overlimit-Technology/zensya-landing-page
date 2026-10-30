@@ -102,7 +102,7 @@ const FLOTANTES = [
   ['BadgeCheck', 'Cita confirmada', 'Carla · mañana 10:30'],
   ['Mic', 'Nota clínica lista', 'Generada con IA'],
   ['ReceiptText', 'Boleta emitida', '$47.000 · enviada'],
-  ['Package', 'Stock bajo', 'Jeringas 5 ml'],
+  ['Calculator', 'Honorarios listos', 'Cierre de mes · sin planillas'],
 ];
 
 function Hero({ irA }) {
@@ -110,8 +110,8 @@ function Hero({ irA }) {
     <header className="nx-hero">
       <div className="nx-hero-text">
         <div className="fx-int-tag nx-tag" data-fx-inview={TEXT_FX}><p className="framer-text">{wordsOcultas('Soluciones')}</p></div>
-        <h1 className="nx-h1" data-fx-inview={TEXT_FX}>{wordsOcultas('Todo tu centro médico,')}{' '}<br />{wordsOcultas('en un solo software')}</h1>
-        <p className="nx-sub" data-fx-inview={BLOQUE(0.2)}>Somos Zensya: agenda, ficha clínica, caja, fidelización, CRM e inteligencia artificial trabajando juntos, para que tu equipo dedique su tiempo a los pacientes y no a las planillas.</p>
+        <h1 className="nx-h1" data-fx-inview={TEXT_FX}>{wordsOcultas('Lo que tu equipo hoy recuerda,')}{' '}<br />{wordsOcultas('Zensya lo hace solo')}</h1>
+        <p className="nx-sub" data-fx-inview={BLOQUE(0.2)}>Agenda, ficha clínica, caja, honorarios, mensajes e inteligencia artificial trabajando juntos. Confirmar horas, responder mensajes, cuadrar la caja y calcular honorarios deja de depender de la memoria de alguien.</p>
         <div className="nx-hero-actions" data-fx-inview={BLOQUE(0.35)}>
           <a className="nx-btn" href="#explorar" onClick={(e) => { e.preventDefault(); irA(null); }}>Explorar funcionalidades <Icons.ArrowDown size={18} aria-hidden="true" /></a>
           <a className="nx-btn is-ghost" href="/contact-us">Solicitar demo</a>
@@ -228,6 +228,7 @@ function Problemas({ sel, setSel, auto, setAuto, boxRef }) {
           <div className="ne-copy">
             <span className="ne-ico"><Icono name={item.icon} size={22} sw={1.8} /></span>
             <h3 className="ne-name"><Palabras texto={item.name} /></h3>
+            {item.roles?.length > 0 && <p className="ne-roles"><Icons.Users size={14} aria-hidden="true" />Le sirve a: {item.roles.join(' · ')}</p>}
             <p className="ne-long">{item.long}</p>
             <ul className="ne-points">
               {item.puntos.map((p) => <li key={p}><Icons.Check size={16} strokeWidth={2.4} aria-hidden="true" />{p}</li>)}
@@ -242,6 +243,9 @@ function Problemas({ sel, setSel, auto, setAuto, boxRef }) {
 }
 
 // ---------------- Mosaico ----------------
+// Módulos por columna, repartidos para que las 4 columnas tengan un alto parecido
+const MOSAICO_COLUMNAS = [['pacientes'], ['operaciones', 'conectividad'], ['clinica', 'crm'], ['ia', 'fidelizacion']];
+
 function Mosaico({ irA }) {
   const ref = useRef(null); const on = useInView(ref, 0.15);
   const visto = useUnaVez(ref);
@@ -254,7 +258,7 @@ function Mosaico({ irA }) {
   }, [on]);
   return (
     <section className={`nx-section nx-reveal${visto ? ' is-in' : ''}`} ref={ref}>
-      <SectionHead center tag="Todo en un lugar" title={`${TODAS.length} funcionalidades, una sola plataforma`} sub="Filtra por módulo o toca cualquier funcionalidad para abrirla en el explorador." />
+      <SectionHead center tag="Todo en un lugar" title={`${TODAS.length} tareas que tu equipo deja de hacer a mano`} sub="Ordenadas por módulo. Toca cualquiera para ver cómo funciona." />
       <div className="nx-filters" data-fx-inview={BLOQUE(0.2)} role="tablist" aria-label="Filtrar por módulo">
         {[{ id: 'todas', corto: 'Todas' }, ...MODULOS].map((m) => (
           <button key={m.id} type="button" role="tab" aria-selected={filtro === m.id} className={`nx-filter${filtro === m.id ? ' is-on' : ''}`} onClick={() => setFiltro(m.id)}>
@@ -262,24 +266,38 @@ function Mosaico({ irA }) {
           </button>
         ))}
       </div>
+      {/* Agrupado por módulo en 4 columnas de alto parecido; cada módulo lista sus funcionalidades en filas compactas */}
       <div className={`nx-mosaic${visto ? ' is-on' : ''}`}>
-        {TODAS.map((f, i) => {
-          const dim = filtro !== 'todas' && f.mod.id !== filtro;
-          return (
-            <div key={f.id} className="nx-tile-wrap" data-fx-inview={TARJETA(((i % 8) + Math.floor(i / 8)) * 0.06)}>
-            <button type="button" className={`nx-tile${brillo.includes(i) && filtro === 'todas' ? ' is-glow' : ''}${dim ? ' is-dim' : ''}${f.mod.nuevo ? ' is-ia' : ''}`}
-              onClick={() => irA(f.id)} tabIndex={dim ? -1 : 0}>
-              <Icono name={f.icon} size={24} sw={1.6} />
-              <span>{f.name}</span>
-            </button>
-            </div>
-          );
-        })}
-        <div className="nx-mosaic-card" data-fx-inview={TARJETA(0.3)}>
-          <img src="/framer-assets/zensya-mark.png" alt="" />
-          <b>Más pacientes en tu agenda,<br />menos trabajo para tu equipo</b>
-          <a className="nx-btn" href="/contact-us">Solicitar demo</a>
-        </div>
+        {MOSAICO_COLUMNAS.map((col, c) => (
+          <div key={c} className="nx-mosaic-col">
+            {col.map((id, k) => {
+              const m = MODULOS.find((x) => x.id === id);
+              const dim = filtro !== 'todas' && m.id !== filtro;
+              const items = TODAS.filter((f) => f.mod.id === m.id);
+              return (
+                <div key={m.id} className={`nx-mod${dim ? ' is-dim' : ''}${m.nuevo ? ' is-ia' : ''}`} data-fx-inview={TARJETA((c + k) * 0.08)}>
+                  <p className="nx-mod-head"><Icono name={m.icon} size={18} sw={1.8} /><b>{m.label}</b><span>{items.length}</span></p>
+                  <ul>
+                    {items.map((f) => (
+                      <li key={f.id}>
+                        <button type="button" className={`nx-tile${brillo.includes(TODAS.indexOf(f)) && filtro === 'todas' ? ' is-glow' : ''}`}
+                          onClick={() => irA(f.id)} tabIndex={dim ? -1 : 0}>
+                          <Icono name={f.icon} size={16} sw={1.8} />
+                          <span>{f.name}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <div className="nx-mosaic-card" data-fx-inview={TARJETA(0.3)}>
+        <img src="/framer-assets/zensya-mark.png" alt="" />
+        <b>Lo operativo, resuelto. Tu equipo, con los pacientes.</b>
+        <a className="nx-btn" href="/contact-us">Solicitar demo</a>
       </div>
     </section>
   );
@@ -314,7 +332,7 @@ function Contenido() {
     <section className="nx" data-framer-name="Soluciones">
       <Hero irA={irA} />
       <section className={`nx-section is-wide nx-reveal${explorarVisto ? ' is-in' : ''}`} id="explorar" ref={explorarRef}>
-        <SectionHead center tag="Funcionalidades" title="¿Qué te quita más tiempo hoy?" sub="Elige el problema de tu centro y te mostramos, paso a paso, cómo Zensya lo resuelve." />
+        <SectionHead center tag="Funcionalidades" title="¿Qué te quita más tiempo hoy?" sub="Elige lo que más te cuesta y te mostramos cómo Zensya se hace cargo, paso a paso." />
         <Problemas sel={sel} setSel={setSel} auto={auto} setAuto={setAuto} boxRef={boxRef} />
       </section>
       <Mosaico irA={irA} />

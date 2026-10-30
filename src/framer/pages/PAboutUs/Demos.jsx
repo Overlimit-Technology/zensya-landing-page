@@ -197,6 +197,27 @@ function Cara() {
   );
 }
 
+// Odontograma: las piezas se marcan una a una y la lista de hallazgos se completa
+const PIEZAS = [[18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28], [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38]];
+const HALLAZGOS = [[16, 'caries', 'Pieza 16 · caries oclusal'], [26, 'obtu', 'Pieza 26 · obturación'], [11, 'corona', 'Pieza 11 · corona indicada'], [38, 'ext', 'Pieza 38 · extracción']];
+function Dientes() {
+  const s = useStep(HALLAZGOS.length, 900);
+  const marca = (n) => { const i = HALLAZGOS.findIndex((h) => h[0] === n); return i >= 0 && s > i ? HALLAZGOS[i][1] : ''; };
+  return (
+    <div className="nd nd-dientes">
+      <Head icon="SmilePlus" title="Odontograma · Juan Silva" right={<span className="nd-pill">{Math.min(s, HALLAZGOS.length)} hallazgos</span>} />
+      <div className="nd-arcada">
+        {PIEZAS.map((fila, r) => (
+          <div key={r} className="nd-arcada-fila">
+            {fila.map((n) => <span key={n} className={`nd-pieza${marca(n) ? ` is-${marca(n)}` : ''}`}><small>{n}</small></span>)}
+          </div>
+        ))}
+      </div>
+      {HALLAZGOS.map(([n, tipo, txt], i) => <div key={n} className={`nd-li${s > i ? ' is-on' : ''}`}><span><i className={`nd-sw is-${tipo}`} />{txt}</span></div>)}
+    </div>
+  );
+}
+
 function Semana() {
   const s = useStep(3, 1300);
   const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
@@ -226,7 +247,7 @@ function Barras({ d }) {
   const s = useStep(2, 1100, 3200);
   return (
     <div className="nd nd-barras">
-      <Head icon="BarChart3" title={d.titulo} />
+      <Head icon={d.icon || 'BarChart3'} title={d.titulo} />
       {d.filas.map(([n, v, bajo]) => (
         <div key={n} className={`nd-bar-row${bajo ? ' is-low' : ''}`}>
           <span>{n}</span>
@@ -266,7 +287,7 @@ function Montos({ d }) {
   const v = useCount(tot, s > d.filas.length);
   return (
     <div className="nd nd-montos">
-      <Head icon="Receipt" title={d.titulo} />
+      <Head icon={d.icon || 'Receipt'} title={d.titulo} />
       {d.filas.map(([n, sub, m], i) => (
         <div key={n} className={`nd-li is-row${s > i ? ' is-on' : ''}`}><span><b>{n}</b><small>{sub}</small></span><b className={m < 0 ? 'is-neg' : ''}>{m < 0 ? '−' : ''}{clp(m)}</b></div>
       ))}
@@ -279,7 +300,7 @@ function Pasos({ d }) {
   const s = useStep(d.pasos.length, 1100);
   return (
     <div className="nd nd-pasos">
-      <Head icon="ListChecks" title={d.titulo} />
+      <Head icon={d.icon || 'ListChecks'} title={d.titulo} />
       <div className="nd-steps">
         {d.pasos.map((p, i) => (
           <div key={p} className={`nd-step${s > i ? ' is-done' : ''}${s === i ? ' is-now' : ''}`}>
@@ -322,7 +343,7 @@ function Flujo({ d }) {
     <div className="nd nd-flujo">
       {d.nodos.map(([ic, txt], i) => (
         <div key={txt} className="nd-node-wrap">
-          <div className={`nd-node${s > i ? ' is-on' : ''}`}><span className="nd-node-ico"><Ico n={ic} /></span><span><small>{i === 0 ? 'Cuando' : i === 1 ? 'Esperar' : 'Entonces'}</small><b>{txt}</b></span>{s > i && <I.Check className="nd-node-ok" size={16} />}</div>
+          <div className={`nd-node${s > i ? ' is-on' : ''}`}><span className="nd-node-ico"><Ico n={ic} /></span><span><small>{d.labels?.[i] || (i === 0 ? 'Cuando' : i === 1 ? 'Esperar' : 'Entonces')}</small><b>{txt}</b></span>{s > i && <I.Check className="nd-node-ok" size={16} />}</div>
           {i < d.nodos.length - 1 && <span className={`nd-link${s > i ? ' is-on' : ''}`}><i /></span>}
         </div>
       ))}
@@ -474,7 +495,7 @@ function Tareas({ d }) {
   const s = useStep(d.items.length, 900);
   return (
     <div className="nd nd-tareas">
-      <Head icon="BellRing" title="Tus pendientes de hoy" right={<span className="nd-pill">{d.items.length - Math.min(s, d.items.length)} pendientes</span>} />
+      <Head icon={d.icon || 'BellRing'} title={d.titulo || 'Tus pendientes de hoy'} right={<span className="nd-pill">{d.items.length - Math.min(s, d.items.length)} pendientes</span>} />
       {d.items.map((t, i) => (
         <div key={t} className={`nd-task${s > i ? ' is-done' : ''}`}><span className="nd-box">{s > i && <I.Check size={12} strokeWidth={3} />}</span>{t}</div>
       ))}
@@ -487,7 +508,7 @@ function Alertas({ d }) {
   const s = useStep(d.items.length, 900);
   return (
     <div className="nd nd-alertas">
-      <Head icon="ShieldCheck" title="Contralor IA · revisión de hoy" right={<span className="nd-ia-tag"><I.Sparkles size={12} />IA</span>} />
+      <Head icon={d.icon || 'ShieldCheck'} title={d.titulo || 'Contralor IA · revisión de hoy'} right={d.ia === false ? null : <span className="nd-ia-tag"><I.Sparkles size={12} />IA</span>} />
       {d.items.map(([nivel, txt, quien], i) => (
         <div key={txt} className={`nd-alert is-${nivel}${s > i ? ' is-on' : ''}`}>
           {nivel === 'ok' ? <I.CheckCircle2 size={16} /> : <I.AlertCircle size={16} />}<span>{txt}</span><small>{quien}</small>
@@ -543,7 +564,7 @@ function Resumen({ d }) {
 }
 
 const MAPA = {
-  reserva: Reserva, chat: Chat, ficha: Ficha, firma: Firma, buscar: Buscar, plantilla: Plantilla, video: Video, cara: Cara, semana: Semana,
+  reserva: Reserva, chat: Chat, ficha: Ficha, firma: Firma, buscar: Buscar, plantilla: Plantilla, video: Video, cara: Cara, dientes: Dientes, semana: Semana,
   barras: Barras, dona: Dona, montos: Montos, pasos: Pasos, linea: Linea, tabla: Tabla, flujo: Flujo, grafico: Grafico, curva: Curva,
   documento: Documento, kpis: Kpis, correo: Correo, estrellas: Estrellas, kanban: Kanban, segmento: Segmento, tareas: Tareas,
   alertas: Alertas, voz: Voz, pregunta: Pregunta, resumen: Resumen,

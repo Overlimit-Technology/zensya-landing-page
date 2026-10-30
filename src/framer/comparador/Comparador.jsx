@@ -7,7 +7,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import * as Icons from 'lucide-react';
 import { ArrowDown, ArrowLeftRight, ArrowRight, ArrowUpRight, Check, Minus, Plus, RotateCcw, Search, Sparkles, X } from 'lucide-react';
 import './comparador.css';
-import { PLANES, PROBLEMAS, IMPRESCINDIBLES, GRUPOS, SUGERENCIAS, buscar, comparar, delGrupo, norm, recomendar, resumen, usd, fmtNum } from './comparador-data';
+import { PLANES, ROLES, NECESIDADES, ESPECIALIDADES, GRUPOS, SUGERENCIAS, buscar, comparar, delGrupo, norm, recomendar, resumen, usd, fmtNum } from './comparador-data';
 import { contactLink, site } from '../../lib/site';
 import { planMessage } from '../../lib/plans';
 
@@ -82,7 +82,7 @@ function Item({ e, q, i, conModulo }) {
 }
 
 // ── 1) Encuentra tu plan ──────────────────────────────────────────────────────
-const INICIAL = { usuarios: 3, sedes: 1, pacientesAltos: false, problemas: [], imprescindibles: [] };
+const INICIAL = { profesionales: 3, apoyo: 1, sedes: 1, boxes: 2, boletasAltas: false, especialidades: [], necesidades: [] };
 
 function Contador({ id, label, ayuda, valor, min, max, onChange, unidad }) {
   const fijar = (n) => onChange(Math.max(min, Math.min(max, Number.isFinite(n) ? n : min)));
@@ -113,16 +113,18 @@ function Recomendador({ ciclo, onComparar }) {
   const set = (k) => (v) => setR((x) => ({ ...x, [k]: v }));
   const alternar = (k, id) => setR((x) => ({ ...x, [k]: x[k].includes(id) ? x[k].filter((y) => y !== id) : [...x[k], id] }));
   const res = useMemo(() => recomendar(r, ciclo), [r, ciclo]);
-  const { rec, alt, porPlan, razones, reqs, ia } = res;
+  const { rec, alt, porPlan, razones, reqs, ia, siguiente } = res;
   const anual = ciclo === 'yearly';
   const cambiado = JSON.stringify(r) !== JSON.stringify(INICIAL);
+  const desde = rec.plan.desde ? 'desde ' : '';
 
   const mensaje = [
-    `Hola, usé el comparador de planes de Zensya y me recomendó el *plan ${rec.plan.name}* (facturación ${anual ? 'anual' : 'mensual'}).`,
-    `· Usuarios: ${r.usuarios}`, `· Sedes: ${r.sedes}`, `· Pacientes activos: ${r.pacientesAltos ? 'más de 1.000' : 'hasta 1.000'}`,
-    ...(r.problemas.length ? [`· Quiero resolver: ${r.problemas.map((id) => PROBLEMAS.find((p) => p.id === id)?.titulo).join(', ')}`] : []),
-    ...(r.imprescindibles.length ? [`· Imprescindible: ${r.imprescindibles.map((id) => IMPRESCINDIBLES.find((p) => p.id === id)?.label).join(', ')}`] : []),
-    `Precio estimado: USD ${usd(rec.total)}/mes.`,
+    `Hola, usé la calculadora de planes de Zensya y me recomendó el *plan ${rec.plan.name}* (facturación ${anual ? 'anual' : 'mensual'}).`,
+    `· Profesionales: ${r.profesionales}`, `· Usuarios de apoyo: ${r.apoyo}`, `· Sedes: ${r.sedes}`, `· Boxes: ${r.boxes}`,
+    `· Boletas al mes: ${r.boletasAltas ? 'más de 150' : 'hasta 150'}`,
+    ...(r.especialidades.length ? [`· Especialidad: ${r.especialidades.map((id) => ESPECIALIDADES.find((p) => p.id === id)?.label).join(', ')}`] : []),
+    ...(r.necesidades.length ? [`· Quiero resolver: ${r.necesidades.map((id) => NECESIDADES.find((p) => p.id === id)?.label).join(', ')}`] : []),
+    `Precio estimado: ${desde}USD ${usd(rec.total)}/mes.`,
   ].join('\n');
   const maxTotal = Math.max(...porPlan.map((p) => p.total));
   const resRef = useRef(null);
@@ -132,38 +134,46 @@ function Recomendador({ ciclo, onComparar }) {
     <div className="cmp-rec">
       <div className="cmp-rec-form">
         <fieldset className="cmp-fs">
-          <legend><span className="cmp-n">1</span>Tu centro</legend>
+          <legend><span className="cmp-n">1</span>Tu equipo</legend>
           <div className="cmp-steps">
-            <Contador id="cmp-u" label="¿Cuántas personas usarán Zensya?" ayuda="Profesionales, recepción y administración." valor={r.usuarios} min={1} max={300} onChange={set('usuarios')} unidad="una persona" />
+            <Contador id="cmp-p" label="¿Cuántos profesionales atienden?" ayuda="Médicos, dentistas, kinesiólogos… cada uno con su agenda." valor={r.profesionales} min={1} max={300} onChange={set('profesionales')} unidad="un profesional" />
+            <Contador id="cmp-a" label="¿Y personas de apoyo?" ayuda="Recepción, administración y contabilidad." valor={r.apoyo} min={0} max={300} onChange={set('apoyo')} unidad="una persona" />
             <Contador id="cmp-s" label="¿Cuántas sedes tienes?" ayuda="Cada local o sucursal cuenta como sede." valor={r.sedes} min={1} max={50} onChange={set('sedes')} unidad="una sede" />
+            <Contador id="cmp-b" label="¿Cuántos boxes?" ayuda="Salas de atención, sumando todas las sedes." valor={r.boxes} min={1} max={300} onChange={set('boxes')} unidad="un box" />
           </div>
-          <div className="cmp-seg" role="group" aria-label="Pacientes activos">
-            <span className="cmp-seg-label">Pacientes activos</span>
-            <button type="button" aria-pressed={!r.pacientesAltos} className={!r.pacientesAltos ? 'is-on' : ''} onClick={() => set('pacientesAltos')(false)}>Hasta 1.000</button>
-            <button type="button" aria-pressed={r.pacientesAltos} className={r.pacientesAltos ? 'is-on' : ''} onClick={() => set('pacientesAltos')(true)}>Más de 1.000</button>
-          </div>
-        </fieldset>
-
-        <fieldset className="cmp-fs">
-          <legend><span className="cmp-n">2</span>¿Qué quieres resolver?</legend>
-          <p className="cmp-help">Elige todo lo que te pase hoy. Puedes dejarlo en blanco.</p>
-          <div className="cmp-chips">
-            {PROBLEMAS.map((p) => <Chip key={p.id} icon={p.icon} on={r.problemas.includes(p.id)} onClick={() => alternar('problemas', p.id)}>{p.titulo}</Chip>)}
+          <div className="cmp-seg" role="group" aria-label="Boletas al mes">
+            <span className="cmp-seg-label">Boletas al mes</span>
+            <button type="button" aria-pressed={!r.boletasAltas} className={!r.boletasAltas ? 'is-on' : ''} onClick={() => set('boletasAltas')(false)}>Hasta 150</button>
+            <button type="button" aria-pressed={r.boletasAltas} className={r.boletasAltas ? 'is-on' : ''} onClick={() => set('boletasAltas')(true)}>Más de 150</button>
           </div>
         </fieldset>
 
         <fieldset className="cmp-fs">
-          <legend><span className="cmp-n">3</span>¿Algo imprescindible?</legend>
+          <legend><span className="cmp-n">2</span>Tu especialidad</legend>
+          <p className="cmp-help">Elige una o varias. Algunas traen su propia ficha.</p>
           <div className="cmp-chips">
-            {IMPRESCINDIBLES.map((p) => <Chip key={p.id} icon={p.icon} on={r.imprescindibles.includes(p.id)} onClick={() => alternar('imprescindibles', p.id)}>{p.label}</Chip>)}
+            {ESPECIALIDADES.map((p) => <Chip key={p.id} icon={p.icon} on={r.especialidades.includes(p.id)} onClick={() => alternar('especialidades', p.id)}>{p.label}</Chip>)}
           </div>
+        </fieldset>
+
+        <fieldset className="cmp-fs">
+          <legend><span className="cmp-n">3</span>¿Qué quieres dejar de hacer a mano?</legend>
+          <p className="cmp-help">Marca lo que le pesa hoy a cada persona de tu centro. Puedes dejarlo en blanco.</p>
+          {ROLES.map((rol) => (
+            <div key={rol.id} className="cmp-rol">
+              <p className="cmp-label"><Ico n={rol.icon} s={13} />{rol.label}</p>
+              <div className="cmp-chips">
+                {NECESIDADES.filter((n) => n.rol === rol.id).map((n) => <Chip key={n.id} icon={n.icon} on={r.necesidades.includes(n.id)} onClick={() => alternar('necesidades', n.id)}>{n.label}</Chip>)}
+              </div>
+            </div>
+          ))}
         </fieldset>
         {cambiado && <button type="button" className="cmp-reset" onClick={() => setR(INICIAL)}><RotateCcw size={15} />Empezar de nuevo</button>}
 
         {/* Celular y tablet: el resultado queda abajo, así que esta barra muestra la recomendación mientras respondes */}
         <div className={`cmp-mini is-${rec.plan.id}`} aria-hidden="true">
           <span className="cmp-mini-dot" />
-          <span className="cmp-mini-txt"><small>Te conviene</small><span><b key={rec.plan.id}>{rec.plan.name}</b> · {usd(rec.total)}/mes</span></span>
+          <span className="cmp-mini-txt"><small>Te conviene</small><span><b key={rec.plan.id}>{rec.plan.name}</b> · {desde}{usd(rec.total)}/mes</span></span>
           <button type="button" tabIndex={-1} onClick={verResultado}>Ver por qué <ArrowDown size={14} /></button>
         </div>
       </div>
@@ -172,15 +182,15 @@ function Recomendador({ ciclo, onComparar }) {
         <div className="cmp-res-glow" aria-hidden="true" />
         <p className="cmp-kicker"><Sparkles size={14} aria-hidden="true" />Te conviene</p>
         <h3 key={rec.plan.id} className="cmp-res-plan">{rec.plan.name}</h3>
-        <p className="cmp-res-price"><b>$<Tween valor={rec.total} /></b><span>USD / mes{anual ? ', facturado anual' : ''}</span></p>
-        {(rec.costoU > 0 || rec.costoS > 0) && (
+        <p className="cmp-res-price">{rec.plan.desde && <small>Desde</small>}<b>$<Tween valor={rec.total} /></b><span>USD / mes{anual ? ', facturado anual' : ''}</span></p>
+        {(rec.costoP > 0 || rec.costoS > 0 || rec.costoCrm > 0) && (
           <p className="cmp-res-break">
-            Plan {usd(rec.base)}{rec.costoU > 0 && <> + {fmtNum(rec.uExtra)} usuarios {usd(rec.costoU)}</>}{rec.costoS > 0 && <> + {fmtNum(rec.sExtra)} sedes {usd(rec.costoS)}</>}
+            Plan {usd(rec.base)}{rec.costoP > 0 && <> + {fmtNum(rec.pExtra)} profesionales {usd(rec.costoP)}</>}{rec.costoS > 0 && <> + {fmtNum(rec.sExtra)} sedes {usd(rec.costoS)}</>}{rec.costoCrm > 0 && <> + CRM completo {usd(rec.costoCrm)}</>}
           </p>
         )}
         {reqs.length > 0 && (
           <div className="cmp-cover">
-            <span>Cubre <b>{rec.cubiertos.length} de {reqs.length}</b> herramientas que necesitas</span>
+            <span>Resuelve <b>{rec.cubiertos.length} de {reqs.length}</b> cosas que marcaste</span>
             <span className="cmp-bar"><i style={{ width: `${rec.cobertura * 100}%` }} /></span>
           </div>
         )}
@@ -192,15 +202,20 @@ function Recomendador({ ciclo, onComparar }) {
             </li>
           ))}
         </ul>
-        {!reqs.length && <p className="cmp-tip">Marca qué quieres resolver (paso 2) y afinamos la recomendación.</p>}
+        {!reqs.length && <p className="cmp-tip">Marca qué quieres dejar de hacer a mano (paso 3) y afinamos la recomendación.</p>}
         {alt && (
           <p className="cmp-alt">
-            <b>¿Prefieres partir más simple?</b> {alt.plan.name} cubre {alt.cubiertos.length} de {reqs.length} por {usd(alt.total)}/mes. Le faltaría: {alt.faltan.slice(0, 3).map((f) => f.nombre).join(', ')}{alt.faltan.length > 3 ? '…' : '.'}
+            <b>¿Prefieres partir más simple?</b> {alt.plan.name} resuelve {alt.cubiertos.length} de {reqs.length} por {usd(alt.total)}/mes. Le faltaría: {alt.faltan.slice(0, 3).map((f) => f.nombre).join(' · ')}{alt.faltan.length > 3 ? '…' : '.'}
+          </p>
+        )}
+        {siguiente && siguiente.nuevas.length > 0 && (
+          <p className="cmp-alt">
+            <b>Si creces:</b> con {siguiente.plan.name} (+{usd(siguiente.dif)}/mes) sumas {siguiente.nuevas.join(', ')} y más.
           </p>
         )}
         {ia.length > 0 && (
           <p className="cmp-ia">
-            <Sparkles size={14} aria-hidden="true" /> Opcional con IA: {ia.map((m) => (m.precio != null ? `${m.nombre} (+${usd(m.precio)}/mes ${m.unidad})` : `${m.nombre} (desde ${m.desde})`)).join(' · ')}
+            <Sparkles size={14} aria-hidden="true" /> Opcional con IA para tu equipo: {ia.map((m) => (m.precio != null ? `${m.nombre} (+${usd(m.precio)}/mes)` : `${m.nombre} (desde ${m.desde})`)).join(' · ')}
           </p>
         )}
         <div className="cmp-res-actions">
@@ -308,7 +323,7 @@ function Duelo({ ciclo, par, setPar }) {
           <div key={p.id} className={`cmp-card cmp-vs-plan is-${p.id}`}>
             <span className="cmp-vs-tag">{k ? 'Sube a' : 'Partes con'}</span>
             <h3>{p.name}</h3>
-            <p className="cmp-vs-price"><b>{usd(precio(p))}</b><span>/mes</span></p>
+            <p className="cmp-vs-price">{p.desde && <small>Desde </small>}<b>{usd(precio(p))}</b><span>/mes</span></p>
             <p className="cmp-vs-desc">{p.description}</p>
           </div>
         ) : (
@@ -356,8 +371,8 @@ function Duelo({ ciclo, par, setPar }) {
                 </li>
               ))}
             </ul>
-            {(c.ia.length > 0 || c.descuentoIA > 0) && (
-              <p className="cmp-vs-ia"><Sparkles size={14} aria-hidden="true" />{c.ia.length > 0 && <>Puedes sumar {c.ia.join(', ')}. </>}{c.descuentoIA > 0 && <>Módulos de IA con {c.descuentoIA * 100}% de descuento.</>}</p>
+            {c.ia.length > 0 && (
+              <p className="cmp-vs-ia"><Sparkles size={14} aria-hidden="true" />Puedes sumar {c.ia.join(', ')}.</p>
             )}
           </section>
         )}
@@ -408,8 +423,8 @@ export default function Comparador({ ciclo = 'monthly', id = 'comparador', titul
     <section className="cmp" id={id} ref={raiz} data-fx-inview={BLOQUE} aria-labelledby={`${id}-t`}>
       <header className="cmp-head">
         <span className="cmp-eyebrow"><ArrowLeftRight size={14} aria-hidden="true" />Compara sin enredos</span>
-        <T className="cmp-title" id={`${id}-t`}>¿Qué plan es <span>para ti?</span></T>
-        <p className="cmp-sub">Responde 3 preguntas, busca lo que necesitas o compara dos planes. Sin tablas eternas.</p>
+        <T className="cmp-title" id={`${id}-t`}>¿Qué plan es <span>para tu centro?</span></T>
+        <p className="cmp-sub">Cuéntanos cómo es tu equipo y qué quieres dejar de hacer a mano. Te decimos qué plan te conviene y cuánto pagarías.</p>
       </header>
 
       <div className="cmp-tabs" role="tablist" aria-label="Formas de comparar" onKeyDown={teclas}>

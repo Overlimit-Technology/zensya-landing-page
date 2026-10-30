@@ -1,12 +1,12 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { Check, ArrowUpRight, Zap, Sparkles, Building2, Users, MessageCircle } from 'lucide-react';
+import { Check, ArrowUpRight, Zap, Sparkles, Building2, Users, Stethoscope, HardDrive } from 'lucide-react';
 import { capacidadCorta } from '../framer/comparador/comparador-data';
 import { getPlanPrice, getAnnualTotal, getAnnualSavings, getMaxAnnualDiscountPercent, planMessage, plans } from '../lib/plans';
 import { contactLink, openContact, site } from '../lib/site';
 import { useHeroTheme } from '../lib/hero-theme';
 
-const CAP_ICONS = { Users, Building2, MessageCircle };
+const CAP_ICONS = { Users, Building2, Stethoscope, HardDrive };
 
 const planMeta = {
   basic:      { icon: Zap,       label: 'Esencial' },
@@ -55,14 +55,14 @@ export default function Pricing() {
             className="mb-3 text-4xl font-bold md:text-5xl"
             style={{ color: dark ? '#ffffff' : '#0A1F2E', fontFamily: '"Syne", sans-serif', letterSpacing: '-2px', lineHeight: 1.25 }}
           >
-            Invierte en la gestión de{' '}
-            <span className="text-[#50c9d5]">tu clínica</span>
+            Paga por la tranquilidad{' '}
+            <span className="text-[#50c9d5]">que necesitas hoy</span>
           </h2>
           <p
             className="mb-10 text-lg"
             style={{ color: dark ? 'rgba(255,255,255,0.45)' : '#4A6572', fontFamily: '"Syne", sans-serif', fontWeight: 500 }}
           >
-            Sin contratos largos · Cancela cuando quieras
+            Empieza con lo esencial y sube cuando tu centro crezca · Sin contratos largos
           </p>
 
           {/* Billing toggle */}
@@ -127,7 +127,7 @@ export default function Pricing() {
                       style={{ background: 'linear-gradient(90deg, #50c9d5, #84d9e1)', color: '#071B2E' }}
                     >
                       <Sparkles className="h-3 w-3" strokeWidth={2.5} />
-                      Más popular
+                      Recomendado
                     </span>
                   </div>
                 )}
@@ -197,7 +197,7 @@ export default function Pricing() {
                   <div className="mb-5">
                     <div className="flex items-end gap-1">
                       <span className="mb-1.5 text-sm font-medium" style={{ color: pop ? 'rgba(255,255,255,0.4)' : dark ? 'rgba(255,255,255,0.3)' : '#8DA4B0' }}>
-                        $
+                        {plan.desde ? 'Desde $' : '$'}
                       </span>
                       <AnimatePresence mode="wait">
                         <motion.span
@@ -257,7 +257,12 @@ export default function Pricing() {
 
                   <div className="mb-6 h-px w-full" style={{ background: pop ? 'rgba(80,201,213,0.18)' : dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)' }} />
 
-                  {/* Features */}
+                  {/* Features: desde Pro se lee como "lo que ganas al subir" */}
+                  {plan.incluye && (
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: pop ? '#84d9e1' : dark ? '#84d9e1' : '#1e737b' }}>
+                      Todo lo de {plan.incluye}, más:
+                    </p>
+                  )}
                   <ul className="mb-7 flex-1 space-y-2.5">
                     {plan.features.map((feat) => (
                       <li key={feat} className="flex items-center gap-3">

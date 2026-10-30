@@ -3,7 +3,7 @@
 // incluye algo, el comparador se actualiza solo. Aquí no hay precios ni límites escritos a mano.
 import { plans, getPlanPrice } from '../../lib/plans';
 import { MODULOS, PROBLEMAS, TODAS } from '../funcionalidades-data';
-import { CAPACIDAD, LIMITES, SEGMENTACION, SOPORTE, IA_MODULOS, IA_DESCUENTO_ENTERPRISE, fmtNum } from '../planes-data';
+import { CAPACIDAD, CRM_BASIC, LIMITES, SEGMENTACION, SOPORTE, IA_MODULOS, fmtNum } from '../planes-data';
 
 export const PLANES = plans;
 export { PROBLEMAS, fmtNum };
@@ -17,52 +17,85 @@ const POR_ID = Object.fromEntries(TODAS.map((f) => [f.id, f]));
 // ── Índice para el buscador ───────────────────────────────────────────────────
 // Palabras extra para que encuentre lo que la gente escribe de verdad (no cambian lo que incluye cada plan).
 const SINONIMOS = {
-  'agendamiento-online': 'reserva reservas agendar online web enlace link citas autoagenda',
+  'agendamiento-online': 'reserva reservas agendar online web enlace link citas autoagenda instagram',
   confirmaciones: 'recordatorio recordatorios whatsapp correo email confirmar inasistencias',
-  'ficha-clinica': 'historia clinica historial evoluciones diagnosticos',
-  consentimientos: 'firma consentimiento papel tableta',
+  'autogestion-citas': 'reagendar cancelar confirmar paciente link',
+  'sala-espera': 'llegada recepcion espera aviso',
+  'consulta-guiada': 'consulta signos vitales diagnostico atencion',
+  'ficha-clinica': 'historia clinica historial evoluciones diagnosticos pacientes',
+  'imagenes-paciente': 'fotos radiografias imagenes almacenamiento gb espacio',
+  consentimientos: 'firma consentimiento papel tableta celular',
   'firma-electronica': 'firma firmar certificado certificados receta digital qr',
   vademecum: 'receta recetas medicamentos remedios',
-  documentos: 'plantillas informes certificados ordenes presupuestos',
+  documentos: 'plantillas informes certificados ordenes',
   telemedicina: 'video videollamada teleconsulta online remoto a distancia',
+  'lista-espera': 'cancelaciones cupos espera',
+  'citas-grupales': 'talleres grupos turnos primer profesional disponible',
+  'ficha-dental': 'dental odontologia odontograma dientes dentista',
   'ficha-estetica': 'estetica facial rostro esquema',
+  dicom: 'dicom radiografia escaner imagenologia visor',
+  'portal-paciente': 'portal paciente documentos pagos',
   'agenda-medica': 'agenda calendario citas horarios turnos',
   recursos: 'box boxes salas equipos',
-  inventario: 'stock insumos bodega bodegas productos',
-  'pagos-gastos': 'gastos pagos finanzas egresos',
-  remuneraciones: 'sueldos honorarios liquidaciones profesionales',
+  inventario: 'stock insumos bodega bodegas productos lotes vencimientos',
+  'pagos-gastos': 'gastos pagos finanzas egresos centros de costo cuentas por pagar contador',
+  remuneraciones: 'sueldos honorarios liquidaciones profesionales bonos descuentos',
+  'boletas-honorarios': 'boleta honorarios retencion sii liquidacion contador',
+  'tratamientos-presupuestos': 'presupuesto presupuestos tratamientos catalogo precios etapas',
   laboratorios: 'examenes laboratorio resultados ordenes',
-  convenios: 'empresas convenio tarifas isapre',
-  'eventos-adversos': 'incidentes seguridad del paciente',
-  rips: 'reporte regulatorio',
-  'tareas-automaticas': 'automatizacion automatico reglas flujos',
-  reportes: 'estadisticas informes metricas datos exportar',
+  convenios: 'empresas convenio tarifas',
+  'equipos-medicos': 'equipos mantenciones mantencion',
+  'eventos-adversos': 'incidentes seguridad del paciente acreditacion calidad',
+  rem: 'rem minsal reporte regulatorio estadistica',
+  'tareas-automaticas': 'automatizacion automatizaciones automatico reglas flujos',
+  reportes: 'estadisticas informes metricas datos exportar historial',
   'chat-interno': 'chat mensajes equipo comunicacion',
-  'flujo-caja': 'caja dinero finanzas ingresos',
+  'alertas-internas': 'alertas avisos choques notificaciones',
+  'vacaciones-equipo': 'vacaciones licencias ausencias permisos',
+  'plantillas-correo': 'correo email plantillas logo',
+  'flujo-caja': 'caja dinero finanzas ingresos proyeccion contador',
   sucursales: 'sedes sede sucursal multisede locales',
   facturadores: 'factura facturas facturacion electronica sii',
-  recaudacion: 'caja cajas cobros pagos cierre',
+  recaudacion: 'caja cajas cobros pagos cierre arqueo turno',
   boletas: 'boleta sii cobro cobrar',
-  campanas: 'campañas marketing publicidad',
-  'panel-desempeno': 'dashboard indicadores kpi metricas',
+  'paneles-medida': 'dashboard paneles graficos indicadores',
+  'conexion-apps': 'integraciones zapier apps conectar',
+  campanas: 'campañas marketing publicidad origen',
+  'panel-desempeno': 'dashboard indicadores kpi metricas metas',
   'email-marketing': 'correo mailing promociones marketing',
   encuestas: 'satisfaccion opinion nps',
-  pipeline: 'crm embudo ventas leads',
+  'redes-sociales': 'instagram facebook tiktok linkedin publicaciones redes',
+  'landing-pages': 'landing formularios campañas leads',
+  'lead-paciente': 'crm lead convertir paciente',
+  'bandeja-omnicanal': 'whatsapp instagram facebook messenger correo bandeja mensajes crm',
+  'chat-web': 'chat web sitio burbuja',
+  pipeline: 'crm embudo ventas leads contactos',
   'historial-contacto': 'crm conversaciones mensajes',
-  segmentacion: 'crm grupos filtros',
-  seguimiento: 'crm tratamientos',
-  'tareas-crm': 'crm recordatorios pendientes',
+  segmentacion: 'crm grupos filtros segmentos',
+  seguimiento: 'crm tratamientos controles',
+  'tareas-crm': 'crm recordatorios pendientes tareas',
+  'pagos-online': 'webpay mercado pago link de pago pagos online tarjeta',
+  'google-calendar': 'google calendar calendario sincronizar',
+  imed: 'imed fonasa isapre bonos licencias medicas',
+  recemed: 'recemed receta electronica',
+  fhir: 'fhir hl7 interoperabilidad',
+  'api-webhooks': 'api webhooks integraciones desarrolladores',
+  'asistente-reserva': 'ia asistente reserva bot',
+  'respuestas-sugeridas': 'ia respuestas sugeridas',
+  'puntaje-leads': 'ia puntaje leads prioridad',
+  'agente-crm': 'agente bot whatsapp laboratorio web asistente',
+  'notas-ia': 'dictado voz transcripcion privada',
 };
-const SIN_CAPACIDAD = ['usuarios personas cuentas equipo profesionales adicionales', 'sedes sucursales locales adicionales', 'pacientes fichas', 'whatsapp mensajes', 'archivos espacio gb almacenamiento'];
-const ICONO_CAPACIDAD = ['Users', 'Building2', 'UserRound', 'MessageCircle', 'HardDrive'];
-const SIN_SOPORTE = ['soporte ayuda atencion', 'onboarding capacitacion implementacion migracion puesta en marcha', 'api integraciones integracion', 'sla disponibilidad uptime', 'prueba gratis gratuita trial'];
-const ICONO_SOPORTE = ['LifeBuoy', 'GraduationCap', 'Plug', 'ShieldCheck', 'Gift'];
+const SIN_CAPACIDAD = ['profesionales medicos doctores usuarios adicionales', 'usuarios apoyo recepcion administracion secretaria', 'sedes sucursales locales adicionales', 'boxes salas', 'pacientes fichas', 'archivos espacio gb almacenamiento'];
+const ICONO_CAPACIDAD = ['Stethoscope', 'Users', 'Building2', 'DoorOpen', 'UserRound', 'HardDrive'];
+const SIN_SOPORTE = ['soporte ayuda atencion whatsapp', 'onboarding capacitacion implementacion migracion puesta en marcha', 'prueba gratis gratuita trial', 'prueba plan superior'];
+const ICONO_SOPORTE = ['LifeBuoy', 'GraduationCap', 'Gift', 'Gift'];
 const MOD_CAPACIDAD = { id: 'capacidad', label: 'Límites y capacidad', corto: 'Capacidad' };
 const MOD_SOPORTE = { id: 'soporte', label: 'Soporte y servicio', corto: 'Soporte' };
 const MOD_IA = MODULOS.find((m) => m.nuevo) || { id: 'ia', label: 'Módulos de IA', corto: 'IA' };
 
 const valoresTxt = (v) => v.filter((x) => typeof x === 'string').join(' ');
-const iaValores = (m) => m.disponible.map((ok, i) => (ok ? `+${usd(i === 2 ? Math.round(m.precio * (1 - IA_DESCUENTO_ENTERPRISE) * 10) / 10 : m.precio)}/mes` : false));
+const iaValores = (m) => m.disponible.map((ok, i) => (ok ? `+${usd(m.precio)}/mes${i === 0 && m.prueba ? ' · prueba incluida' : ''}` : false));
 
 export const INDICE = [
   ...TODAS.filter((f) => SEGMENTACION[f.id]).map((f) => ({
@@ -79,9 +112,10 @@ export const INDICE = [
   })),
   ...IA_MODULOS.map((m) => {
     const f = POR_ID[m.id] || { name: m.id, desc: '', icon: 'Sparkles' };
+    const extra = (m.incluye || []).map((id) => POR_ID[id]?.name).filter(Boolean);
     return {
-      id: m.id, tipo: 'ia', nombre: f.name, desc: `${f.desc} Se contrata aparte, ${m.unidad}.`, icon: f.icon, modulo: MOD_IA, valores: iaValores(m),
-      buscar: norm(`${f.name} ${f.desc} ia inteligencia artificial ${m.unidad} ${SINONIMOS[m.id] || ''}`),
+      id: m.id, tipo: 'ia', nombre: f.name, desc: `${f.desc} Se contrata aparte, ${m.unidad}.${extra.length ? ` Incluye ${extra.join(' y ')}.` : ''}`, icon: f.icon, modulo: MOD_IA, valores: iaValores(m),
+      buscar: norm(`${f.name} ${f.desc} ${extra.join(' ')} ia inteligencia artificial ${m.unidad} ${SINONIMOS[m.id] || ''}`),
     };
   }),
 ];
@@ -93,9 +127,10 @@ export const GRUPOS = [
   { id: 'capacidad', label: 'Capacidad', icon: 'Gauge' },
   { id: 'soporte', label: 'Soporte', icon: 'LifeBuoy' },
 ];
-export const delGrupo = (id) => INDICE.filter((e) => (e.tipo === 'ia' ? id === 'ia' : e.modulo.id === id));
+// En "IA" van los módulos de pago y también la IA que ya viene en los planes
+export const delGrupo = (id) => INDICE.filter((e) => (id === 'ia' ? e.tipo === 'ia' || e.modulo.id === 'ia' : e.tipo !== 'ia' && e.modulo.id === id));
 
-export const SUGERENCIAS = ['WhatsApp', 'Telemedicina', 'Boletas', 'Recetas', 'Inventario', 'Sedes', 'Firma', 'Reportes'];
+export const SUGERENCIAS = ['WhatsApp', 'Honorarios', 'Boletas', 'Telemedicina', 'Odontograma', 'Arqueo', 'Sedes', 'IMED'];
 
 // Busca palabra por palabra (todas deben aparecer) por inicio de palabra: "firma" encuentra "firma" y "firmar",
 // pero no "confirmaciones". Las búsquedas de 2 letras ("IA") deben ser la palabra completa. Tolera plurales.
@@ -130,43 +165,76 @@ export function resumen(e) {
 
 // Capacidad clave de un plan en tres frases cortas (tarjetas de precios)
 export function capacidadCorta(i) {
-  const u = CAPACIDAD.usuarios.incluidos[i], s = CAPACIDAD.sedes.incluidos[i], w = CAPACIDAD.whatsapp[i];
+  const p = CAPACIDAD.profesionales.incluidos[i], s = CAPACIDAD.sedes.incluidos[i], a = CAPACIDAD.apoyo[i];
   return [
-    { icon: 'Users', texto: u === Infinity ? 'Usuarios ilimitados' : `${fmtNum(u)} usuarios` },
-    { icon: 'Building2', texto: s === Infinity ? 'Sedes ilimitadas' : `${s === 1 ? '1 sede' : `${fmtNum(s)} sedes`}` },
-    { icon: 'MessageCircle', texto: w ? `${fmtNum(w)} WhatsApp/mes` : 'Sin WhatsApp' },
+    { icon: 'Stethoscope', texto: `${fmtNum(p)} profesionales` },
+    { icon: 'Users', texto: a === Infinity ? 'Apoyo ilimitado' : `${fmtNum(a)} de apoyo` },
+    { icon: 'Building2', texto: s === Infinity ? 'Sedes ilimitadas' : s === 1 ? '1 sede' : `${fmtNum(s)} sedes` },
+    { icon: 'HardDrive', texto: CAPACIDAD.almacenamiento[i] },
   ];
 }
 
 // ── Recomendador ──────────────────────────────────────────────────────────────
-// "Imprescindibles": cosas que la gente pide por nombre, aparte de los problemas que quiere resolver.
-const SOP_API = SOPORTE.findIndex(([n]) => /api/i.test(n));
-export const IMPRESCINDIBLES = [
-  { id: 'whatsapp', label: 'WhatsApp con pacientes', icon: 'MessageCircle', nombre: 'Mensajes de WhatsApp', cumple: (i) => CAPACIDAD.whatsapp[i] > 0 },
-  { id: 'telemedicina', label: 'Telemedicina', icon: 'Video' },
-  { id: 'facturadores', label: 'Facturación electrónica', icon: 'CloudUpload' },
-  { id: 'firma-electronica', label: 'Firma electrónica', icon: 'FileSignature' },
-  { id: 'inventario', label: 'Inventario', icon: 'Package' },
-  ...(SOP_API >= 0 ? [{ id: 'api', label: 'API e integraciones', icon: 'Plug', nombre: SOPORTE[SOP_API][0], cumple: (i) => incluido(SOPORTE[SOP_API][i + 1]) }] : []),
-].map((x) => ({ ...x, nombre: x.nombre || POR_ID[x.id]?.name || x.label, cumple: x.cumple || ((i) => incluido(SEGMENTACION[x.id]?.[i])) }));
+// Lo que la persona quiere dejar de hacer a mano, agrupado por quién lo sufre. Cada necesidad pide funcionalidades.
+// Regla: la funcionalidad cumple si el plan la trae MEJOR que la versión limitada de Basic (o, con pleno: true,
+// en su versión más completa). crm: true = también se resuelve con el CRM completo para Basic.
+export const ROLES = [
+  { id: 'profesional', label: 'Profesionales', icon: 'Stethoscope' },
+  { id: 'recepcion', label: 'Recepción', icon: 'Headset' },
+  { id: 'contador', label: 'Contabilidad', icon: 'Calculator' },
+  { id: 'dueno', label: 'Dueño o administración', icon: 'Briefcase' },
+];
+export const NECESIDADES = [
+  { id: 'honorarios', rol: 'profesional', icon: 'Calculator', label: 'Que mis honorarios se calculen solos', ids: ['remuneraciones', 'boletas-honorarios'] },
+  { id: 'firma', rol: 'profesional', icon: 'FileSignature', label: 'Firmar recetas y certificados sin papel', ids: ['firma-electronica', 'recemed'] },
+  { id: 'vademecum', rol: 'profesional', icon: 'Pill', label: 'Recetar con vademécum', ids: ['vademecum'] },
+  { id: 'telemedicina', rol: 'profesional', icon: 'Video', label: 'Atender por videollamada', ids: ['telemedicina'] },
+  { id: 'imed', rol: 'profesional', icon: 'IdCard', label: 'Bonos y licencias con IMED', ids: ['imed'] },
+  { id: 'whatsapp', rol: 'recepcion', icon: 'Inbox', label: 'WhatsApp e Instagram en una sola bandeja', ids: ['bandeja-omnicanal'], crm: true },
+  { id: 'embudo', rol: 'recepcion', icon: 'Kanban', label: 'Seguir a todos los interesados, sin tope', ids: ['pipeline', 'historial-contacto'], crm: true },
+  { id: 'inasistencias', rol: 'recepcion', icon: 'CalendarX2', label: 'Confirmar por WhatsApp y llenar cancelaciones', ids: ['confirmaciones', 'lista-espera'] },
+  { id: 'reagendar', rol: 'recepcion', icon: 'CalendarClock', label: 'Que el paciente reagende solo', ids: ['autogestion-citas'] },
+  { id: 'grupales', rol: 'recepcion', icon: 'UsersRound', label: 'Talleres o citas grupales', ids: ['citas-grupales'] },
+  { id: 'costos', rol: 'contador', icon: 'PieChart', label: 'Centros de costo y cuentas por pagar', ids: ['pagos-gastos'] },
+  { id: 'facturas', rol: 'contador', icon: 'CloudUpload', label: 'Facturas electrónicas y boletas sin tope', ids: ['facturadores', 'boletas'] },
+  { id: 'exportar', rol: 'contador', icon: 'FileSpreadsheet', label: 'Exportar toda la información financiera', ids: ['flujo-caja', 'reportes'], pleno: true },
+  { id: 'arqueo', rol: 'dueno', icon: 'Wallet', label: 'Arqueo de caja por turno, sin cuadrar a mano', ids: ['recaudacion', 'flujo-caja'] },
+  { id: 'automatizar', rol: 'dueno', icon: 'Workflow', label: 'Crear mis propias automatizaciones', ids: ['tareas-automaticas'] },
+  { id: 'marketing', rol: 'dueno', icon: 'Megaphone', label: 'Medir campañas, redes y landing pages', ids: ['campanas', 'redes-sociales', 'landing-pages'] },
+  { id: 'lotes', rol: 'dueno', icon: 'Package', label: 'Inventario con lotes y vencimientos', ids: ['inventario'], pleno: true },
+  { id: 'portal', rol: 'dueno', icon: 'LayoutDashboard', label: 'Portal para mis pacientes', ids: ['portal-paciente'] },
+  { id: 'metas', rol: 'dueno', icon: 'Gauge', label: 'Paneles con metas e indicadores', ids: ['panel-desempeno', 'paneles-medida'] },
+  { id: 'integrar', rol: 'dueno', icon: 'Code2', label: 'API, FHIR o reportes al Minsal', ids: ['api-webhooks', 'fhir', 'rem'] },
+];
+export const ESPECIALIDADES = [
+  { id: 'general', label: 'Medicina', icon: 'Stethoscope', ids: [] },
+  { id: 'dental', label: 'Odontología', icon: 'SmilePlus', ids: ['ficha-dental'] },
+  { id: 'estetica', label: 'Estética', icon: 'Sparkles', ids: ['ficha-estetica'] },
+  { id: 'terapias', label: 'Kinesiología, psicología o nutrición', icon: 'HeartPulse', ids: [] },
+  { id: 'imagen', label: 'Imagenología', icon: 'ScanLine', ids: ['dicom'] },
+];
 
-const IA_IDS = new Set(IA_MODULOS.map((m) => m.id));
+// ¿El plan i trae esta funcionalidad como la necesita?
+function cubre(id, i, pleno) {
+  const v = SEGMENTACION[id];
+  if (!v || !incluido(v[i])) return false;
+  if (pleno) return v[i] === v[v.length - 1];
+  return v[0] === true || v[0] === false || (i > 0 && v[i] !== v[0]);
+}
 
 // Lista de requisitos (sin repetir) a partir de lo que eligió la persona
-function requisitos(problemas, imprescindibles) {
-  const mapa = new Map();
-  for (const pid of problemas) {
-    const p = PROBLEMAS.find((x) => x.id === pid);
-    for (const fid of p?.items || []) {
-      if (IA_IDS.has(fid) || !SEGMENTACION[fid] || mapa.has(fid)) continue;
-      mapa.set(fid, { id: fid, nombre: POR_ID[fid].name, cumple: (i) => incluido(SEGMENTACION[fid][i]) });
+function requisitos(necesidades, especialidades) {
+  const reqs = [];
+  for (const id of necesidades) {
+    const n = NECESIDADES.find((x) => x.id === id);
+    if (n) reqs.push({ id: n.id, nombre: n.label, crm: !!n.crm, cumple: (i) => n.ids.every((f) => cubre(f, i, n.pleno)) });
+  }
+  for (const id of especialidades) {
+    for (const f of ESPECIALIDADES.find((x) => x.id === id)?.ids || []) {
+      if (!reqs.some((r) => r.id === f)) reqs.push({ id: f, nombre: POR_ID[f].name, cumple: (i) => cubre(f, i) });
     }
   }
-  for (const id of imprescindibles) {
-    const x = IMPRESCINDIBLES.find((r) => r.id === id);
-    if (x && !mapa.has(x.id)) mapa.set(x.id, { id: x.id, nombre: x.nombre, cumple: x.cumple });
-  }
-  return [...mapa.values()];
+  return reqs;
 }
 
 const lista = (xs, max = 3) => {
@@ -175,24 +243,36 @@ const lista = (xs, max = 3) => {
   const txt = n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}` : n[0] || '';
   return resto > 0 ? `${n.join(', ')} y ${resto} más` : txt;
 };
+const plural = (n, uno, varios) => `${fmtNum(n)} ${n === 1 ? uno : varios}`;
+// Para usar un nombre a mitad de frase: "Ficha dental" → "ficha dental", pero "WhatsApp" o "API" quedan igual
+const enFrase = (s) => (/^[A-ZÁÉÍÓÚÑ][^A-Z\s,]*(\s|,|$)/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+// Lo que más se nota al subir de plan va primero
+const DESTACADAS = ['lista-espera', 'telemedicina', 'firma-electronica', 'facturadores', 'imed', 'ficha-dental', 'portal-paciente', 'paneles-medida', 'api-webhooks', 'fhir'];
+const prioridad = (id) => { const k = DESTACADAS.indexOf(id); return k === -1 ? DESTACADAS.length : k; };
 
 // Calcula, para cada plan, cuánto costaría y si alcanza; elige el más barato que cubre todo.
-export function recomendar({ usuarios, sedes, pacientesAltos, problemas = [], imprescindibles = [] }, ciclo = 'monthly') {
-  const reqs = requisitos(problemas, imprescindibles);
+export function recomendar({ profesionales, apoyo, sedes, boxes, boletasAltas, especialidades = [], necesidades = [] }, ciclo = 'monthly') {
+  const reqs = requisitos(necesidades, especialidades);
+  const P = CAPACIDAD.profesionales;
   const porPlan = PLANES.map((plan, i) => {
-    const incU = CAPACIDAD.usuarios.incluidos[i], extU = CAPACIDAD.usuarios.extra[i];
     const incS = CAPACIDAD.sedes.incluidos[i], extS = CAPACIDAD.sedes.extra[i];
     const bloqueos = [];
-    if (sedes > incS && extS == null) bloqueos.push(`incluye ${incS === 1 ? '1 sede' : `${fmtNum(incS)} sedes`} y tienes ${fmtNum(sedes)}`);
-    if (pacientesAltos && CAPACIDAD.pacientes[i] !== Infinity) bloqueos.push(`llega hasta ${fmtNum(CAPACIDAD.pacientes[i])} pacientes activos`);
-    if (usuarios > incU && extU == null && incU !== Infinity) bloqueos.push(`incluye ${fmtNum(incU)} usuarios`);
+    if (profesionales > P.max[i]) bloqueos.push(`llega hasta ${plural(P.max[i], 'profesional', 'profesionales')} y tienes ${fmtNum(profesionales)}`);
+    if (apoyo > CAPACIDAD.apoyo[i]) bloqueos.push(`incluye ${plural(CAPACIDAD.apoyo[i], 'usuario de apoyo', 'usuarios de apoyo')} y necesitas ${fmtNum(apoyo)}`);
+    if (sedes > incS && extS == null) bloqueos.push(`incluye ${plural(incS, 'sede', 'sedes')} y tienes ${fmtNum(sedes)}`);
+    if (boxes > CAPACIDAD.boxes[i]) bloqueos.push(`llega hasta ${plural(CAPACIDAD.boxes[i], 'box', 'boxes')}`);
+    if (boletasAltas && CAPACIDAD.boletas[i] !== Infinity) bloqueos.push(`incluye hasta ${fmtNum(CAPACIDAD.boletas[i])} boletas al mes`);
     const base = getPlanPrice(plan, ciclo);
-    const uExtra = incU === Infinity ? 0 : Math.max(0, usuarios - incU);
+    const pExtra = Math.max(0, profesionales - P.incluidos[i]);
     const sExtra = incS === Infinity || extS == null ? 0 : Math.max(0, sedes - incS);
-    const costoU = uExtra * (extU || 0), costoS = sExtra * (extS || 0);
-    const cubiertos = reqs.filter((r) => r.cumple(i)), faltan = reqs.filter((r) => !r.cumple(i));
+    const costoP = pExtra * P.extra[i], costoS = sExtra * (extS || 0);
+    let cubiertos = reqs.filter((r) => r.cumple(i)), faltan = reqs.filter((r) => !r.cumple(i));
+    // Basic puede sumar el CRM completo si lo único que le falta es eso
+    const conCrm = i === 0 && faltan.length > 0 && faltan.every((r) => r.crm);
+    if (conCrm) { cubiertos = reqs; faltan = []; }
+    const costoCrm = conCrm ? CRM_BASIC.precio : 0;
     return {
-      plan, i, base, uExtra, costoU, sExtra, costoS, total: Math.round((base + costoU + costoS) * 10) / 10,
+      plan, i, base, pExtra, costoP, sExtra, costoS, costoCrm, total: Math.round((base + costoP + costoS + costoCrm) * 10) / 10,
       bloqueos, cubiertos, faltan, cobertura: reqs.length ? cubiertos.length / reqs.length : 1,
       valido: !bloqueos.length && !faltan.length,
     };
@@ -204,31 +284,40 @@ export function recomendar({ usuarios, sedes, pacientesAltos, problemas = [], im
   const razones = [];
   for (const p of porPlan.filter((x) => x.i < rec.i)) {
     if (p.bloqueos.length) razones.push({ tipo: 'no', texto: `${p.plan.name} ${p.bloqueos[0]}.` });
-    else if (p.faltan.length) razones.push({ tipo: 'no', texto: `${p.plan.name} no incluye ${lista(p.faltan.map((r) => r.nombre))}.` });
+    else if (p.faltan.length) razones.push({ tipo: 'no', texto: `${p.plan.name} no incluye: ${lista(p.faltan.map((r) => enFrase(r.nombre)))}.` });
   }
   const masCaro = porPlan.find((x) => x.i < rec.i && x.valido && x.total > rec.total);
-  if (masCaro) razones.push({ tipo: 'si', texto: `Con ${fmtNum(usuarios)} usuarios, ${rec.plan.name} te sale más barato que ${masCaro.plan.name} (${usd(masCaro.total)} con usuarios extra).` });
-  if (reqs.length === 1) razones.push({ tipo: 'si', texto: `Incluye ${reqs[0].nombre}.` });
-  const incU = CAPACIDAD.usuarios.incluidos[rec.i];
-  if (incU === Infinity) razones.push({ tipo: 'si', texto: 'Usuarios y sedes ilimitados: creces sin pagar extra.' });
-  else if (rec.uExtra) razones.push({ tipo: 'mas', texto: `Sumas ${fmtNum(rec.uExtra)} ${rec.uExtra === 1 ? 'usuario extra' : 'usuarios extra'} (+${usd(rec.costoU)}/mes).` });
-  else razones.push({ tipo: 'si', texto: `Incluye ${fmtNum(incU)} usuarios: alcanza para tu equipo de ${fmtNum(usuarios)}.` });
-  if (rec.sExtra) razones.push({ tipo: 'mas', texto: `Sumas ${fmtNum(rec.sExtra)} ${rec.sExtra === 1 ? 'sede extra' : 'sedes extra'} (+${usd(rec.costoS)}/mes).` });
+  if (masCaro) razones.push({ tipo: 'si', texto: `Con ${plural(profesionales, 'profesional', 'profesionales')}, ${rec.plan.name} te sale más barato que ${masCaro.plan.name} (${usd(masCaro.total)} con profesionales extra).` });
+  if (rec.cubiertos.length) razones.push({ tipo: 'si', texto: `Resuelve: ${lista(rec.cubiertos.map((r) => enFrase(r.nombre)), 2)}.` });
+  const incP = P.incluidos[rec.i];
+  if (rec.pExtra) razones.push({ tipo: 'mas', texto: `Sumas ${plural(rec.pExtra, 'profesional extra', 'profesionales extra')} (+${usd(rec.costoP)}/mes).` });
+  else razones.push({ tipo: 'si', texto: `Incluye ${fmtNum(incP)} profesionales: alcanza para tu equipo de ${fmtNum(profesionales)}.` });
+  if (CAPACIDAD.apoyo[rec.i] === Infinity && apoyo > 0) razones.push({ tipo: 'si', texto: 'Recepción, administración y contabilidad entran sin costo extra.' });
+  if (rec.sExtra) razones.push({ tipo: 'mas', texto: `Sumas ${plural(rec.sExtra, 'sede extra', 'sedes extra')} (+${usd(rec.costoS)}/mes).` });
+  if (rec.costoCrm) razones.push({ tipo: 'mas', texto: `Sumas el CRM completo (+${usd(rec.costoCrm)}/mes) para tener WhatsApp en la bandeja.` });
 
   // Alternativa más económica: cubre la mayor parte y no tiene bloqueos de tamaño
   const alt = porPlan
     .filter((p) => p.i < rec.i && !p.bloqueos.length && p.cobertura >= 0.6 && p.total < rec.total)
     .sort((a, b) => b.cobertura - a.cobertura || a.total - b.total)[0] || null;
 
-  // Módulos de IA opcionales relacionados con lo que quiere resolver
-  const ia = [...new Set(problemas.flatMap((pid) => PROBLEMAS.find((x) => x.id === pid)?.items || []).filter((id) => IA_IDS.has(id)))]
-    .map((id) => {
-      const m = IA_MODULOS.find((x) => x.id === id);
-      const precio = m.disponible[rec.i] ? (rec.i === 2 ? Math.round(m.precio * (1 - IA_DESCUENTO_ENTERPRISE) * 10) / 10 : m.precio) : null;
-      return { id, nombre: POR_ID[id]?.name || id, precio, unidad: m.unidad, desde: PLANES[m.disponible.findIndex(Boolean)]?.name };
-    });
+  // Qué ganarías subiendo un plan (para que la decisión sea informada, no para empujar)
+  const sig = porPlan[rec.i + 1];
+  const siguiente = sig && !sig.bloqueos.length ? {
+    plan: sig.plan, dif: Math.round((sig.total - rec.total) * 10) / 10,
+    nuevas: TODAS.filter((f) => SEGMENTACION[f.id] && !incluido(SEGMENTACION[f.id][rec.i]) && incluido(SEGMENTACION[f.id][sig.i]))
+      .sort((a, b) => prioridad(a.id) - prioridad(b.id)).slice(0, 3).map((f) => enFrase(f.name)),
+  } : null;
 
-  return { porPlan, rec, alt, razones, reqs, ia };
+  // Módulos de IA opcionales, con su costo para el tamaño de este centro
+  const quiere = new Set(['notas-ia', 'resumen-clinico']);
+  if (necesidades.some((id) => ['whatsapp', 'embudo', 'inasistencias'].includes(id))) quiere.add('agente-crm');
+  const ia = IA_MODULOS.filter((m) => quiere.has(m.id)).map((m) => {
+    const veces = m.porProfesional ? profesionales : m.porSede ? sedes : 1;
+    return { id: m.id, nombre: POR_ID[m.id]?.name || m.id, precio: m.disponible[rec.i] ? m.precio * veces : null, unidad: m.unidad, desde: PLANES[m.disponible.findIndex(Boolean)]?.name };
+  });
+
+  return { porPlan, rec, alt, razones, reqs, ia, siguiente };
 }
 
 // ── Cara a cara ───────────────────────────────────────────────────────────────
@@ -237,9 +326,9 @@ const txt = (v) => (v === true ? 'Incluido' : v === false ? 'No incluye' : v);
 // Qué cambia al pasar del plan a al plan b (a más barato que b)
 export function comparar(a, b, ciclo = 'monthly') {
   const [lo, hi] = a < b ? [a, b] : [b, a];
-  const capacidad = LIMITES.filter(([, ...v]) => v[lo] !== v[hi]).map(([nombre, ...v], k) => ({ nombre, de: txt(v[lo]), a: txt(v[hi]), icon: ICONO_CAPACIDAD[LIMITES.findIndex((r) => r[0] === nombre)] || ICONO_CAPACIDAD[k] }));
+  const capacidad = LIMITES.map((fila, k) => [fila, k]).filter(([[, ...v]]) => v[lo] !== v[hi]).map(([[nombre, ...v], k]) => ({ nombre, de: txt(v[lo]), a: txt(v[hi]), icon: ICONO_CAPACIDAD[k] }));
   const suma = [], mejoras = [], comunes = [];
-  for (const m of MODULOS.filter((x) => !x.nuevo)) {
+  for (const m of MODULOS) {
     const nuevas = [];
     for (const it of m.items) {
       const v = SEGMENTACION[it.id];
@@ -253,5 +342,5 @@ export function comparar(a, b, ciclo = 'monthly') {
   const soporte = SOPORTE.filter(([, ...v]) => v[lo] !== v[hi]).map(([nombre, ...v]) => ({ nombre, de: txt(v[lo]), a: txt(v[hi]) }));
   const ia = IA_MODULOS.filter((m) => !m.disponible[lo] && m.disponible[hi]).map((m) => POR_ID[m.id]?.name || m.id);
   const dif = Math.round((getPlanPrice(PLANES[hi], ciclo) - getPlanPrice(PLANES[lo], ciclo)) * 10) / 10;
-  return { lo, hi, capacidad, suma, mejoras, comunes, soporte, ia, dif, nuevas: suma.reduce((n, g) => n + g.items.length, 0), descuentoIA: hi === 2 && lo !== 2 ? IA_DESCUENTO_ENTERPRISE : 0 };
+  return { lo, hi, capacidad, suma, mejoras, comunes, soporte, ia, dif, nuevas: suma.reduce((n, g) => n + g.items.length, 0) };
 }

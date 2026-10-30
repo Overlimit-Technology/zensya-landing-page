@@ -15,7 +15,7 @@ import Tablet from '../PHome/sections/Tablet';
 import { plans, getPlanPrice, getMaxAnnualDiscountPercent, planMessage } from '../../../lib/plans';
 import { contactLink, site } from '../../../lib/site';
 import { TODAS } from '../../funcionalidades-data';
-import { SEGMENTACION, IA_MODULOS, IA_DESCUENTO_ENTERPRISE, AMPLIACIONES } from '../../planes-data';
+import { SEGMENTACION, IA_MODULOS, AMPLIACIONES } from '../../planes-data';
 import Comparador from '../../comparador/Comparador';
 
 const TEXT_FX = '{"text":true,"trigger":"appear","initial":{"opacity":0,"y":10,"blur":5},"transition":{"type":"spring","stiffness":80,"damping":30,"mass":1,"delay":0.2},"stagger":0.1}';
@@ -29,7 +29,6 @@ const NOMBRE = Object.fromEntries(TODAS.map((f) => [f.id, f]));
 // Cuántas funcionalidades (sin IA) incluye cada plan
 const TOTAL = Object.keys(SEGMENTACION).length;
 const INCLUIDAS = [0, 1, 2].map((i) => Object.values(SEGMENTACION).filter((v) => v[i] !== false).length);
-const precioIA = (m, plan) => (plan === 2 ? Math.round(m.precio * (1 - IA_DESCUENTO_ENTERPRISE) * 10) / 10 : m.precio);
 const Ico = ({ n, s = 20 }) => { const C = Icons[n] || Icons.Sparkles; return <C size={s} strokeWidth={1.8} aria-hidden="true" />; };
 
 const CTA_PLAN = { basic: 'Comenzar ahora', pro: 'Elegir Pro', enterprise: 'Contactar ventas' };
@@ -52,8 +51,8 @@ function Contenido() {
     <section className="pl" data-framer-name="Planes">
       <header className="pl-head">
         <div className="fx-int-tag pl-tag" data-fx-inview={TEXT_FX}><p className="framer-text">{words('Planes', true)}</p></div>
-        <h1 className="pl-title" data-fx-inview={TEXT_FX}>{words('Compara los planes de Zensya', true)}</h1>
-        <p className="pl-sub" data-fx-inview={BLOQUE(0.2)}>Elige con calma: te ayudamos a encontrar el plan, buscar lo que necesitas o ver qué cambia entre uno y otro.</p>
+        <h1 className="pl-title" data-fx-inview={TEXT_FX}>{words('Elige cuánto quieres dejar en manos de Zensya', true)}</h1>
+        <p className="pl-sub" data-fx-inview={BLOQUE(0.2)}>Empieza con lo esencial y sube cuando tu centro crezca. Cada plan suma más trabajo operativo que tu equipo deja de hacer a mano.</p>
         <div className="pl-toggle" role="group" aria-label="Ciclo de facturación" data-fx-inview={BLOQUE(0.3)}>
           <button type="button" aria-pressed={!anual} className={!anual ? 'is-on' : ''} onClick={() => setAnual(false)}>Mensual</button>
           <button type="button" aria-pressed={anual} className={anual ? 'is-on' : ''} onClick={() => setAnual(true)}>Anual <span className="pl-save">-{getMaxAnnualDiscountPercent()}%</span></button>
@@ -68,7 +67,11 @@ function Contenido() {
             <h2 className="pl-card-name">{p.name}</h2>
             <p className="pl-card-desc">{p.description}</p>
             <p className="pl-count"><b>{INCLUIDAS[i]}</b> de {TOTAL} funcionalidades</p>
-            <p className="pl-price"><b>${getPlanPrice(p, ciclo)}</b><span>/ mes{anual ? ', facturado anual' : ''}</span></p>
+            <p className="pl-price">{p.desde && <span>Desde</span>}<b>${getPlanPrice(p, ciclo)}</b><span>/ mes{anual ? ', facturado anual' : ''}</span></p>
+            {p.incluye && <p className="pl-card-inc">Todo lo de {p.incluye}, más:</p>}
+            <ul className="pl-card-list">
+              {p.features.map((f) => <li key={f}><Check size={15} strokeWidth={2.6} aria-hidden="true" />{f}</li>)}
+            </ul>
             <PlanCta plan={p} ciclo={ciclo} />
           </article>
         ))}
@@ -81,8 +84,8 @@ function Contenido() {
       <section className="pl-ia" aria-labelledby="pl-ia-title">
         <div className="pl-sec-head" data-fx-inview={BLOQUE(0.1)}>
           <span className="pl-ia-tag"><Sparkles size={14} aria-hidden="true" />Módulos de IA</span>
-          <h2 id="pl-ia-title" className="pl-sec-title">Súmale inteligencia artificial a cualquier plan</h2>
-          <p className="pl-sec-sub">Se contratan aparte, cuando tu centro los necesite. En Enterprise tienen {IA_DESCUENTO_ENTERPRISE * 100}% de descuento.</p>
+          <h2 id="pl-ia-title" className="pl-sec-title">Que la IA tome notas, responda y revise por ti</h2>
+          <p className="pl-sec-sub">Se contratan aparte, solo cuando tu centro los necesite. En Basic puedes probar las notas y los resúmenes gratis cada mes.</p>
         </div>
         <div className="pl-ia-grid">
           {IA_MODULOS.map((m, i) => {
@@ -91,13 +94,14 @@ function Contenido() {
               <article key={m.id} className="pl-ia-card" data-fx-inview={TARJETA(i * 0.15)}>
                 <span className="pl-ia-ico"><Ico n={f.icon} /></span>
                 <h3>{f.name}</h3>
-                <p className="pl-ia-desc">{f.desc}</p>
+                <p className="pl-ia-desc">{f.desc}{m.incluye && ` Incluye ${m.incluye.map((id) => NOMBRE[id]?.name.toLowerCase()).join(' y ')}.`}</p>
                 <p className="pl-ia-price"><b>${m.precio}</b><span>/ mes {m.unidad}</span></p>
+                {m.prueba && <p className="pl-ia-try"><Sparkles size={12} aria-hidden="true" />{m.prueba}</p>}
                 <ul className="pl-ia-avail" aria-label="Disponible en">
                   {plans.map((p, k) => (
                     <li key={p.id} className={`is-${p.id}${m.disponible[k] ? ' is-on' : ''}`}>
                       {m.disponible[k] ? <Check size={12} strokeWidth={3} aria-hidden="true" /> : <X size={12} strokeWidth={3} aria-hidden="true" />}
-                      {p.name}{m.disponible[k] && k === 2 ? ` · $${precioIA(m, 2).toLocaleString('es-CL')}` : ''}
+                      {p.name}
                       <span className="pl-sr">{m.disponible[k] ? ' disponible' : ' no disponible'}</span>
                     </li>
                   ))}
@@ -112,7 +116,7 @@ function Contenido() {
       <section className="pl-add" aria-labelledby="pl-add-title">
         <div className="pl-sec-head" data-fx-inview={BLOQUE(0.1)}>
           <h2 id="pl-add-title" className="pl-sec-title">Amplía tu plan a medida que creces</h2>
-          <p className="pl-sec-sub">Suma usuarios, sedes o mensajes cuando los necesites, sin cambiar de plan.</p>
+          <p className="pl-sec-sub">Suma profesionales, sedes o el CRM completo cuando los necesites, sin cambiar de plan.</p>
         </div>
         <div className="pl-add-grid">
           {AMPLIACIONES.map((a, i) => (
@@ -128,8 +132,8 @@ function Contenido() {
 
       {/* Llamado a la acción */}
       <div className="pl-cta" data-fx-inview={BLOQUE(0.1)}>
-        <h2 className="pl-cta-title" data-fx-inview={TEXT_FX_VIEW}>{words('¿Listo para empezar?')}</h2>
-        <p>Prueba Zensya {site.prueba.nuevos} días gratis, sin tarjeta de crédito. Si ya eres cliente, prueba un plan superior durante {site.prueba.cambioPlan} días. Te ayudamos a elegir el plan ideal para tu centro.</p>
+        <h2 className="pl-cta-title" data-fx-inview={TEXT_FX_VIEW}>{words('¿Listo para dejar lo operativo en otras manos?')}</h2>
+        <p>Prueba Zensya {site.prueba.nuevos} días gratis, sin tarjeta de crédito. Si ya eres cliente, prueba un plan superior durante {site.prueba.cambioPlan} días. Si tienes dudas, te ayudamos a elegir.</p>
         <div className="pl-cta-actions">
           <a className="pl-btn" href="/contact-us">Solicitar demo <ArrowUpRight size={18} aria-hidden="true" /></a>
           <a className="pl-btn is-ghost" href="/ayuda">Centro de ayuda</a>

@@ -52,6 +52,13 @@ html[data-theme="dark"] .pl-card.is-enterprise .pl-card-btn:hover { color: #080b
 .pl-count b { color: var(--pl-c); font-weight: 700; }
 html:not([data-theme="dark"]) .pl-card.is-basic .pl-count b { color: var(--pl-teal-text); }
 
+/* lo que incluye cada plan ("Todo lo de Basic, más:") */
+.pl-card-inc { margin-top: 4px !important; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pl-teal-text); }
+.pl-card-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.pl-card-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 20px; color: var(--fx-text); }
+.pl-card-list svg { flex: none; margin-top: 2px; color: var(--pl-c); }
+html:not([data-theme="dark"]) .pl-card.is-basic .pl-card-list svg { color: var(--pl-teal-text); }
+
 /* encabezados de sección */
 .pl-sec-head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-bottom: 28px; }
 .pl-sec-title { font: 700 38px/1.2 "Syne", sans-serif; letter-spacing: -1.2px; color: var(--fx-text); }
@@ -62,13 +69,14 @@ html:not([data-theme="dark"]) .pl-card.is-basic .pl-count b { color: var(--pl-te
 .pl-ia .pl-sec-title { color: #fff; }
 .pl-ia .pl-sec-sub { color: rgba(255, 255, 255, .7); }
 .pl-ia-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 30px; font-size: 13px; font-weight: 600; background: rgba(80, 201, 213, .18); color: #84d9e1; }
-.pl-ia-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.pl-ia-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .pl-ia-card { display: flex; flex-direction: column; gap: 10px; padding: 22px 18px; border-radius: 20px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); color: #fff;
   transition: border-color .4s var(--pl-ease), transform .4s var(--pl-ease); }
 .pl-ia-card:hover { border-color: rgba(80, 201, 213, .6); }
 .pl-ia-ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: #50c9d5; color: #080b04; }
 .pl-ia-card h3 { margin: 4px 0 0; font: 700 17px/22px "Syne", sans-serif; }
 .pl-ia-desc { font-size: 13px; line-height: 19px; color: rgba(255, 255, 255, .65); flex: 1; }
+.pl-ia-try { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #84d9e1; }
 .pl-ia-price { display: flex; flex-direction: column; gap: 2px; }
 .pl-ia-price b { font: 700 28px/1 "Syne", sans-serif; color: #84d9e1; }
 .pl-ia-price span { font-size: 12px; color: rgba(255, 255, 255, .6); }
@@ -78,7 +86,7 @@ html:not([data-theme="dark"]) .pl-card.is-basic .pl-count b { color: var(--pl-te
 .pl-ia-avail li.is-on svg { color: #50c9d5; }
 
 /* ampliaciones */
-.pl-add-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.pl-add-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .pl-add-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 18px; border-radius: 20px; border: 1px solid var(--fx-line);
   background-color: rgba(var(--fx-bg-rgb), .7); background-image: linear-gradient(160deg, var(--pl-pro-soft), transparent 70%); }
 .pl-add-ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--pl-pro-soft); color: var(--pl-teal-text); }
@@ -88,7 +96,8 @@ html:not([data-theme="dark"]) .pl-card.is-basic .pl-count b { color: var(--pl-te
 .pl-add-det { font-size: 12px; color: var(--pl-teal-text); font-weight: 500; }
 
 @media (max-width: 1199.98px) {
-  .pl-ia-grid, .pl-add-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-ia-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-add-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 809.98px) {
   .pl-sec-title { font-size: 28px; }

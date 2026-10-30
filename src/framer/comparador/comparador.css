@@ -93,7 +93,11 @@ html:not([data-theme="dark"]) .cmp-card { background-color: #fff; box-shadow: 0 
 .cmp-res-plan { font: 700 54px/1 "Syne", sans-serif; letter-spacing: -2px; color: var(--fx-text); animation: cmp-swap .55s var(--cmp-ease); }
 .cmp-res-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
 .cmp-res-price b { font: 700 40px/1 "Syne", sans-serif; letter-spacing: -1.5px; color: var(--fx-text); font-variant-numeric: tabular-nums; }
-.cmp-res-price span { font-size: 13px; color: var(--fx-muted); }
+.cmp-res-price span, .cmp-res-price small, .cmp-vs-price small { font-size: 13px; color: var(--fx-muted); }
+/* Necesidades agrupadas por quién las sufre (paso 3) */
+.cmp-rol { display: flex; flex-direction: column; gap: 8px; }
+.cmp-rol + .cmp-rol { margin-top: 6px; }
+.cmp-rol .cmp-label { display: inline-flex; align-items: center; gap: 6px; }
 .cmp-res-break { margin-top: -8px !important; font-size: 13px; color: var(--fx-muted); }
 .cmp-cover { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: var(--cmp-soft); font-size: 14px; }
 .cmp-cover b { color: var(--cmp-teal); }

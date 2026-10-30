@@ -41,12 +41,12 @@ export default function QuickPoints() {
             <div className={"framer-gx2xud"}>
               <div className={"framer-4z2i8h"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-a0htzi":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
                 <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--extracted-a0htzi, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                  {"Agenda una cita"}
+                  {"Termina el mes sin cuadrar horas"}
                 </h3>
               </div>
               <div className={"framer-1w44uft"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                  {"Te facilitamos agendar una cita con el médico que elijas."}
+                  {"Cada atención suma a tu liquidación: honorarios, boletas y retención se calculan solos."}
                 </h5>
               </div>
             </div>
@@ -82,12 +82,12 @@ export default function QuickPoints() {
             <div className={"framer-gx2xud"}>
               <div className={"framer-4z2i8h"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-a0htzi":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
                 <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--extracted-a0htzi, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                  {"Encuentra a los mejores médicos"}
+                  {"Ningún mensaje queda sin responder"}
                 </h3>
               </div>
               <div className={"framer-1w44uft"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                  {"Te ofrecemos una lista seleccionada de los mejores médicos para que recibas la mejor atención."}
+                  {"WhatsApp, Instagram, correo y la web llegan a una sola bandeja, con la agenda al lado."}
                 </h5>
               </div>
             </div>
@@ -123,12 +123,12 @@ export default function QuickPoints() {
             <div className={"framer-gx2xud"}>
               <div className={"framer-4z2i8h"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-a0htzi":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","transform":"none"}}>
                 <h3 className={"framer-text framer-styles-preset-1wkob0o"} data-styles-preset={"CUoi9xo5A"} style={{"--framer-text-color":"var(--extracted-a0htzi, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
-                  {"Farmacia en línea"}
+                  {"Tu domingo vuelve a ser tuyo"}
                 </h3>
               </div>
               <div className={"framer-1w44uft"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1lwpl3i":"var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200))","transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-color":"var(--extracted-1lwpl3i, var(--token-0c0c9bfa-a5d4-4782-a622-f7af259939fe, rgb(200, 200, 200)))"}}>
-                  {"También te entregamos tus medicamentos recetados después de tu consulta en línea."}
+                  {"La caja se arquea por turno y contabilidad ve todo sin pedirle planillas a nadie."}
                 </h5>
               </div>
             </div>

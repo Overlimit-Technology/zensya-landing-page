@@ -10,20 +10,20 @@ export default function Desktop() {
               <div className={"framer-1iifx82"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-1fiaymt":"var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb)))","--extracted-1qn201a":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-g1tnir":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","transform":"none"}}>
                 <h2 className={"framer-text framer-styles-preset-8oj8ud"} data-styles-preset={"RpoCE1n0w"} style={{"--framer-text-alignment":"center"}}>
                   <span className={"framer-text"} style={{"--framer-text-color":"var(--extracted-1qn201a, var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4)))"}}>
-                    {"¿Listo para gestionar tu agenda"}
+                    {"¿Listo para dejar lo operativo"}
                   </span>
                   <span className={"framer-text"} style={{"--framer-text-color":"var(--extracted-1fiaymt, var(--token-6bcfaa8b-d7ce-4426-96f0-29ac0e6b37b9, rgb(var(--fx-ink-rgb))))"}}>
                     <br className={"framer-text"} />
                   </span>
                   <span className={"framer-text"} style={{"--framer-text-color":"var(--extracted-g1tnir, var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4)))"}}>
-                    {"10 veces más rápido que antes?"}
+                    {"en otras manos?"}
                   </span>
                 </h2>
               </div>
               <div className={"framer-1wbrxyr"} data-framer-component-type={"RichTextContainer"} style={{"--extracted-14bv5g2":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","--extracted-as4nhg":"var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4))","transform":"none"}}>
                 <h5 className={"framer-text framer-styles-preset-7sw45h"} data-styles-preset={"ak2S3oiIy"} style={{"--framer-text-alignment":"center"}}>
                   <span className={"framer-text"} style={{"--framer-text-color":"var(--extracted-as4nhg, var(--token-a0b3f3a4-740e-4701-9ccc-a1f47f5a211b, rgb(8, 11, 4)))"}}>
-                    {"Agenda, fichas clínicas y pagos en un solo lugar. Prueba Zensya 7 días gratis, sin tarjeta de crédito, y empieza a atender con menos papeleo desde la primera semana."}
+                    {"Agenda, mensajes, cobros y cuadres de caja en un solo lugar. Prueba Zensya 7 días gratis, sin tarjeta de crédito, y recupera tiempo para tus pacientes desde la primera semana."}
                   </span>
                 </h5>
               </div>

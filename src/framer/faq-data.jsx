@@ -13,7 +13,7 @@ export const FAQ_CATEGORIAS = [
         id: 'agenda-recordatorios',
         destacada: true,
         q: '¿Puedo gestionar la agenda y los recordatorios de citas?',
-        a: <>Sí. Desde Zensya puedes crear, mover y cancelar citas en cualquier dispositivo, con la agenda de cada profesional en una vista diaria o semanal. Los recordatorios se envían solos por correo y WhatsApp antes de cada hora, y el paciente puede confirmar o avisar si no asistirá. Así reduces las inasistencias hasta en un 40%.</>,
+        a: <>Sí. Desde Zensya puedes crear, mover y cancelar citas en cualquier dispositivo, con la agenda de cada profesional en una vista diaria o semanal. Los recordatorios se envían solos por correo y WhatsApp antes de cada hora, y el paciente puede confirmar o avisar si no asistirá. Tu equipo deja de llamar uno por uno y los cupos que se liberan se pueden volver a ocupar.</>,
       },
       {
         id: 'reserva-online',
@@ -35,7 +35,7 @@ export const FAQ_CATEGORIAS = [
       {
         id: 'precio-planes',
         q: '¿Cuánto cuesta Zensya y cómo se cobra?',
-        a: <>Hay tres planes mensuales: Basic (USD 39), Pro (USD 79) y Enterprise (USD 149). Si eliges pago anual obtienes un 20% de descuento. Puedes ver el detalle de cada plan y compararlos en <a href={site.rutas.precios}>Planes</a>.</>,
+        a: <>Hay tres planes mensuales: Basic (USD 59, con 7 profesionales), Pro (USD 149, con 15 profesionales) y Enterprise (desde USD 259, con 30 profesionales). Si eliges pago anual obtienes un 20% de descuento. Puedes ver el detalle de cada plan, calcular cuál te conviene y compararlos en <a href={site.rutas.precios}>Planes</a>.</>,
       },
     ],
   },
@@ -48,7 +48,7 @@ export const FAQ_CATEGORIAS = [
         id: 'seguridad-datos',
         destacada: true,
         q: '¿Están seguros los datos de mis pacientes en una plataforma médica?',
-        a: <>Sí. Toda la información se almacena en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 sobre protección de la vida privada vigente en Chile. Además, hacemos respaldos diarios automáticos para que no pierdas información ante cualquier imprevisto. Conoce todas las medidas en <a href={site.rutas.seguridad}>Seguridad</a>.</>,
+        a: <>Sí. Toda la información se almacena en servidores con cifrado AES-256 y cumplimos con la Ley N° 19.628 sobre protección de la vida privada vigente en Chile. Además, hacemos respaldos automáticos para que no pierdas información ante cualquier imprevisto. Conoce todas las medidas en <a href={site.rutas.seguridad}>Seguridad</a>.</>,
       },
       {
         id: 'permisos',
@@ -81,12 +81,12 @@ export const FAQ_CATEGORIAS = [
         id: 'soporte-mantenimiento',
         destacada: true,
         q: '¿Qué tipo de soporte y mantenimiento ofrecen?',
-        a: <>Te atendemos principalmente por WhatsApp, y también por correo y teléfono, en horario hábil: {site.soporte.horario}. El plan Pro tiene atención prioritaria dentro de ese horario y el plan Enterprise cuenta con un ejecutivo dedicado. Las actualizaciones y el mantenimiento están incluidos en todos los planes, sin costo adicional. Si necesitas ayuda, entra al <a href="/ayuda">Centro de ayuda</a>.</>,
+        a: <>Te atendemos principalmente por WhatsApp, y también por correo y teléfono, en horario hábil: {site.soporte.horario}. El plan Enterprise incluye además una implementación dedicada. Las actualizaciones y el mantenimiento están incluidos en todos los planes, sin costo adicional. Si necesitas ayuda, entra al <a href="/ayuda">Centro de ayuda</a>.</>,
       },
       {
         id: 'implementacion',
         q: '¿Cuánto cuesta y cuánto demora empezar a usar Zensya?',
-        a: <>No hay costo de instalación: creas tu cuenta y puedes empezar a agendar el mismo día. Nuestro equipo te ayuda a cargar tus profesionales y pacientes, y el plan Enterprise incluye un onboarding personalizado para tu equipo.</>,
+        a: <>No hay costo de instalación: creas tu cuenta y puedes empezar a agendar el mismo día. Nuestro equipo te ayuda a cargar tus profesionales y pacientes, y el plan Enterprise incluye una implementación dedicada para tu equipo.</>,
       },
     ],
   },
@@ -97,7 +97,7 @@ export const FAQ_CATEGORIAS = [
       {
         id: 'diferencias',
         q: '¿En qué se diferencia esta plataforma de otras?',
-        a: <>Zensya está pensado para el sistema de salud chileno: trabaja con Fonasa e Isapres, usa el RUT para identificar a los pacientes y se integra con servicios locales como IMED, Recemed y Transbank. Además, se adapta tanto a consultas pequeñas como a clínicas con varios profesionales.</>,
+        a: <>Zensya está pensado para el sistema de salud chileno: trabaja con Fonasa e Isapres, usa el RUT para identificar a los pacientes y se integra con servicios locales como IMED, Recemed y Transbank. Además, no solo guarda información: se encarga de lo operativo (recordatorios, honorarios, boletas, arqueos de caja) y se adapta tanto a consultas pequeñas como a clínicas con varios profesionales.</>,
       },
       {
         id: 'prueba-gratis',

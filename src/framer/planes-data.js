@@ -1,19 +1,24 @@
-// Segmentación de las funcionalidades de Zensya por plan (página /planes).
-// Estrategia: Basic = operar la consulta · Pro = crecer (más canales, automatización, CRM inicial) · Enterprise = red de clínicas.
-// Crecimiento vertical: cada plan desbloquea módulos. Crecimiento horizontal: ampliaciones con precio unitario (usuarios, sedes, mensajes…).
+// Segmentación de las funcionalidades de Zensya por plan (página /planes). Fuente: documento de planes de octubre de 2026.
+// Estrategia: Basic = ordenar la consulta · Pro = crecer y automatizar (WhatsApp, finanzas completas, telemedicina) · Enterprise = redes y centros grandes.
+// Crecimiento vertical: cada plan desbloquea módulos. Crecimiento horizontal: ampliaciones con precio unitario (profesionales, sedes, CRM…).
 // Los módulos de IA se contratan aparte. Precios en US$ por mes salvo que se indique. Todos los valores son editables aquí.
 //
 // Valores por plan [Basic, Pro, Enterprise]: true = incluido · false = no incluido · texto = incluido con límite.
 
-// Capacidad de cada plan en números [Basic, Pro, Enterprise]. El comparador de planes calcula con esto
-// (usuarios y sedes extra, pacientes, WhatsApp) y las filas de LIMITES se arman desde aquí: cambia solo estos valores.
-// Infinity = ilimitado · extra null = no se pueden sumar más (hay que cambiar de plan)
+// Capacidad de cada plan en números [Basic, Pro, Enterprise]. La calculadora de planes calcula con esto
+// y las filas de LIMITES se arman desde aquí: cambia solo estos valores.
+// Infinity = ilimitado · extra = precio por cada uno adicional (null = no se pueden sumar más) · max = tope total con extras
 export const CAPACIDAD = {
-  usuarios: { incluidos: [5, 15, Infinity], extra: [2, 1.5, null] },
-  sedes: { incluidos: [1, 3, Infinity], extra: [null, 15, null] },
-  pacientes: [1000, Infinity, Infinity],
-  whatsapp: [0, 500, 3000],
+  profesionales: { incluidos: [7, 15, 30], extra: [12, 8, 6], max: [20, Infinity, Infinity] },
+  apoyo: [3, Infinity, Infinity],
+  sedes: { incluidos: [1, 2, Infinity], extra: [null, 49, null] },
+  boxes: [5, Infinity, Infinity],
+  boletas: [150, Infinity, Infinity],
+  almacenamiento: ['10 GB', '100 GB', '1 TB'],
 };
+
+// Ampliación que lleva el CRM de Basic al nivel de Pro (bandeja con WhatsApp y embudo completo)
+export const CRM_BASIC = { precio: 49, ids: ['bandeja-omnicanal', 'pipeline', 'historial-contacto', 'tareas-crm'] };
 
 // Número con formato chileno: 1000 → "1.000" · 1.5 → "1,5"
 export const fmtNum = (n) => {
@@ -21,84 +26,117 @@ export const fmtNum = (n) => {
   return ent.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (dec ? `,${dec}` : '');
 };
 const ilimitado = (n) => n === Infinity;
+const P = CAPACIDAD.profesionales;
 
 // Límites y capacidad (lo que se amplía pagando más, sin cambiar de plan)
 export const LIMITES = [
-  ['Usuarios incluidos', ...CAPACIDAD.usuarios.incluidos.map((n, i) => (ilimitado(n) ? 'Ilimitados' : `${fmtNum(n)} · +$${fmtNum(CAPACIDAD.usuarios.extra[i])} c/u extra`))],
-  ['Sedes', ...CAPACIDAD.sedes.incluidos.map((n, i) => (ilimitado(n) ? 'Ilimitadas' : CAPACIDAD.sedes.extra[i] == null ? fmtNum(n) : `Hasta ${fmtNum(n)} · +$${fmtNum(CAPACIDAD.sedes.extra[i])} c/u extra`))],
-  ['Pacientes activos', ...CAPACIDAD.pacientes.map((n) => (ilimitado(n) ? 'Ilimitados' : `Hasta ${fmtNum(n)}`))],
-  ['Mensajes de WhatsApp al mes', ...CAPACIDAD.whatsapp.map((n) => (n ? fmtNum(n) : false))],
-  ['Almacenamiento de archivos', '5 GB', '50 GB', '500 GB'],
+  ['Profesionales incluidos', ...P.incluidos.map((n, i) => `${fmtNum(n)} · +$${fmtNum(P.extra[i])} c/u extra${ilimitado(P.max[i]) ? '' : ` (hasta ${fmtNum(P.max[i])})`}`)],
+  ['Usuarios de apoyo', ...CAPACIDAD.apoyo.map((n) => (ilimitado(n) ? 'Ilimitados' : `${fmtNum(n)}`))],
+  ['Sedes', ...CAPACIDAD.sedes.incluidos.map((n, i) => (ilimitado(n) ? 'Ilimitadas' : CAPACIDAD.sedes.extra[i] == null ? fmtNum(n) : `${fmtNum(n)} · +$${fmtNum(CAPACIDAD.sedes.extra[i])} c/u extra`))],
+  ['Boxes', ...CAPACIDAD.boxes.map((n) => (ilimitado(n) ? 'Ilimitados' : `Hasta ${fmtNum(n)}`))],
+  ['Pacientes', 'Ilimitados', 'Ilimitados', 'Ilimitados'],
+  ['Almacenamiento de archivos', ...CAPACIDAD.almacenamiento],
 ];
 
-// Funcionalidades por módulo (ids de funcionalidades-data.js; el módulo de IA va aparte en IA_MODULOS)
+// Funcionalidades por módulo (ids de funcionalidades-data.js; los módulos de IA de pago van aparte en IA_MODULOS)
 export const SEGMENTACION = {
   // Gestión de Pacientes
   'agenda-medica': [true, true, true],
-  'agendamiento-online': [true, true, true],
-  'confirmaciones': ['Por email', 'Email y WhatsApp', 'Email y WhatsApp'],
+  'agendamiento-online': ['1 link con la marca Zensya', 'Sin marca, con botón para Instagram y WhatsApp', 'Sin marca, con botón para Instagram y WhatsApp'],
+  'confirmaciones': ['Por correo', 'Correo y WhatsApp', 'Correo y WhatsApp'],
+  'autogestion-citas': ['Confirmar y cancelar', 'Confirmar, cancelar y reagendar', 'Confirmar, cancelar y reagendar'],
+  'sala-espera': [true, true, true],
+  'consulta-guiada': [true, true, true],
   'ficha-clinica': [true, true, true],
-  'vademecum': [true, true, true],
-  'documentos': ['3 plantillas', 'Ilimitadas', 'Ilimitadas'],
-  'consentimientos': [false, true, true],
+  'imagenes-paciente': ['10 GB', '100 GB', '1 TB'],
+  'vademecum': ['Recetas con plantilla', 'Con vademécum', 'Con vademécum'],
+  'documentos': ['3 plantillas', 'Ilimitados', 'Ilimitados'],
+  'consentimientos': ['En el box · 3 modelos', 'También desde el celular', 'También desde el celular'],
+  'recursos': ['Hasta 5 boxes', 'Boxes ilimitados', 'Boxes ilimitados'],
   'firma-electronica': [false, true, true],
   'telemedicina': [false, true, true],
+  'lista-espera': [false, true, true],
+  'citas-grupales': [false, true, true],
+  'ficha-dental': [false, true, true],
   'ficha-estetica': [false, true, true],
-  'recursos': [false, true, true],
+  'dicom': [false, true, true],
+  'portal-paciente': [false, false, true],
   // Gestión Clínica
-  'pagos-gastos': [true, true, true],
-  'inventario': [false, '1 bodega', 'Bodegas ilimitadas'],
-  'laboratorios': [false, true, true],
+  'tratamientos-presupuestos': ['Catálogo con precios', 'Planes por etapas y presupuesto en PDF', 'Planes por etapas y presupuesto en PDF'],
+  'pagos-gastos': ['Ingresos y egresos', 'Centros de costo y cuentas por pagar', 'Centros de costo y cuentas por pagar'],
+  'remuneraciones': ['1 porcentaje fijo por profesional', 'Completas: descuentos, bonos y exportación', 'Completas: descuentos, bonos y exportación'],
+  'boletas-honorarios': ['Registro de boletas', 'Liquidación automática con retención', 'Liquidación automática con retención'],
+  'laboratorios': ['Orden de exámenes en PDF', 'Resultados dentro de la ficha', 'Resultados dentro de la ficha'],
+  'inventario': ['1 bodega · 50 productos', '3 bodegas · 500 productos', 'Ilimitado, con lotes y vencimientos'],
   'convenios': [false, true, true],
-  'remuneraciones': [false, false, true],
+  'equipos-medicos': [false, true, true],
   'eventos-adversos': [false, false, true],
-  'rips': [false, false, true],
+  'rem': [false, false, true],
   // Control de Operaciones
-  'recaudacion': [true, true, true],
-  'boletas': [true, true, true],
+  'recaudacion': ['Caja diaria con cierre', 'Caja por usuario y turno, con arqueo guiado', 'Caja por usuario y turno, con arqueo guiado'],
+  'boletas': ['Hasta 150 al mes', 'Sin tope', 'Sin tope'],
+  'flujo-caja': ['Saldo del día y del mes', 'Proyección a 30 días y gráficos', 'Proyección, comparación entre periodos y exportación'],
   'chat-interno': [true, true, true],
-  'reportes': ['Básicos', 'Avanzados', 'Avanzados + exportación'],
+  'alertas-internas': [true, true, true],
+  'vacaciones-equipo': [true, true, true],
+  'reportes': ['3 meses de historial', '12 meses de historial', 'Historial completo'],
+  'tareas-automaticas': ['2 listas: recordatorio y confirmación', '10 propias', 'Ilimitadas'],
+  'plantillas-correo': ['Con tu logo', 'Editables', 'Editables'],
   'facturadores': [false, true, true],
-  'flujo-caja': [false, true, true],
-  'tareas-automaticas': [false, 'Hasta 10 reglas', 'Ilimitadas'],
-  'sucursales': [false, 'Hasta 3 sedes', 'Ilimitadas'],
-  // Fidelización y Retención
-  'encuestas': [false, true, true],
-  'email-marketing': [false, '1.000 envíos/mes', '10.000 envíos/mes'],
-  'campanas': [false, true, true],
+  'sucursales': ['1 sede', '2 sedes · +$49 c/u extra', 'Ilimitadas'],
   'panel-desempeno': [false, false, true],
+  'paneles-medida': [false, false, true],
+  'conexion-apps': [false, false, true],
+  // Fidelización y Retención
+  'campanas': ['Origen de cada paciente', 'Medición por campaña', 'Medición por campaña'],
+  'email-marketing': ['200 correos al mes', '1.000 correos al mes', '10.000 correos al mes'],
+  'encuestas': ['Encuesta NPS', 'Resultados por profesional', 'Resultados por profesional'],
+  'redes-sociales': [false, true, true],
+  'landing-pages': [false, true, true],
   // CRM
-  'historial-contacto': [false, true, true],
-  'tareas-crm': [false, true, true],
-  'seguimiento': [false, true, true],
-  'pipeline': [false, false, true],
-  'segmentacion': [false, false, true],
+  'lead-paciente': [true, true, true],
+  'bandeja-omnicanal': ['Messenger', 'WhatsApp, Instagram, Facebook, correo y chat web', 'WhatsApp, Instagram, Facebook, correo y chat web'],
+  'chat-web': ['Con la marca Zensya', 'Sin marca', 'Sin marca'],
+  'pipeline': ['Hasta 100 contactos', 'Completo', 'Completo'],
+  'historial-contacto': ['Últimos 90 días', 'Completo', 'Completo'],
+  'tareas-crm': ['Hasta 50 tareas', 'Ilimitadas', 'Ilimitadas'],
+  'seguimiento': ['Alerta de controles vencidos', 'Seguimiento automático', 'Seguimiento automático'],
+  'segmentacion': ['Filtros simples', 'Filtros simples', 'Segmentos que se actualizan solos'],
+  // Conectividad
+  'pagos-online': ['1 medio de pago', 'Todos los medios de pago', 'Todos los medios de pago'],
+  'google-calendar': ['De Zensya a Google', 'En ambos sentidos', 'En ambos sentidos'],
+  'imed': [false, true, true],
+  'recemed': [false, true, true],
+  'fhir': [false, false, true],
+  'api-webhooks': [false, false, true],
+  // IA incluida en los planes (Basic la trae de prueba)
+  'asistente-reserva': ['30 conversaciones al mes', true, true],
+  'respuestas-sugeridas': ['50 al mes', true, true],
+  'puntaje-leads': [false, true, true],
 };
 
 export const SOPORTE = [
-  ['Soporte por WhatsApp (lun a vie, 8:00 a 20:00)', 'Incluido', 'Prioritario', 'Ejecutivo dedicado'],
-  ['Onboarding', 'Guías y videos', 'Sesión de puesta en marcha', 'Personalizado + migración de datos'],
-  ['API e integraciones a medida', false, false, true],
-  ['SLA garantizado', false, false, '99,9%'],
+  ['Soporte por WhatsApp y correo (lun a vie, 8:00 a 20:00)', true, true, true],
+  ['Puesta en marcha', 'Guías y videos', 'Guías y videos', 'Implementación dedicada'],
   ['7 días gratis para cuentas nuevas', true, true, true],
   ['14 días de prueba al subir a este plan', false, true, true],
 ];
 
-// Módulos de IA: se contratan aparte. disponible = [Basic, Pro, Enterprise]. Enterprise tiene 20% de descuento.
+// Módulos de IA: se contratan aparte. disponible = [Basic, Pro, Enterprise] · prueba = lo que Basic trae gratis para probar.
+// incluye = funcionalidades que vienen con el módulo.
 export const IA_MODULOS = [
-  { id: 'notas-ia', precio: 19, unidad: 'por profesional', disponible: [true, true, true] },
-  { id: 'resumen-clinico', precio: 12, unidad: 'por profesional', disponible: [true, true, true] },
+  { id: 'notas-ia', precio: 15, unidad: 'por profesional', porProfesional: true, disponible: [true, true, true], prueba: '10 dictados al mes en Basic', incluye: ['transcripcion-privada'] },
+  { id: 'resumen-clinico', precio: 9, unidad: 'por profesional', porProfesional: true, disponible: [true, true, true], prueba: '5 resúmenes al mes en Basic' },
+  { id: 'agente-crm', precio: 49, unidad: 'por centro', disponible: [false, true, true], incluye: ['laboratorio-agente', 'asistente-web'] },
+  { id: 'contact-center', precio: 99, unidad: 'por sede', porSede: true, disponible: [false, true, true] },
   { id: 'reportes-ia', precio: 15, unidad: 'por centro', disponible: [false, true, true] },
-  { id: 'contact-center', precio: 49, unidad: 'por centro · 1.000 conversaciones', disponible: [false, true, true] },
   { id: 'contralor', precio: 29, unidad: 'por centro', disponible: [false, false, true] },
 ];
-export const IA_DESCUENTO_ENTERPRISE = 0.2;
 
-// Ampliaciones (crecimiento horizontal, se suman a cualquier plan compatible)
+// Ampliaciones (crecimiento horizontal, se suman al plan sin cambiarlo)
 export const AMPLIACIONES = [
-  { icon: 'UserPlus', titulo: 'Usuario extra', precio: 'Desde $1,5', unidad: 'por usuario al mes', detalle: '$2 en Basic · $1,5 en Pro' },
-  { icon: 'Building2', titulo: 'Sede extra', precio: '$15', unidad: 'por sede al mes', detalle: 'Disponible en Pro' },
-  { icon: 'MessageCircle', titulo: 'Pack WhatsApp', precio: '$10', unidad: 'por 1.000 mensajes', detalle: 'Pro y Enterprise' },
-  { icon: 'HardDrive', titulo: 'Almacenamiento', precio: '$5', unidad: 'por 50 GB al mes', detalle: 'Todos los planes' },
-  { icon: 'DatabaseZap', titulo: 'Migración asistida', precio: '$99', unidad: 'pago único', detalle: 'Incluida en Enterprise' },
+  { icon: 'UserPlus', titulo: 'Profesional extra', precio: 'Desde $6', unidad: 'por profesional al mes', detalle: `$${P.extra[0]} en Basic (hasta ${P.max[0]}) · $${P.extra[1]} en Pro · $${P.extra[2]} en Enterprise` },
+  { icon: 'Building2', titulo: 'Sede extra', precio: `$${CAPACIDAD.sedes.extra[1]}`, unidad: 'por sede al mes', detalle: 'En Pro. Enterprise trae sedes ilimitadas' },
+  { icon: 'Inbox', titulo: 'CRM completo para Basic', precio: `$${CRM_BASIC.precio}`, unidad: 'al mes', detalle: 'Bandeja con WhatsApp y embudo al nivel de Pro' },
+  { icon: 'MessageCircle', titulo: 'Mensajes de WhatsApp', precio: 'Saldo prepago', unidad: 'pagas solo lo que envías', detalle: 'Disponible en todos los planes' },
 ];
