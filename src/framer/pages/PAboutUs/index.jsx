@@ -267,7 +267,7 @@ function Mosaico({ irA }) {
         {TODAS.map((f, i) => {
           const dim = filtro !== 'todas' && f.mod.id !== filtro;
           return (
-            <div key={f.id} className="nx-tile-wrap" data-fx-inview={TARJETA(((i % 9) + Math.floor(i / 9)) * 0.06)}>
+            <div key={f.id} className="nx-tile-wrap" data-fx-inview={TARJETA(((i % 8) + Math.floor(i / 8)) * 0.06)}>
             <button type="button" className={`nx-tile${brillo.includes(i) && filtro === 'todas' ? ' is-glow' : ''}${dim ? ' is-dim' : ''}${f.mod.nuevo ? ' is-ia' : ''}`}
               onClick={() => irA(f.id)} tabIndex={dim ? -1 : 0}>
               <Icono name={f.icon} size={24} sw={1.6} />
@@ -276,6 +276,13 @@ function Mosaico({ irA }) {
             </div>
           );
         })}
+        {/* Cuadro 76: completa la grilla para que la tarjeta de Zensya quede justo al centro */}
+        <div className="nx-tile-wrap" data-fx-inview={TARJETA(((TODAS.length % 8) + Math.floor(TODAS.length / 8)) * 0.06)}>
+          <a className={`nx-tile is-mas${filtro !== 'todas' ? ' is-dim' : ''}`} href="/contact-us">
+            <Icons.Plus size={24} strokeWidth={1.6} aria-hidden="true" />
+            <span>¿Te falta algo? Pídelo</span>
+          </a>
+        </div>
         <div className="nx-mosaic-card" data-fx-inview={TARJETA(0.3)}>
           <img src="/framer-assets/zensya-mark.png" alt="" />
           <b>Lo operativo, resuelto.<br />Tu equipo, con los pacientes.</b>
