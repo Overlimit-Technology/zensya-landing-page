@@ -4,6 +4,8 @@
 /* Los reinicios base (márgenes, box-sizing, imágenes, links) los pone Tailwind; esto venía del CSS antiguo y Tailwind no lo trae */
 @layer legacy { body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; } }
 @source "./";
+/* Variante dark: sigue el tema del sitio (html[data-theme=dark]) y no la preferencia del sistema; la usa la demo (/demo) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* Colores base del tema (antes en fixes.css) */
 @layer legacy {

@@ -12,6 +12,7 @@ const PLegal = lazy(() => import("./framer/pages/PLegal"));
 const PAyuda = lazy(() => import("./framer/pages/PAyuda"));
 const PGuia = lazy(() => import("./framer/pages/PAyuda/PGuia"));
 const PSeguridad = lazy(() => import("./framer/pages/PSeguridad"));
+// Demo interactiva del software (mini-aplicación con datos de ejemplo): su propio bloque de código
 
 // Todas las páginas vienen recreadas desde Framer (src/framer/pages).
 // Las versiones anteriores siguen en src/pages por si las necesitas.
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="/ayuda" element={<PAyuda />} />
         <Route path="/ayuda/guias/:slug" element={<PGuia />} />
         <Route path="/seguridad" element={<PSeguridad />} />
+        <Route path="/demo" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>
