@@ -117,7 +117,7 @@ export function crearLeads() {
     historial: notas.map(([d, t]) => ({ fecha: h(d), texto: t })),
   });
   return [
-    L('l1', 'Valeria Aguirre', 'nuevo', 'instagram', 'media', 'Limpieza dental', 45000, 0, ['Odontología'], [[0, 'Escribió por mensaje directo preguntando por horarios.']]),
+    L('l1', 'Valeria Aguirre', 'nuevo', 'instagram', 'media', 'Evaluación kinésica', 45000, 0, ['Kinesiología'], [[0, 'Escribió por mensaje directo preguntando por horarios.']]),
     L('l2', 'Rodrigo Parra', 'nuevo', 'web', 'alta', 'Chequeo cardiovascular', 85000, 1, ['Cardiología'], [[1, 'Completó el formulario del sitio web.']]),
     L('l3', 'Daniela Vera', 'nuevo', 'whatsapp', 'baja', 'Control pediátrico', 36000, 2, ['Pediatría'], [[2, 'Consultó si atienden con Isapre.']]),
     L('l4', 'Pablo Herrera', 'contactado', 'whatsapp', 'alta', 'Consulta traumatología', 45000, 1, ['Traumatología'], [[3, 'Primer mensaje por WhatsApp.'], [1, 'Se le respondió con valores y horarios disponibles.']]),

@@ -25,7 +25,7 @@ export const partnerTypes = [
     qualifier: {
       name: 'network',
       label: '¿A cuántas clínicas o centros tienes acceso?',
-      placeholder: 'Ej: 8 clínicas dentales en la Región de Valparaíso',
+      placeholder: 'Ej: 8 centros médicos en la Región de Valparaíso',
     },
   },
   {

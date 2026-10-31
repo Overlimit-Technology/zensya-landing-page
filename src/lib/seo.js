@@ -15,7 +15,7 @@ export const PAGINAS = {
   },
   '/soluciones': {
     title: 'Soluciones para clínicas y consultas · Zensya',
-    description: '75 tareas que tu equipo deja de hacer a mano: confirmaciones, mensajes, fichas, boletas, honorarios y arqueos. Mira cómo Zensya las resuelve en tu clínica o centro médico.',
+    description: '74 tareas que tu equipo deja de hacer a mano: confirmaciones, mensajes, fichas, boletas, honorarios y arqueos. Mira cómo Zensya las resuelve en tu clínica o centro médico.',
   },
   '/planes': {
     title: 'Planes y precios · Zensya',

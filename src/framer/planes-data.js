@@ -57,7 +57,6 @@ export const SEGMENTACION = {
   'telemedicina': [false, true, true],
   'lista-espera': [false, true, true],
   'citas-grupales': [false, true, true],
-  'ficha-dental': [false, true, true],
   'ficha-estetica': [false, true, true],
   'dicom': [false, true, true],
   'portal-paciente': [false, false, true],

@@ -32,7 +32,7 @@ export const plans = [
       'Boletas sin tope y facturación electrónica',
       'Caja por turno con arqueo guiado y proyección a 30 días',
       'Remuneraciones completas y boletas de honorarios con retención',
-      'Ficha dental, estética, IMED y Recemed',
+      'Ficha estética, IMED y Recemed',
     ],
   },
   {

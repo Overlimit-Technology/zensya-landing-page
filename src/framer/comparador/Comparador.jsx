@@ -136,7 +136,7 @@ function Recomendador({ ciclo, onComparar }) {
         <fieldset className="cmp-fs">
           <legend><span className="cmp-n">1</span>Tu equipo</legend>
           <div className="cmp-steps">
-            <Contador id="cmp-p" label="¿Cuántos profesionales atienden?" ayuda="Médicos, dentistas, kinesiólogos… cada uno con su agenda." valor={r.profesionales} min={1} max={300} onChange={set('profesionales')} unidad="un profesional" />
+            <Contador id="cmp-p" label="¿Cuántos profesionales atienden?" ayuda="Médicos, kinesiólogos, psicólogos… cada uno con su agenda." valor={r.profesionales} min={1} max={300} onChange={set('profesionales')} unidad="un profesional" />
             <Contador id="cmp-a" label="¿Y personas de apoyo?" ayuda="Recepción, administración y contabilidad." valor={r.apoyo} min={0} max={300} onChange={set('apoyo')} unidad="una persona" />
             <Contador id="cmp-s" label="¿Cuántas sedes tienes?" ayuda="Cada local o sucursal cuenta como sede." valor={r.sedes} min={1} max={50} onChange={set('sedes')} unidad="una sede" />
             <Contador id="cmp-b" label="¿Cuántos boxes?" ayuda="Salas de atención, sumando todas las sedes." valor={r.boxes} min={1} max={300} onChange={set('boxes')} unidad="un box" />

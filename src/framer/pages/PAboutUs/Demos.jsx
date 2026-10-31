@@ -59,7 +59,7 @@ function Reserva() {
       <Head icon="CalendarCheck" title="Reserva tu hora · Clínica Zensya" />
       <p className="nd-label">Profesional</p>
       <div className="nd-row">
-        {[['CR', 'Dra. Camila Rojas', 'Odontología'], ['AS', 'Dr. Andrés Soto', 'Medicina general']].map(([ini, n, e], i) => (
+        {[['CR', 'Dra. Camila Rojas', 'Dermatología'], ['AS', 'Dr. Andrés Soto', 'Medicina general']].map(([ini, n, e], i) => (
           <div key={n} className={`nd-pro${s >= 1 && i === 0 ? ' is-on' : ''}`}><span className="nd-av">{ini}</span><span><b>{n}</b><small>{e}</small></span></div>
         ))}
       </div>
@@ -193,27 +193,6 @@ function Cara() {
         {zonas.map(([n, u], i) => <div key={n} className={`nd-li${s > i ? ' is-on' : ''}`}><span>{n}</span><b>{u}</b></div>)}
         <div className={`nd-total${s > zonas.length ? ' is-on' : ''}`}><span>Presupuesto</span><b>$420.000</b></div>
       </div>
-    </div>
-  );
-}
-
-// Odontograma: las piezas se marcan una a una y la lista de hallazgos se completa
-const PIEZAS = [[18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28], [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38]];
-const HALLAZGOS = [[16, 'caries', 'Pieza 16 · caries oclusal'], [26, 'obtu', 'Pieza 26 · obturación'], [11, 'corona', 'Pieza 11 · corona indicada'], [38, 'ext', 'Pieza 38 · extracción']];
-function Dientes() {
-  const s = useStep(HALLAZGOS.length, 900);
-  const marca = (n) => { const i = HALLAZGOS.findIndex((h) => h[0] === n); return i >= 0 && s > i ? HALLAZGOS[i][1] : ''; };
-  return (
-    <div className="nd nd-dientes">
-      <Head icon="SmilePlus" title="Odontograma · Juan Silva" right={<span className="nd-pill">{Math.min(s, HALLAZGOS.length)} hallazgos</span>} />
-      <div className="nd-arcada">
-        {PIEZAS.map((fila, r) => (
-          <div key={r} className="nd-arcada-fila">
-            {fila.map((n) => <span key={n} className={`nd-pieza${marca(n) ? ` is-${marca(n)}` : ''}`}><small>{n}</small></span>)}
-          </div>
-        ))}
-      </div>
-      {HALLAZGOS.map(([n, tipo, txt], i) => <div key={n} className={`nd-li${s > i ? ' is-on' : ''}`}><span><i className={`nd-sw is-${tipo}`} />{txt}</span></div>)}
     </div>
   );
 }
@@ -462,7 +441,7 @@ function Estrellas() {
 function Kanban() {
   const s = useStep(3, 1300);
   const cols = ['Interesado', 'Presupuesto', 'Agendado', 'Paciente'];
-  const fijos = [['Ana Pérez', 'Ortodoncia', 0], ['Luis Mora', 'Implante', 1], ['Rosa Vega', 'Limpieza', 3]];
+  const fijos = [['Ana Pérez', 'Kinesiología', 0], ['Luis Mora', 'Traumatología', 1], ['Rosa Vega', 'Dermatología', 3]];
   return (
     <div className="nd nd-kanban">
       {cols.map((c, ci) => (
@@ -564,7 +543,7 @@ function Resumen({ d }) {
 }
 
 const MAPA = {
-  reserva: Reserva, chat: Chat, ficha: Ficha, firma: Firma, buscar: Buscar, plantilla: Plantilla, video: Video, cara: Cara, dientes: Dientes, semana: Semana,
+  reserva: Reserva, chat: Chat, ficha: Ficha, firma: Firma, buscar: Buscar, plantilla: Plantilla, video: Video, cara: Cara, semana: Semana,
   barras: Barras, dona: Dona, montos: Montos, pasos: Pasos, linea: Linea, tabla: Tabla, flujo: Flujo, grafico: Grafico, curva: Curva,
   documento: Documento, kpis: Kpis, correo: Correo, estrellas: Estrellas, kanban: Kanban, segmento: Segmento, tareas: Tareas,
   alertas: Alertas, voz: Voz, pregunta: Pregunta, resumen: Resumen,

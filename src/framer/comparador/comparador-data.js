@@ -31,7 +31,6 @@ const SINONIMOS = {
   telemedicina: 'video videollamada teleconsulta online remoto a distancia',
   'lista-espera': 'cancelaciones cupos espera',
   'citas-grupales': 'talleres grupos turnos primer profesional disponible',
-  'ficha-dental': 'dental odontologia odontograma dientes dentista',
   'ficha-estetica': 'estetica facial rostro esquema',
   dicom: 'dicom radiografia escaner imagenologia visor',
   'portal-paciente': 'portal paciente documentos pagos',
@@ -130,7 +129,7 @@ export const GRUPOS = [
 // En "IA" van los módulos de pago y también la IA que ya viene en los planes
 export const delGrupo = (id) => INDICE.filter((e) => (id === 'ia' ? e.tipo === 'ia' || e.modulo.id === 'ia' : e.tipo !== 'ia' && e.modulo.id === id));
 
-export const SUGERENCIAS = ['WhatsApp', 'Honorarios', 'Boletas', 'Telemedicina', 'Odontograma', 'Arqueo', 'Sedes', 'IMED'];
+export const SUGERENCIAS = ['WhatsApp', 'Honorarios', 'Boletas', 'Telemedicina', 'Notas con IA', 'Arqueo', 'Sedes', 'IMED'];
 
 // Busca palabra por palabra (todas deben aparecer) por inicio de palabra: "firma" encuentra "firma" y "firmar",
 // pero no "confirmaciones". Las búsquedas de 2 letras ("IA") deben ser la palabra completa. Tolera plurales.
@@ -208,7 +207,6 @@ export const NECESIDADES = [
 ];
 export const ESPECIALIDADES = [
   { id: 'general', label: 'Medicina', icon: 'Stethoscope', ids: [] },
-  { id: 'dental', label: 'Odontología', icon: 'SmilePlus', ids: ['ficha-dental'] },
   { id: 'estetica', label: 'Estética', icon: 'Sparkles', ids: ['ficha-estetica'] },
   { id: 'terapias', label: 'Kinesiología, psicología o nutrición', icon: 'HeartPulse', ids: [] },
   { id: 'imagen', label: 'Imagenología', icon: 'ScanLine', ids: ['dicom'] },
@@ -244,10 +242,10 @@ const lista = (xs, max = 3) => {
   return resto > 0 ? `${n.join(', ')} y ${resto} más` : txt;
 };
 const plural = (n, uno, varios) => `${fmtNum(n)} ${n === 1 ? uno : varios}`;
-// Para usar un nombre a mitad de frase: "Ficha dental" → "ficha dental", pero "WhatsApp" o "API" quedan igual
+// Para usar un nombre a mitad de frase: "Ficha estética" → "ficha estética", pero "WhatsApp" o "API" quedan igual
 const enFrase = (s) => (/^[A-ZÁÉÍÓÚÑ][^A-Z\s,]*(\s|,|$)/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 // Lo que más se nota al subir de plan va primero
-const DESTACADAS = ['lista-espera', 'telemedicina', 'firma-electronica', 'facturadores', 'imed', 'ficha-dental', 'portal-paciente', 'paneles-medida', 'api-webhooks', 'fhir'];
+const DESTACADAS = ['lista-espera', 'telemedicina', 'firma-electronica', 'facturadores', 'imed', 'ficha-estetica', 'portal-paciente', 'paneles-medida', 'api-webhooks', 'fhir'];
 const prioridad = (id) => { const k = DESTACADAS.indexOf(id); return k === -1 ? DESTACADAS.length : k; };
 
 // Calcula, para cada plan, cuánto costaría y si alcanza; elige el más barato que cubre todo.
