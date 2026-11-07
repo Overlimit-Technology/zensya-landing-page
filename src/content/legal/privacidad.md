@@ -8,7 +8,7 @@
 
 ## 2. Quiénes somos y cómo contactarnos
 
-Zensya es una plataforma web de gestión para clínicas y centros de salud en Chile: agenda, ficha clínica, cobros, liquidaciones, mensajería con pacientes y módulos de inteligencia artificial.
+Zensya es una plataforma web de gestión para clínicas y centros de salud en Chile: agenda, ficha clínica, cobros, liquidaciones, mensajería con pacientes y módulos de inteligencia artificial. La presta **{{legal.razonSocial}}**, sociedad por acciones constituida en Chile, que es la responsable de los datos indicados en esta política.
 
 | | |
 |---|---|

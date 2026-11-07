@@ -88,13 +88,14 @@ export const site = {
 
   // Datos legales (documentos de /legal/*). En los .md se usan como {{legal.razonSocial}}, {{legal.rut}}…
   legal: {
-    razonSocial: env(e.VITE_LEGAL_COMPANY, completar('razón social')),
-    rut: env(e.VITE_LEGAL_RUT, completar('RUT')),
-    domicilio: env(e.VITE_LEGAL_ADDRESS, completar('domicilio legal')),
+    // Según el estatuto de la sociedad (Registro de Empresas y Sociedades, 7 de noviembre de 2026)
+    razonSocial: env(e.VITE_LEGAL_COMPANY, 'Horizon Group SpA'),
+    rut: env(e.VITE_LEGAL_RUT, '78.553.077-2'),
+    domicilio: env(e.VITE_LEGAL_ADDRESS, 'Pudahuel, Región Metropolitana, Chile'),
     email: env(e.VITE_EMAIL_LEGAL, 'contacto@zensya.cl'),
     // Versión y fecha de los documentos legales (súbela cuando cambies un texto legal)
-    version: '1.0',
-    ultimaActualizacion: '22 de octubre de 2026',
+    version: '1.1',
+    ultimaActualizacion: '7 de noviembre de 2026',
   },
 };
 
