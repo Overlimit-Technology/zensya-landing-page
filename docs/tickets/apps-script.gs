@@ -26,7 +26,7 @@ const CONFIG = {
     IDIOMA: 'es',
     DESTINOS: [],         // números del equipo, ej: ['56912345678']
   },
-  EMAIL_EQUIPO: '', // ej: 'soporte@zensya.cl'. Vacío = no envía correo al equipo
+  EMAIL_EQUIPO: '', // ej: 'contacto@zensya.cl'. Vacío = no envía correo al equipo
   CONFIRMAR_AL_CLIENTE: true, // envía un correo con el número de ticket a quien lo creó
   ADJUNTO_MAX_MB: 5,
 };

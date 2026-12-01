@@ -27,20 +27,23 @@ export const site = {
   // Destino del botón "Ingresar"
   app: { url: env(e.VITE_APP_URL, 'https://app.zensya.cl'), loginPath: '/login' },
 
-  // [COMPLETAR] confirmar teléfono y dirección: hoy el footer y /contact-us mostraban números distintos
+  // Dirección confirmada el 1 de diciembre de 2026.
+  // [COMPLETAR] confirmar el teléfono: hoy el footer y /contact-us mostraban números distintos
   contacto: {
     telefono: env(e.VITE_PHONE, '+56 9 4050 1284'),
-    direccion: env(e.VITE_ADDRESS, 'Av. Providencia 1234, Providencia, Santiago'),
+    direccion: env(e.VITE_ADDRESS, 'Reina Ana 210, Pudahuel, Región Metropolitana'),
   },
 
+  // Por ahora el único correo es contacto@zensya.cl (1 de diciembre de 2026): soporte, privacidad,
+  // seguridad y partners llegan ahí. Si se crea otra casilla, se cambia solo su línea.
   email: {
     general: env(e.VITE_EMAIL_GENERAL, 'contacto@zensya.cl'),
-    soporte: env(e.VITE_EMAIL_SUPPORT, 'soporte@zensya.cl'), // [COMPLETAR] confirmar que la casilla existe
+    soporte: env(e.VITE_EMAIL_SUPPORT, 'contacto@zensya.cl'),
     // Canal para ejercer los derechos del titular (Ley 19.628 / 21.719)
-    privacy: env(e.VITE_EMAIL_PRIVACY, 'privacidad@zensya.cl'),
+    privacy: env(e.VITE_EMAIL_PRIVACY, 'contacto@zensya.cl'),
     // Reporte de vulnerabilidades y problemas de seguridad (/seguridad)
-    security: env(e.VITE_EMAIL_SECURITY, 'seguridad@zensya.cl'), // [COMPLETAR] confirmar que la casilla existe
-    partnership: env(e.VITE_EMAIL_PARTNERSHIP, 'partners@zensya.cl'),
+    security: env(e.VITE_EMAIL_SECURITY, 'contacto@zensya.cl'),
+    partnership: env(e.VITE_EMAIL_PARTNERSHIP, 'contacto@zensya.cl'),
   },
 
   // Números de WhatsApp en formato E.164 sin '+' ni espacios. Ej: 56912345678. ⚠️ PENDIENTE
@@ -91,11 +94,11 @@ export const site = {
     // Según el estatuto de la sociedad (Registro de Empresas y Sociedades, 7 de noviembre de 2026)
     razonSocial: env(e.VITE_LEGAL_COMPANY, 'Horizon Group SpA'),
     rut: env(e.VITE_LEGAL_RUT, '78.553.077-2'),
-    domicilio: env(e.VITE_LEGAL_ADDRESS, 'Pudahuel, Región Metropolitana, Chile'),
+    domicilio: env(e.VITE_LEGAL_ADDRESS, 'Reina Ana 210, Pudahuel, Región Metropolitana, Chile'),
     email: env(e.VITE_EMAIL_LEGAL, 'contacto@zensya.cl'),
     // Versión y fecha de los documentos legales (súbela cuando cambies un texto legal)
     version: '1.1',
-    ultimaActualizacion: '7 de noviembre de 2026',
+    ultimaActualizacion: '1 de diciembre de 2026',
   },
 };
 

@@ -16,11 +16,10 @@ Se completan directo en el archivo o con variables de entorno `VITE_*` (ver `.en
 |---|---|---|
 | WhatsApp de ventas (formulario de contacto y botones de planes) | `site.whatsapp.sales` | E.164 **sin** `+` ni espacios: `56912345678` |
 | WhatsApp de partnership (formulario de /partnership) | `site.whatsapp.partnership` | Igual. Puede ser el mismo número de ventas. |
-| Razón social | `site.legal.companyName` | Para los documentos legales |
+| Razón social | `site.legal.razonSocial` | Para los documentos legales |
 
-- [ ] Confirmar que existen y alguien lee: `contacto@zensya.cl`, `privacidad@zensya.cl` y `partners@zensya.cl`.
-- [ ] Teléfono, dirección, redes sociales, horario de soporte y datos legales: todo en `src/lib/site.js` (siteConfig). Las redes sin URL no se muestran.
-- [ ] Confirmar que existen `soporte@zensya.cl` y `seguridad@zensya.cl`.
+- [x] Correos (1 de diciembre de 2026): por ahora el único es `contacto@zensya.cl`; soporte, privacidad, seguridad y partners apuntan ahí.
+- [ ] Teléfono, redes sociales y horario de soporte: todo en `src/lib/site.js` (siteConfig). Las redes sin URL no se muestran. (La dirección y los datos legales quedaron listos el 1 de diciembre de 2026.)
 - [ ] Marcadores `[COMPLETAR: …]`: se ven resaltados en `/seguridad` y en los legales. Lista completa con `grep -rn "COMPLETAR" src docs`.
 - [ ] Tickets automáticos que llegan a WhatsApp: `docs/tickets/LEEME.md`.
 
@@ -41,7 +40,7 @@ Lo que la ficha técnica marcaba como **Sin definir** aparece en la página como
 
 **Privacidad**
 
-- [ ] Razón social, RUT y domicilio legal.
+- [x] Razón social, RUT y domicilio legal: Horizon Group SpA, 78.553.077-2, Reina Ana 210, Pudahuel.
 - [ ] Plazos de conservación tras el término del contrato y los que exige la normativa sanitaria para la ficha clínica.
 - [ ] Procedimiento y plazo de respuesta a solicitudes de titulares (hoy se resuelve a mano).
 - [ ] Política de respaldos, plan de recuperación y procedimiento de notificación de brechas.

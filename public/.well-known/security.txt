@@ -1,6 +1,6 @@
 # Reporte de vulnerabilidades de Zensya (RFC 9116). Política completa: /seguridad#reportar
 # Mantener el correo igual a site.email.security (src/lib/site.js) y renovar Expires antes de que venza.
-Contact: mailto:seguridad@zensya.cl
+Contact: mailto:contacto@zensya.cl
 Expires: 2027-10-22T00:00:00.000Z
 Preferred-Languages: es, en
 Canonical: https://zensya.cl/.well-known/security.txt
