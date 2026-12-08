@@ -8,7 +8,10 @@
     } catch {
       document.documentElement.dataset.theme = 'light';
     }
+    document.documentElement.classList.add('js');
   </script>
+  <!-- El texto base que escribe seo-estatico.js es para buscadores y visitas sin JavaScript: con JavaScript no se muestra mientras carga React -->
+  <style>.js .seo-base { visibility: hidden; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Valores por defecto (los usan WhatsApp, LinkedIn, etc. al compartir un link). Cada página los ajusta desde src/lib/seo.js -->
   <title>Zensya · Software de gestión para clínicas y centros médicos en Chile</title>

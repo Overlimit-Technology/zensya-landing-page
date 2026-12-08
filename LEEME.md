@@ -31,7 +31,9 @@ mi-proyecto/
 │   ├── framer-assets/         ← imágenes del sitio
 │   ├── og-zensya.png          ← imagen al compartir en WhatsApp/LinkedIn
 │   └── robots.txt
+├── seo-estatico.js            ← en el build escribe un HTML por página con su SEO (ver docs/seo/LEEME.md)
 ├── docs/tickets/              ← cómo hacer que los tickets lleguen al WhatsApp del equipo
+├── docs/seo/                  ← SEO técnico: qué se arregló y la configuración de CloudFront
 ├── vercel.json, public/_redirects ← para que las rutas funcionen al recargar en Vercel/Netlify
 └── TODO-DATOS-PENDIENTES.md   ← lo que falta completar antes de publicar
 ```

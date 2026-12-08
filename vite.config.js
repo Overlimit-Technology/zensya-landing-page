@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { GUIAS } from './src/framer/ayuda/guias-data.js';
+import seoEstatico from './seo-estatico.js';
 
 // Páginas que se publican en el sitemap (las guías del Centro de ayuda se suman solas)
 const RUTAS = [
@@ -26,7 +27,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const dominio = (env.VITE_SITE_URL || 'https://zensya.cl').replace(/\/$/, '');
   return {
-    plugins: [react(), sitemap(dominio)],
+    plugins: [react(), sitemap(dominio), seoEstatico({ mode })],
     server: {
       open: true,   // abre el navegador solo al hacer npm run dev
       port: 5173,
